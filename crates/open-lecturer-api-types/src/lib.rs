@@ -8,6 +8,7 @@ mod agent_discovery;
 mod agent_error;
 mod antigravity_hook;
 mod ask;
+mod authoring;
 mod assistant;
 mod auth;
 mod channel;
@@ -49,6 +50,9 @@ pub use acp::{
     TryConnectCustomAgentResponse, WorkspaceBrowseQuery, WorkspaceEntry,
 };
 pub use acp_prompt_hook::AcpPromptHookWarningPayload;
+pub use authoring::{
+    AuthoringEngineDto, AuthoringEnginesResponse, LatexCompileRequest, LatexCompileResponse, LatexDiagnosticDto,
+};
 pub use agent_build_extra::{
     AcpBuildExtra, AcpModelInfo, ForkSpec, LecturerBuildExtra, SessionMcpServer, SessionMcpTransport,
     SlashCommandCompletionBehavior, SlashCommandItem,

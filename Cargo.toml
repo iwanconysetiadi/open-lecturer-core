@@ -3,6 +3,7 @@ resolver = "3"
 exclude = ["sdk"]
 members = [
   "crates/open-lecturer-assets",
+  "crates/open-lecturer-authoring",
   "crates/open-lecturer-common",
   "crates/open-lecturer-db",
   "crates/open-lecturer-api-types",
@@ -41,6 +42,7 @@ license = "MIT"
 # Internal crates
 open-lecturer-common = { path = "crates/open-lecturer-common" }
 open-lecturer-assets = { path = "crates/open-lecturer-assets" }
+open-lecturer-authoring = { path = "crates/open-lecturer-authoring" }
 open-lecturer-db = { path = "crates/open-lecturer-db" }
 open-lecturer-api-types = { path = "crates/open-lecturer-api-types" }
 open-lecturer-realtime = { path = "crates/open-lecturer-realtime" }

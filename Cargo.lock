@@ -3321,6 +3321,7 @@ dependencies = [
  "open-lecturer-assets",
  "open-lecturer-assistant",
  "open-lecturer-auth",
+ "open-lecturer-authoring",
  "open-lecturer-channel",
  "open-lecturer-common",
  "open-lecturer-conversation",
@@ -3428,6 +3429,24 @@ dependencies = [
  "tokio",
  "tower",
  "tower-http",
+ "tracing",
+]
+
+[[package]]
+name = "open-lecturer-authoring"
+version = "0.2.2"
+dependencies = [
+ "axum",
+ "base64",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-runtime",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
  "tracing",
 ]
 

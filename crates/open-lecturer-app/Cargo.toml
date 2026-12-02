@@ -20,6 +20,7 @@ discord = ["open-lecturer-channel/discord"]
 [dependencies]
 open-lecturer-common.workspace = true
 open-lecturer-assets.workspace = true
+open-lecturer-authoring.workspace = true
 open-lecturer-db.workspace = true
 open-lecturer-api-types.workspace = true
 open-lecturer-realtime.workspace = true

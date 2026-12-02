@@ -18,6 +18,7 @@ use open_lecturer_ai_agent::{
 };
 use open_lecturer_api_types::{ErrorResponse, WebSocketMessage};
 use open_lecturer_assets::{AssetRouterState, asset_routes};
+use open_lecturer_authoring::authoring_routes;
 use open_lecturer_assistant::assistant_routes;
 use open_lecturer_auth::{
     AuthIdentityMode, AuthRouterState, AuthState, IRuntimeTokenVerifier, RefreshCoalescer,
@@ -347,6 +348,10 @@ pub fn create_router_with_all_state(services: &AppServices, states: ModuleStates
     let office_authenticated =
         office_routes(states.office.clone()).route_layer(from_fn_with_state(auth_mw_state.clone(), auth_middleware));
 
+    // LaTeX authoring routes protected by auth middleware
+    let authoring_authenticated = authoring_routes(states.authoring.clone())
+        .route_layer(from_fn_with_state(auth_mw_state.clone(), auth_middleware));
+
     // Zotero local-library routes use the current user's desktop Zotero client.
     let zotero_authenticated =
         zotero_routes(states.zotero).route_layer(from_fn_with_state(auth_mw_state.clone(), auth_middleware));
@@ -422,6 +427,7 @@ pub fn create_router_with_all_state(services: &AppServices, states: ModuleStates
         .merge(team_authenticated)
         .merge(cron_authenticated)
         .merge(office_authenticated)
+        .merge(authoring_authenticated)
         .merge(zotero_authenticated)
         .merge(shell_authenticated)
         .merge(assistant_authenticated)

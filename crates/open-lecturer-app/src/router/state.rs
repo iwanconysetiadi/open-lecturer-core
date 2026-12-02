@@ -36,6 +36,7 @@ use open_lecturer_mcp::{
     ClaudeAdapter, CodeBuddyAdapter, CodexAdapter, GeminiAdapter, LecturerAdapter, McpAgentAdapter, McpConfigService,
     McpConnectionTestService, McpRouterState, McpSyncService, OpenLecturerAdapter, OpencodeAdapter, QwenAdapter,
 };
+use open_lecturer_authoring::AuthoringRouterState;
 use open_lecturer_office::{ConversionService, OfficeRouterState, OfficecliWatchManager, ProxyService};
 use open_lecturer_project::{ProjectRouterState, ProjectService};
 use open_lecturer_realtime::{MessageRouter, TokenUserResolver, WsHandlerState};
@@ -150,6 +151,7 @@ pub struct ModuleStates {
     pub skill_runtime: SkillRuntimeRouterState,
     pub cron: CronRouterState,
     pub office: OfficeRouterState,
+    pub authoring: AuthoringRouterState,
     pub zotero: ZoteroRouterState,
     pub shell: ShellRouterState,
     pub assistant: AssistantRouterState,
@@ -336,6 +338,7 @@ pub async fn build_module_states(
         skill_runtime: build_module_state_phase(&boot, "skill_runtime", || build_skill_runtime_state(services)),
         cron,
         office: build_module_state_phase(&boot, "office", || build_office_state(services)),
+        authoring: build_module_state_phase(&boot, "authoring", || build_authoring_state(services)),
         zotero: build_module_state_phase(&boot, "zotero", build_zotero_state),
         shell: build_module_state_phase(&boot, "shell", || build_shell_state(services)),
         assistant,
@@ -1075,6 +1078,13 @@ pub fn build_cron_state(services: &AppServices) -> CronRouterState {
     CronRouterState {
         cron_service,
         conversation_service: conv_service,
+    }
+}
+
+/// Build the LaTeX authoring state.
+pub fn build_authoring_state(services: &AppServices) -> AuthoringRouterState {
+    AuthoringRouterState {
+        work_dir: services.work_dir.join("authoring"),
     }
 }
 
