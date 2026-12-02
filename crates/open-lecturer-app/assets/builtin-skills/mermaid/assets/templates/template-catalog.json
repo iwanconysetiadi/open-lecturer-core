@@ -1,0 +1,142 @@
+[
+  {
+    "id": "research-workflow",
+    "title": "Research Workflow",
+    "category": "process",
+    "keywords": ["research", "workflow", "study", "project"],
+    "path": "assets/templates/research-workflow"
+  },
+  {
+    "id": "methodology-diagram",
+    "title": "Methodology Diagram",
+    "category": "process",
+    "keywords": ["methodology", "methods", "method"],
+    "path": "assets/templates/methodology-diagram"
+  },
+  {
+    "id": "conceptual-framework",
+    "title": "Conceptual Framework",
+    "category": "concept",
+    "keywords": ["conceptual", "framework", "variables"],
+    "path": "assets/templates/conceptual-framework"
+  },
+  {
+    "id": "theoretical-framework",
+    "title": "Theoretical Framework",
+    "category": "concept",
+    "keywords": ["theoretical", "theory", "framework"],
+    "path": "assets/templates/theoretical-framework"
+  },
+  {
+    "id": "experimental-setup",
+    "title": "Experimental Setup",
+    "category": "physical",
+    "keywords": ["experiment", "apparatus", "setup", "laboratory"],
+    "path": "assets/templates/experimental-setup"
+  },
+  {
+    "id": "optical-setup",
+    "title": "Optical / Photonics Setup",
+    "category": "physical",
+    "keywords": ["optical", "photonics", "laser", "fiber", "interferometer"],
+    "path": "assets/templates/optical-setup"
+  },
+  {
+    "id": "instrumentation-chain",
+    "title": "Instrumentation Chain",
+    "category": "system",
+    "keywords": ["instrumentation", "sensor", "daq", "measurement"],
+    "path": "assets/templates/instrumentation-chain"
+  },
+  {
+    "id": "signal-flow",
+    "title": "Signal Flow Diagram",
+    "category": "system",
+    "keywords": ["signal", "flow", "processing"],
+    "path": "assets/templates/signal-flow"
+  },
+  {
+    "id": "system-architecture",
+    "title": "System Architecture",
+    "category": "system",
+    "keywords": ["system", "architecture", "subsystem"],
+    "path": "assets/templates/system-architecture"
+  },
+  {
+    "id": "data-pipeline",
+    "title": "Data Pipeline",
+    "category": "data",
+    "keywords": ["data", "pipeline", "etl", "preprocessing"],
+    "path": "assets/templates/data-pipeline"
+  },
+  {
+    "id": "ai-ml-pipeline",
+    "title": "AI / ML Pipeline",
+    "category": "data",
+    "keywords": ["ai", "ml", "machine learning", "neural"],
+    "path": "assets/templates/ai-ml-pipeline"
+  },
+  {
+    "id": "patent-overall-system",
+    "title": "Patent FIG â€” Overall System",
+    "category": "patent",
+    "keywords": ["patent", "invention", "fig 1", "overall system"],
+    "path": "assets/templates/patent-overall-system"
+  },
+  {
+    "id": "patent-component-detail",
+    "title": "Patent FIG â€” Component Detail",
+    "category": "patent",
+    "keywords": ["patent", "component", "detail", "assembly"],
+    "path": "assets/templates/patent-component-detail"
+  },
+  {
+    "id": "patent-process-flow",
+    "title": "Patent Method / Process Flow",
+    "category": "patent",
+    "keywords": ["patent", "method", "process"],
+    "path": "assets/templates/patent-process-flow"
+  },
+  {
+    "id": "graphical-abstract",
+    "title": "Graphical Abstract",
+    "category": "publication",
+    "keywords": ["graphical abstract", "abstract figure", "paper overview"],
+    "path": "assets/templates/graphical-abstract"
+  },
+  {
+    "id": "publication-overview",
+    "title": "Publication Overview Figure",
+    "category": "publication",
+    "keywords": ["publication", "figure 1", "overview"],
+    "path": "assets/templates/publication-overview"
+  },
+  {
+    "id": "teaching-concept-map",
+    "title": "Teaching Concept Map",
+    "category": "teaching",
+    "keywords": ["concept map", "teaching", "lesson", "lecture"],
+    "path": "assets/templates/teaching-concept-map"
+  },
+  {
+    "id": "decision-tree",
+    "title": "Decision Tree",
+    "category": "process",
+    "keywords": ["decision", "diagnostic", "troubleshoot"],
+    "path": "assets/templates/decision-tree"
+  },
+  {
+    "id": "comparison-diagram",
+    "title": "Comparison Diagram",
+    "category": "comparison",
+    "keywords": ["compare", "comparison", "versus", "vs"],
+    "path": "assets/templates/comparison-diagram"
+  },
+  {
+    "id": "mechanism-diagram",
+    "title": "Scientific Mechanism Diagram",
+    "category": "scientific",
+    "keywords": ["mechanism", "cause", "effect", "physics"],
+    "path": "assets/templates/mechanism-diagram"
+  }
+]

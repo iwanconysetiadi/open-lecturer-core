@@ -1,0 +1,16 @@
+id: methodology-diagram
+title: 'Methodology Diagram'
+category: process
+keywords: [methodology, methods, method]
+required_fields:
+  - research_question
+  - design
+  - data_collection
+  - analysis
+  - validation
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

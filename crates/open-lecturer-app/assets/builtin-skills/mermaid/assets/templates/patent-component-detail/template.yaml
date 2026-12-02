@@ -1,0 +1,16 @@
+id: patent-component-detail
+title: 'Patent FIG — Component Detail'
+category: patent
+keywords: [patent, component, detail, assembly]
+required_fields:
+  - figure_number
+  - reference_registry
+  - parent_component
+  - subcomponents
+  - leader_lines
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

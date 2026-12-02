@@ -1,0 +1,30 @@
+[package]
+name = "open-lecturer-session-message"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+open-lecturer-api-types.workspace = true
+open-lecturer-common.workspace = true
+open-lecturer-conversation.workspace = true
+open-lecturer-db.workspace = true
+open-lecturer-ai-agent.workspace = true
+open-lecturer-project.workspace = true
+open-lecturer-realtime.workspace = true
+open-lecturer-auth.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+sqlx.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tower.workspace = true
+# Enables the `AgentInstance::Mock` variant so the delivery and e2e tests can
+# build busy fake agents through the trait-object escape hatch instead of
+# spawning real CLIs. Same reason `open-lecturer-team` pulls it in.
+open-lecturer-ai-agent = { workspace = true, features = ["test-support"] }

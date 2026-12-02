@@ -1,0 +1,38 @@
+[package]
+name = "open-lecturer-sdk-skills"
+description = "Skills system for lecturer_sdk: named prompt snippets with tool orchestration, permissions, hooks, and MCP integration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+open-lecturer-sdk-types.workspace = true
+open-lecturer-sdk-config.workspace = true
+open-lecturer-sdk-mcp.workspace = true
+open-lecturer-sdk-process.workspace = true
+
+tracing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+tokio.workspace = true
+futures.workspace = true
+async-trait.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+glob.workspace = true
+dirs.workspace = true
+regex.workspace = true
+notify.workspace = true
+unicode-width.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+workspace-hack.workspace = true
+
+[dev-dependencies]
+open-lecturer-sdk-mcp = { workspace = true, features = ["test-utils"] }
+tempfile.workspace = true
+rstest.workspace = true
+serial_test.workspace = true

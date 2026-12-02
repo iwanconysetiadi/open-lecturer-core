@@ -1,0 +1,122 @@
+[
+  {
+    "id": "academic-paper",
+    "name": "Risa",
+    "role": "Academic Writing",
+    "avatar": "avatars/academic-paper.webp"
+  },
+  {
+    "id": "literature-review",
+    "name": "Lita",
+    "role": "Literature Review",
+    "avatar": "avatars/literature-review.webp"
+  },
+  {
+    "id": "research-reader",
+    "name": "Rita",
+    "role": "Research Reader",
+    "avatar": "avatars/research-reader.webp"
+  },
+  {
+    "id": "zotero-references",
+    "name": "Cita",
+    "role": "Zotero References",
+    "avatar": "avatars/zotero-references.webp"
+  },
+  {
+    "id": "latex-author",
+    "name": "Tera",
+    "role": "LaTeX Author",
+    "avatar": "avatars/latex-author.webp"
+  },
+  {
+    "id": "scientific-plotting",
+    "name": "Gita",
+    "role": "Scientific Plotting",
+    "avatar": "avatars/scientific-plotting.webp"
+  },
+  {
+    "id": "statistical-analysis",
+    "name": "Sita",
+    "role": "Statistical Analysis",
+    "avatar": "avatars/statistical-analysis.webp"
+  },
+  {
+    "id": "research-methodology",
+    "name": "Meta",
+    "role": "Research Methodology",
+    "avatar": "avatars/research-methodology.webp"
+  },
+  {
+    "id": "reviewer-response",
+    "name": "Reva",
+    "role": "Reviewer Response",
+    "avatar": "avatars/reviewer-response.webp"
+  },
+  {
+    "id": "beautiful-mermaid",
+    "name": "Dira",
+    "role": "Scientific Diagrams",
+    "avatar": "avatars/beautiful-mermaid.webp"
+  },
+  {
+    "id": "word-creator",
+    "name": "Nita",
+    "role": "Lecture Notes",
+    "avatar": "avatars/word-creator.webp"
+  },
+  {
+    "id": "ppt-creator",
+    "name": "Lina",
+    "role": "Lecture Slides",
+    "avatar": "avatars/ppt-creator.webp"
+  },
+  {
+    "id": "morph-ppt",
+    "name": "Sena",
+    "role": "Seminar Presentation",
+    "avatar": "avatars/morph-ppt.webp"
+  },
+  {
+    "id": "word-form-creator",
+    "name": "Vina",
+    "role": "Assessment Designer",
+    "avatar": "avatars/word-form-creator.webp"
+  },
+  {
+    "id": "lab-manual",
+    "name": "Lana",
+    "role": "Lab Manual",
+    "avatar": "avatars/lab-manual.webp"
+  },
+  {
+    "id": "learning-design",
+    "name": "Kira",
+    "role": "Learning Design",
+    "avatar": "avatars/learning-design.webp"
+  },
+  {
+    "id": "excel-creator",
+    "name": "Dita",
+    "role": "Dataset Workspace",
+    "avatar": "avatars/excel-creator.webp"
+  },
+  {
+    "id": "dashboard-creator",
+    "name": "Dina",
+    "role": "Research Dashboard",
+    "avatar": "avatars/dashboard-creator.webp"
+  },
+  {
+    "id": "planning-with-files",
+    "name": "Rena",
+    "role": "Research Planner",
+    "avatar": "avatars/planning-with-files.webp"
+  },
+  {
+    "id": "open-lecturer-assistant",
+    "name": "Nora",
+    "role": "Workspace Assistant",
+    "avatar": "avatars/open-lecturer-assistant.webp"
+  }
+]

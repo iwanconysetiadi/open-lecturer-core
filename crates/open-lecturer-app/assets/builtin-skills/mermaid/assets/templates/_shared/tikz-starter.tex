@@ -1,0 +1,7 @@
+\begin{tikzpicture}[node distance=2.6cm, >=latex]
+\node[draw, rounded corners] (a) {Input};
+\node[draw, rounded corners, right of=a, xshift=2cm] (b) {Core structure};
+\node[draw, rounded corners, right of=b, xshift=2cm] (c) {Output};
+\draw[->] (a) -- (b);
+\draw[->] (b) -- (c);
+\end{tikzpicture}

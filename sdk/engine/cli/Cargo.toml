@@ -1,0 +1,31 @@
+[package]
+name = "open-lecturer-sdk-cli"
+description = "CLI binary for open-lecturer-agent — a multi-provider AI agent with tool orchestration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+keywords = ["ai", "agent", "cli", "llm", "anthropic"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "open-lecturer-agent"
+path = "src/main.rs"
+
+[dependencies]
+open-lecturer-sdk-agent.workspace = true
+open-lecturer-sdk-compact.workspace = true
+open-lecturer-sdk-config.workspace = true
+open-lecturer-sdk-memory.workspace = true
+open-lecturer-sdk-providers.workspace = true
+open-lecturer-sdk-tools.workspace = true
+open-lecturer-sdk-mcp.workspace = true
+open-lecturer-sdk-protocol.workspace = true
+open-lecturer-sdk-skills.workspace = true
+open-lecturer-sdk-types.workspace = true
+
+tokio.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+workspace-hack.workspace = true

@@ -1,0 +1,16 @@
+id: system-architecture
+title: 'System Architecture'
+category: system
+keywords: [system, architecture, subsystem]
+required_fields:
+  - subsystems
+  - interfaces
+  - inputs
+  - outputs
+  - boundaries
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

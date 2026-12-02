@@ -1,0 +1,15 @@
+id: conceptual-framework
+title: 'Conceptual Framework'
+category: concept
+keywords: [conceptual, framework, variables]
+required_fields:
+  - constructs
+  - relationships
+  - directionality
+  - evidence_status
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

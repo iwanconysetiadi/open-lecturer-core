@@ -1,0 +1,9 @@
+[package]
+name = "open-lecturer-api-types"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+open-lecturer-common.workspace = true
+serde.workspace = true
+serde_json.workspace = true

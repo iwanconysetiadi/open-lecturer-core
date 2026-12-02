@@ -1,41 +1,41 @@
 # Architecture
 
-AionCore is the backend server for AionUi, built with Rust (Axum + Tokio + SQLite).
-It provides HTTP REST APIs and WebSocket real-time events for the AionUi desktop client.
+OpenLecturerCore is the backend server for Open Lecturer, built with Rust (Axum + Tokio + SQLite).
+It provides HTTP REST APIs and WebSocket real-time events for the Open Lecturer desktop client.
 
 ## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| Web framework | Axum 0.8 |
-| Async runtime | Tokio |
-| Database | SQLite (via sqlx, async) |
+| Component      | Technology                        |
+| -------------- | --------------------------------- |
+| Web framework  | Axum 0.8                          |
+| Async runtime  | Tokio                             |
+| Database       | SQLite (via sqlx, async)          |
 | Authentication | JWT + CSRF (Double Submit Cookie) |
-| Real-time | WebSocket + event broadcasting |
+| Real-time      | WebSocket + event broadcasting    |
 
 ## High-Level Architecture
 
 ```
 ┌─────────────────────────────────────────────────┐
-│                  aionui-app                      │
+│                  open-lecturer-app                      │
 │         (binary entry, router assembly)          │
 ├──────────┬──────────┬──────────┬────────────────┤
 │conversa- │ channel  │  team    │  ... (domain)  │
 │  tion    │          │          │                 │
 ├──────────┴──────────┴──────────┴────────────────┤
-│   aionui-auth          aionui-realtime           │
+│   open-lecturer-auth          open-lecturer-realtime           │
 │  (JWT, CSRF, middleware) (WebSocket, events)     │
 ├─────────────────────────────────────────────────┤
-│  aionui-db    aionui-api-types   aionui-runtime  │
+│  open-lecturer-db    open-lecturer-api-types   open-lecturer-runtime  │
 │ (repositories) (API contracts)  (runtime/process)│
 ├─────────────────────────────────────────────────┤
-│       aionui-common          aionui-assets       │
+│       open-lecturer-common          open-lecturer-assets       │
 │  (error types, enums, crypto)  (embedded data)   │
 └─────────────────────────────────────────────────┘
 ```
 
-Dependencies flow strictly downward. Domain crates must not depend on aionui-app,
-and aionui-common has zero internal dependencies.
+Dependencies flow strictly downward. Domain crates must not depend on open-lecturer-app,
+and open-lecturer-common has zero internal dependencies.
 
 ## Crate Hierarchy
 
@@ -45,51 +45,51 @@ The project is organized as a Cargo workspace with 24 crates across four layers:
 
 Depended on by nearly all other crates. Changes require careful impact assessment.
 
-| Crate | Responsibility |
-|-------|----------------|
-| `aionui-common` | Shared error types (ApiError), enums, ID generation, crypto utilities, timestamps, pagination |
-| `aionui-api-types` | All HTTP/WebSocket request and response types — the single source of truth for API contracts |
-| `aionui-db` | SQLite database layer, defines Repository traits and implementations |
-| `aionui-assets` | Embedded static assets (agent metadata, prompts) |
-| `aionui-runtime` | Managed Node, subprocess spawning, PATH enhancement |
-| `aionui-process` | Supervised subprocess lifecycle, containment, and startup cleanup for direct CLI sessions |
+| Crate                     | Responsibility                                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `open-lecturer-common`    | Shared error types (ApiError), enums, ID generation, crypto utilities, timestamps, pagination |
+| `open-lecturer-api-types` | All HTTP/WebSocket request and response types — the single source of truth for API contracts  |
+| `open-lecturer-db`        | SQLite database layer, defines Repository traits and implementations                          |
+| `open-lecturer-assets`    | Embedded static assets (agent metadata, prompts)                                              |
+| `open-lecturer-runtime`   | Managed Node, subprocess spawning, PATH enhancement                                           |
+| `open-lecturer-process`   | Supervised subprocess lifecycle, containment, and startup cleanup for direct CLI sessions     |
 
 ### Capability
 
 Cross-cutting capabilities used by domain crates.
 
-| Crate | Responsibility |
-|-------|----------------|
-| `aionui-auth` | JWT authentication, password hashing, CSRF protection, cookie management, auth middleware |
-| `aionui-realtime` | WebSocket connection management, event broadcasting (BroadcastEventBus), message routing |
+| Crate                    | Responsibility                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------- |
+| `open-lecturer-auth`     | JWT authentication, password hashing, CSRF protection, cookie management, auth middleware |
+| `open-lecturer-realtime` | WebSocket connection management, event broadcasting (BroadcastEventBus), message routing  |
 
 ### Domain
 
 Each crate owns an independent business domain. They remain loosely coupled from each other.
 
-| Crate | Responsibility |
-|-------|----------------|
-| `aionui-conversation` | Conversation management, messaging, confirmations, streaming responses |
-| `aionui-session` | Unified session state, capabilities, commands, and events across direct CLI and ACP backends |
-| `aionui-channel` | Multi-channel integration (WeChat, DingTalk, Lark), plugin system, pairing sessions |
-| `aionui-team` | Team collaboration, task scheduling, mailbox system |
-| `aionui-team-prompts` | Shared team role prompts, governance rules, and tool authorization metadata |
-| `aionui-cron` | Scheduled job execution, cron expressions, event triggering |
-| `aionui-file` | File operations, watching, snapshots, git operations, compression |
-| `aionui-project` | Project/folder bindings, Project Explorer, filesystem monitoring, and resource containment |
-| `aionui-office` | Office document handling (Excel, PPT, Word), preview, conversion |
-| `aionui-system` | System settings, provider management, version checking, model fetching |
-| `aionui-mcp` | MCP protocol integration, OAuth, multi-platform adapters |
-| `aionui-ai-agent` | Agent lifecycle management, worker task queues, ACP/auxiliary skills |
-| `aionui-extension` | Extension registry, hub management, skill discovery and installation |
-| `aionui-shell` | Shell command execution, speech-to-text |
-| `aionui-assistant` | Assistant configuration and management |
+| Crate                        | Responsibility                                                                               |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| `open-lecturer-conversation` | Conversation management, messaging, confirmations, streaming responses                       |
+| `open-lecturer-session`      | Unified session state, capabilities, commands, and events across direct CLI and ACP backends |
+| `open-lecturer-channel`      | Multi-channel integration (WeChat, DingTalk, Lark), plugin system, pairing sessions          |
+| `open-lecturer-team`         | Team collaboration, task scheduling, mailbox system                                          |
+| `open-lecturer-team-prompts` | Shared team role prompts, governance rules, and tool authorization metadata                  |
+| `open-lecturer-cron`         | Scheduled job execution, cron expressions, event triggering                                  |
+| `open-lecturer-file`         | File operations, watching, snapshots, git operations, compression                            |
+| `open-lecturer-project`      | Project/folder bindings, Project Explorer, filesystem monitoring, and resource containment   |
+| `open-lecturer-office`       | Office document handling (Excel, PPT, Word), preview, conversion                             |
+| `open-lecturer-system`       | System settings, provider management, version checking, model fetching                       |
+| `open-lecturer-mcp`          | MCP protocol integration, OAuth, multi-platform adapters                                     |
+| `open-lecturer-ai-agent`     | Agent lifecycle management, worker task queues, ACP/auxiliary skills                         |
+| `open-lecturer-extension`    | Extension registry, hub management, skill discovery and installation                         |
+| `open-lecturer-shell`        | Shell command execution, speech-to-text                                                      |
+| `open-lecturer-assistant`    | Assistant configuration and management                                                       |
 
 ### Composition
 
-| Crate | Responsibility |
-|-------|----------------|
-| `aionui-app` | Top-level binary entry point, assembles all crates into the Axum server |
+| Crate               | Responsibility                                                          |
+| ------------------- | ----------------------------------------------------------------------- |
+| `open-lecturer-app` | Top-level binary entry point, assembles all crates into the Axum server |
 
 ### Dependency Direction Rules
 
@@ -105,12 +105,12 @@ Composition → Domain → Capability → Foundation
 
 ## Domain Crate Anatomy
 
-Every domain crate follows a consistent internal organization. Using aionui-conversation as a reference:
+Every domain crate follows a consistent internal organization. Using open-lecturer-conversation as a reference:
 
 ### Standard Directory Structure
 
 ```
-crates/aionui-conversation/src/
+crates/open-lecturer-conversation/src/
 ├── lib.rs       # Module exports, defines the crate's public API
 ├── routes.rs    # HTTP route handlers
 ├── service.rs   # Business logic layer
@@ -123,21 +123,25 @@ crates/aionui-conversation/src/
 ### File Responsibilities
 
 **lib.rs** — Crate entry point, only module declarations and public API exports:
+
 - Exports the `domain_routes()` function
 - Exports `Service` and `RouterState`
 - Contains no business logic
 
 **routes.rs** — HTTP route definitions and handler functions:
+
 - Exports a single `domain_routes(state: RouterState) -> Router` function
 - Each handler: extract parameters → call service → construct response
 - Handlers contain no business logic, only request/response transformation
 
 **service.rs** — The sole location for business logic:
+
 - Dependencies injected via constructor (Repository trait objects, EventBroadcaster, etc.)
 - All business rules, validation, and orchestration logic lives here
 - Does not import axum or touch HTTP types directly
 
 **state.rs** — Router state, the carrier for dependency injection:
+
 - Holds service instances and Arc references to other dependencies
 - Implements Clone (required by Axum)
 
@@ -155,11 +159,13 @@ async fn handler(
 ### When to Create a New Crate vs. Extend an Existing One
 
 **Create a new crate when:**
+
 - It represents an independent business domain (with its own data models and lifecycle)
 - It needs an independent route prefix (e.g., `/api/new-domain/...`)
 - It has no strong coupling with existing domains
 
 **Extend an existing crate when:**
+
 - The feature is a sub-feature of an existing domain
 - It shares the same data models
 - Routes are sub-paths of an existing prefix
@@ -176,6 +182,7 @@ async fn handler(
 ```
 
 Rules:
+
 - Always use the `/api/` prefix
 - Resource names and path segments use kebab-case (e.g., `ai-agents`, `qr-login`)
 - Action routes use verbs or verb phrases (e.g., `reset`, `stop`, `run`)
@@ -183,6 +190,7 @@ Rules:
 ### Unified Response Format
 
 **Success response (`ApiResponse<T>`):**
+
 ```json
 {
   "success": true,
@@ -190,9 +198,11 @@ Rules:
   "message": "optional message"
 }
 ```
+
 Both `data` and `message` are optional fields, omitted from serialization when null.
 
 **Error response (`ErrorResponse`):**
+
 ```json
 {
   "success": false,
@@ -201,22 +211,22 @@ Both `data` and `message` are optional fields, omitted from serialization when n
 }
 ```
 
-All response types are defined in `aionui-api-types` — the single source of truth for API contracts.
+All response types are defined in `open-lecturer-api-types` — the single source of truth for API contracts.
 
 ### HTTP Status Code Mapping
 
-| ApiError Variant | Status Code | Error Code | Use Case |
-|------------------|-------------|------------|----------|
-| BadRequest | 400 | BAD_REQUEST | Invalid request parameters |
-| Unauthorized | 401 | UNAUTHORIZED | Not authenticated or token expired |
-| Forbidden | 403 | FORBIDDEN | No permission to access |
-| NotFound | 404 | NOT_FOUND | Resource does not exist |
-| Conflict | 409 | CONFLICT | Resource conflict |
-| UnprocessableEntity | 422 | UNPROCESSABLE_ENTITY | Semantic error |
-| RateLimited | 429 | RATE_LIMITED | Request rate exceeded |
-| Internal | 500 | INTERNAL_ERROR | Internal server error |
-| BadGateway | 502 | BAD_GATEWAY | Upstream service failure |
-| Timeout | 502 | TIMEOUT | Upstream service timeout |
+| ApiError Variant    | Status Code | Error Code           | Use Case                           |
+| ------------------- | ----------- | -------------------- | ---------------------------------- |
+| BadRequest          | 400         | BAD_REQUEST          | Invalid request parameters         |
+| Unauthorized        | 401         | UNAUTHORIZED         | Not authenticated or token expired |
+| Forbidden           | 403         | FORBIDDEN            | No permission to access            |
+| NotFound            | 404         | NOT_FOUND            | Resource does not exist            |
+| Conflict            | 409         | CONFLICT             | Resource conflict                  |
+| UnprocessableEntity | 422         | UNPROCESSABLE_ENTITY | Semantic error                     |
+| RateLimited         | 429         | RATE_LIMITED         | Request rate exceeded              |
+| Internal            | 500         | INTERNAL_ERROR       | Internal server error              |
+| BadGateway          | 502         | BAD_GATEWAY          | Upstream service failure           |
+| Timeout             | 502         | TIMEOUT              | Upstream service timeout           |
 
 ### Pagination
 
@@ -231,6 +241,7 @@ Uses offset-based pagination (`PaginatedResult<T>`):
 ```
 
 Field descriptions:
+
 - `items` — Current page data
 - `total` — Total record count
 - `hasMore` — Whether more data is available
@@ -242,6 +253,7 @@ Note: JSON field names use camelCase (via `#[serde(rename_all = "camelCase")]`).
 **Entry point:** Single `/ws` endpoint
 
 **Message format (`WebSocketMessage<T>`):**
+
 ```json
 {
   "name": "domain.actionName",
@@ -250,6 +262,7 @@ Note: JSON field names use camelCase (via `#[serde(rename_all = "camelCase")]`).
 ```
 
 **Event naming convention:**
+
 - Format: `{domain}.{actionName}`, two-level structure
 - domain uses camelCase (e.g., `conversation`, `fileWatch`)
 - actionName uses camelCase (e.g., `listChanged`, `statusChanged`)
@@ -263,7 +276,7 @@ Existing inconsistencies will be unified incrementally during related module ite
 ### ACP Tool Output Sanitization
 
 ACP agent tool-call events enter the unified `AgentStreamEvent` stream through
-the `aionui-ai-agent` translation boundary. That boundary keeps WebSocket and
+the `open-lecturer-ai-agent` translation boundary. That boundary keeps WebSocket and
 SQLite message payloads bounded instead of forwarding large binary or inline
 base64 results unchanged.
 
@@ -278,7 +291,7 @@ the image from its file path on demand and must not depend on inline base64.
 
 ### Repository Trait Pattern
 
-All database access goes through trait abstractions defined in `aionui-db`:
+All database access goes through trait abstractions defined in `open-lecturer-db`:
 
 ```rust
 #[async_trait]
@@ -292,6 +305,7 @@ pub trait IConversationRepository: Send + Sync {
 ```
 
 Rules:
+
 - Each domain entity has a corresponding Repository trait (e.g., `IConversationRepository`, `IUserRepository`)
 - Trait names are prefixed with `I` to denote an interface
 - Concrete implementations use the `Sqlite` prefix (e.g., `SqliteConversationRepository`)
@@ -301,23 +315,23 @@ Rules:
 
 The project has three categories of data types, each with its own home:
 
-| Type | Location | Purpose | Example |
-|------|----------|---------|---------|
-| Row models | `aionui-db/src/models/` | Database row mapping | `ConversationRow` |
-| Params objects | `aionui-db/src/repository/` | Database write parameters | `UpdateConversationParams` |
-| Request/response types | `aionui-api-types` | API contracts and shared DTOs | `CreateConversationRequest`, `ConversationResponse` |
+| Type                   | Location                           | Purpose                       | Example                                             |
+| ---------------------- | ---------------------------------- | ----------------------------- | --------------------------------------------------- |
+| Row models             | `open-lecturer-db/src/models/`     | Database row mapping          | `ConversationRow`                                   |
+| Params objects         | `open-lecturer-db/src/repository/` | Database write parameters     | `UpdateConversationParams`                          |
+| Request/response types | `open-lecturer-api-types`          | API contracts and shared DTOs | `CreateConversationRequest`, `ConversationResponse` |
 
-**The service layer may directly use types from `aionui-api-types`.** This crate contains
+**The service layer may directly use types from `open-lecturer-api-types`.** This crate contains
 pure data structure definitions with no HTTP framework dependencies, essentially serving as a shared DTO layer.
 
-⚠️ **Critical constraint: `aionui-api-types` must not depend on axum, tower, or any HTTP framework.
+⚠️ **Critical constraint: `open-lecturer-api-types` must not depend on axum, tower, or any HTTP framework.
 Only serde and basic type dependencies are allowed.** This is the prerequisite for services to safely use it.
 
 ### Responsibility Boundaries
 
 - **Handler (routes.rs):** Request validation, parameter extraction, error mapping, constructing `ApiResponse`
 - **Service (service.rs):** Business logic, rule validation, orchestrating Repository calls, Row ↔ Response conversion
-- **Repository (aionui-db):** Pure database operations, no business logic
+- **Repository (open-lecturer-db):** Pure database operations, no business logic
 
 The boundary between Handler and Service is defined by **responsibility**, not by types —
 Handlers do not make business decisions, Services do not handle HTTP concerns.
@@ -325,7 +339,8 @@ Handlers do not make business decisions, Services do not handle HTTP concerns.
 ### Migration Management
 
 Using sqlx's embedded migrations (`sqlx::migrate!()`):
-- Migration files are located in `crates/aionui-db/migrations/`
+
+- Migration files are located in `crates/open-lecturer-db/migrations/`
 - Naming format: `NNN_descriptive_name.sql` (sequential numbering)
 - Migrations run automatically on application startup
 - New tables or schema changes must go through migration files — manual database modifications are forbidden
@@ -335,13 +350,14 @@ Using sqlx's embedded migrations (`sqlx::migrate!()`):
 
 ```
 DbError (database layer)
-  ↓ From trait implementation (aionui-db/src/error.rs)
+  ↓ From trait implementation (open-lecturer-db/src/error.rs)
 ApiError (unified error type)
   ↓ IntoResponse implementation
 HTTP response (status code + ErrorResponse JSON)
 ```
 
 Mapping rules:
+
 - `DbError::NotFound` → `ApiError::NotFound` (preserves semantics)
 - `DbError::Conflict` → `ApiError::Conflict` (preserves semantics)
 - `DbError::Query` / `Migration` / `Init` → `ApiError::Internal` (hides internal details)
@@ -354,7 +370,7 @@ The application uses Axum's `with_state()` pattern for dependency injection in t
 
 **Step 1: Centralized service construction (AppServices)**
 
-`aionui-app` defines `AppServices`, which holds all shared dependencies centrally:
+`open-lecturer-app` defines `AppServices`, which holds all shared dependencies centrally:
 
 ```rust
 pub struct AppServices {
@@ -434,6 +450,7 @@ CORS (local mode only)
 ```
 
 Key points:
+
 - Auth middleware is not global — it is selectively applied per route group via `route_layer()`
 - Public routes (login, status check) do not have auth middleware attached
 - The WebSocket `/ws` route does not use HTTP auth middleware — it uses independent token validation callbacks
@@ -444,7 +461,7 @@ Key points:
 - **AppServices is the sole service construction center** — all Repository instantiation and Service assembly happens here
 - **RouterState holds only necessary dependencies** — each domain's State includes only the services it uses
 - **Dependencies are passed via `Arc<dyn Trait>`** — enables runtime polymorphism and test substitution
-- **Domain crates do not construct their own dependencies** — they only define what they need (RouterState), `aionui-app` handles assembly
+- **Domain crates do not construct their own dependencies** — they only define what they need (RouterState), `open-lecturer-app` handles assembly
 
 ## Security Model
 
@@ -466,15 +483,16 @@ CORS (local mode only, allows any origin)
 
 - Algorithm: HMAC-SHA256
 - Validity: 24 hours
-- Payload: `user_id`, `username`, `iat`, `exp`, `iss` ("aionui"), `aud` ("aionui-webui")
+- Payload: `user_id`, `username`, `iat`, `exp`, `iss` ("openlecturer"), `aud` ("open-lecturer-webui")
 - Secret source priority: environment variable → database → random generation (64 bytes, getrandom)
-- Token extraction priority: `Authorization: Bearer` header → `aionui-session` cookie
+- Token extraction priority: `Authorization: Bearer` header → `open-lecturer-session` cookie
 - Supports token blacklist (SHA-256 hash, DashMap storage)
 
 ### CSRF Protection
 
 Uses the Double Submit Cookie pattern:
-- Cookie name: `aionui-csrf-token` (not HttpOnly — JavaScript must read it)
+
+- Cookie name: `open-lecturer-csrf-token` (not HttpOnly — JavaScript must read it)
 - Request header: `x-csrf-token`
 - Validation: cookie value must exactly match header value
 - Safe methods (GET, HEAD, OPTIONS) bypass validation
@@ -488,24 +506,25 @@ Uses the Double Submit Cookie pattern:
 
 ### Cookie Configuration
 
-| Cookie | HttpOnly | Secure | SameSite | Max-Age |
-|--------|----------|--------|----------|---------|
-| `aionui-session` | ✅ | When HTTPS | Strict(HTTPS) / Lax(HTTP) | 30 days |
-| `aionui-csrf-token` | ❌ | When HTTPS | Strict(HTTPS) / Lax(HTTP) | 30 days |
+| Cookie                     | HttpOnly | Secure     | SameSite                  | Max-Age |
+| -------------------------- | -------- | ---------- | ------------------------- | ------- |
+| `open-lecturer-session`    | ✅       | When HTTPS | Strict(HTTPS) / Lax(HTTP) | 30 days |
+| `open-lecturer-csrf-token` | ❌       | When HTTPS | Strict(HTTPS) / Lax(HTTP) | 30 days |
 
 ### Rate Limiting
 
-| Level | Limit | Window | Scope | Key |
-|-------|-------|--------|-------|-----|
-| Auth | 5 failures | 15 minutes | Login routes | Client IP |
-| API | 60 requests | 1 minute | Public endpoints | Client IP |
-| Action | 20 requests | 1 minute | Sensitive operations | User ID (falls back to IP) |
+| Level  | Limit       | Window     | Scope                | Key                        |
+| ------ | ----------- | ---------- | -------------------- | -------------------------- |
+| Auth   | 5 failures  | 15 minutes | Login routes         | Client IP                  |
+| API    | 60 requests | 1 minute   | Public endpoints     | Client IP                  |
+| Action | 20 requests | 1 minute   | Sensitive operations | User ID (falls back to IP) |
 
 IP extraction priority: `X-Forwarded-For` → `X-Real-IP` → "unknown"
 
 ### Local Mode
 
 Enabled via the `--local` startup flag, designed for Electron embedded scenarios:
+
 - Skips JWT verification, injects a fixed user (`system_default_user`)
 - Skips CSRF checking
 - Enables fully open CORS
@@ -523,15 +542,16 @@ Enabled via the `--local` startup flag, designed for Electron embedded scenarios
 
 ### Test Layers
 
-| Layer | Location | Database Strategy | Purpose |
-|-------|----------|-------------------|---------|
-| Unit tests | `#[cfg(test)]` inline in each `.rs` file | None or Mock | Function-level logic verification |
-| Integration tests | `crates/<crate>/tests/` | In-memory SQLite | Service and Repository behavior verification |
-| E2E tests | `crates/aionui-app/tests/` | In-memory SQLite | Full HTTP request chain verification |
+| Layer             | Location                                 | Database Strategy | Purpose                                      |
+| ----------------- | ---------------------------------------- | ----------------- | -------------------------------------------- |
+| Unit tests        | `#[cfg(test)]` inline in each `.rs` file | None or Mock      | Function-level logic verification            |
+| Integration tests | `crates/<crate>/tests/`                  | In-memory SQLite  | Service and Repository behavior verification |
+| E2E tests         | `crates/open-lecturer-app/tests/`        | In-memory SQLite  | Full HTTP request chain verification         |
 
 ### In-Memory Database
 
 All tests requiring a database use `init_database_memory()`:
+
 - Creates an SQLite in-memory database (`sqlite::memory:`)
 - Single connection pool (`max_connections = 1`, ensures data consistency for in-memory DB)
 - Automatically runs migrations
@@ -548,7 +568,7 @@ All tests requiring a database use `init_database_memory()`:
 
 ### E2E Test Pattern
 
-`aionui-app/tests/common/mod.rs` provides shared test utilities:
+`open-lecturer-app/tests/common/mod.rs` provides shared test utilities:
 
 ```rust
 // Build the complete application
@@ -564,6 +584,7 @@ let response = app.oneshot(
 ```
 
 Login flow:
+
 1. Create user directly via Repository (bypassing the API)
 2. GET `/api/auth/status` to extract the CSRF token
 3. POST `/login` to obtain the session token
@@ -571,11 +592,11 @@ Login flow:
 
 ### Test File Naming
 
-| Suffix | Purpose | Example |
-|--------|---------|---------|
-| `*_test.rs` | Unit/functional tests | `extension_loading_test.rs` |
-| `*_integration.rs` | Integration tests | `acp_agent_integration.rs` |
-| `*_e2e.rs` | End-to-end tests | `auth_e2e.rs`, `conversation_e2e.rs` |
+| Suffix             | Purpose               | Example                              |
+| ------------------ | --------------------- | ------------------------------------ |
+| `*_test.rs`        | Unit/functional tests | `extension_loading_test.rs`          |
+| `*_integration.rs` | Integration tests     | `acp_agent_integration.rs`           |
+| `*_e2e.rs`         | End-to-end tests      | `auth_e2e.rs`, `conversation_e2e.rs` |
 
 ### Test Failure Handling Rules
 
@@ -588,6 +609,7 @@ When a test fails, do NOT modify the test to make it pass. First determine:
 3. **Uncertain** → stop, trace back the change, clarify before proceeding
 
 Prohibited:
+
 - ❌ Deleting failing tests to "fix" the problem
 - ❌ Weakening specific assertions to vague ones (e.g., `assert_eq!(status, 201)` → `assert!(status.is_success())`)
 
@@ -596,39 +618,41 @@ Prohibited:
 ### When to Create a New Crate
 
 **Create a new crate when:**
+
 - It represents an independent business domain (with its own data models and lifecycle)
 - It needs an independent route prefix (`/api/new-domain/...`)
 - It has no strong coupling with existing domains
 
 **Extend an existing crate when:**
+
 - The feature is a sub-feature of an existing domain
 - It shares the same data models
 - Routes are sub-paths of an existing prefix
 
 ### Complete Steps for Creating a New Domain Crate
 
-Using `aionui-my-feature` as an example:
+Using `open-lecturer-my-feature` as an example:
 
 **Step 1: Create the crate and register it in the workspace**
 
-1. Create the directory `crates/aionui-my-feature/`
+1. Create the directory `crates/open-lecturer-my-feature/`
 2. Add the workspace member in root `Cargo.toml`:
    ```toml
    members = [
        # ... existing members
-       "crates/aionui-my-feature",
+       "crates/open-lecturer-my-feature",
    ]
    ```
 3. Register in `[workspace.dependencies]` of root `Cargo.toml`:
    ```toml
-   aionui-my-feature = { path = "crates/aionui-my-feature" }
+   open-lecturer-my-feature = { path = "crates/open-lecturer-my-feature" }
    ```
 4. Use `.workspace = true` for shared dependency versions within the crate
 
 **Step 2: Write the crate following the standard structure**
 
 ```
-crates/aionui-my-feature/
+crates/open-lecturer-my-feature/
 ├── Cargo.toml
 ├── src/
 │   ├── lib.rs        # Export my_feature_routes, MyFeatureService, MyFeatureRouterState
@@ -639,29 +663,32 @@ crates/aionui-my-feature/
     └── my_feature_test.rs
 ```
 
-**Step 3: If database access is needed, add to aionui-db**
+**Step 3: If database access is needed, add to open-lecturer-db**
 
 1. Add Row model in `models/`
 2. Define Repository trait (`I` prefix) and Sqlite implementation in `repository/`
 3. Add migration file in `migrations/` (`NNN_descriptive_name.sql`)
 
-**Step 4: If API types are needed, add to aionui-api-types**
+**Step 4: If API types are needed, add to open-lecturer-api-types**
 
-Define request/response types in `aionui-api-types` to keep API contracts centrally managed.
+Define request/response types in `open-lecturer-api-types` to keep API contracts centrally managed.
 
-**Step 5: Wire into aionui-app**
+**Step 5: Wire into open-lecturer-app**
 
-1. Add dependency in `aionui-app/Cargo.toml`:
+1. Add dependency in `open-lecturer-app/Cargo.toml`:
+
    ```toml
-   aionui-my-feature.workspace = true
+   open-lecturer-my-feature.workspace = true
    ```
 
 2. Add field to `ModuleStates`:
+
    ```rust
    pub my_feature: MyFeatureRouterState,
    ```
 
 3. Write the `build_my_feature_state()` function:
+
    ```rust
    pub fn build_my_feature_state(services: &AppServices) -> MyFeatureRouterState {
        let pool = services.database.pool().clone();
@@ -673,15 +700,17 @@ Define request/response types in `aionui-api-types` to keep API contracts centra
    ```
 
 4. Call it in `build_module_states()`:
+
    ```rust
    my_feature: build_my_feature_state(services),
    ```
 
 5. Register routes in `create_router_with_all_state()`:
+
    ```rust
    let my_feature_authenticated = my_feature_routes(states.my_feature)
        .route_layer(from_fn_with_state(auth_mw_state.clone(), auth_middleware));
-   
+
    let router = Router::new()
        // ... existing routes
        .merge(my_feature_authenticated)
@@ -691,10 +720,11 @@ Define request/response types in `aionui-api-types` to keep API contracts centra
 ### Checklist
 
 Before adding a new crate, confirm:
+
 - [ ] Crate internal structure follows the standard pattern (lib/routes/service/state)
 - [ ] Dependency direction is correct (does not depend on upper-layer or same-layer concrete implementations)
-- [ ] Repository trait defined in aionui-db, implementation uses Sqlite prefix
-- [ ] API types defined in aionui-api-types
+- [ ] Repository trait defined in open-lecturer-db, implementation uses Sqlite prefix
+- [ ] API types defined in open-lecturer-api-types
 - [ ] Routes use `/api/` prefix with kebab-case resource names
 - [ ] Includes corresponding test files
 - [ ] WebSocket events follow `domain.camelCaseAction` naming convention
@@ -704,14 +734,14 @@ Before adding a new crate, confirm:
 ### Managed Node Runtime
 
 Builtin ACP adapters run through the managed Node runtime in
-`crates/aionui-runtime/src/node_runtime/`. Packaged builds activate Node
+`crates/open-lecturer-runtime/src/node_runtime/`. Packaged builds activate Node
 from the managed-resources bundle; download-mode builds install the pinned
 runtime under `{data_dir}/runtime/node`. Adapter commands carry an explicit
 Node executable and do not depend on the ambient `PATH`.
 
 ### Startup PATH Enhancement
 
-`fn main()` calls `aionui_runtime::enhance_process_path()` **before** the
+`fn main()` calls `open_lecturer_runtime::enhance_process_path()` **before** the
 tokio runtime starts, so every downstream `which::which(...)` and
 `Command::new(...)` — including the existing spawn sites across the
 workspace — inherits an enriched `PATH`. Three layers are merged in priority
@@ -727,8 +757,8 @@ logged at `info` level).
 ### Subprocess Spawn Builder
 
 New subprocess spawn sites should go through
-`aionui_runtime::Builder::agent(program)` (for long-running agent CLIs
-whose stdio the caller owns) or `aionui_runtime::Builder::clean_cli(program)`
+`open_lecturer_runtime::Builder::agent(program)` (for long-running agent CLIs
+whose stdio the caller owns) or `open_lecturer_runtime::Builder::clean_cli(program)`
 (for short-lived tools whose output we parse). Both set
 `kill_on_drop(true)` and strip `NODE_OPTIONS`/`NODE_INSPECT`/`NODE_DEBUG`/
 `CLAUDECODE` so debug-profile env doesn't leak into the child.

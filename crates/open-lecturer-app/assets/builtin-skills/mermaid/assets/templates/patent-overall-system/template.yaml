@@ -1,0 +1,16 @@
+id: patent-overall-system
+title: 'Patent FIG — Overall System'
+category: patent
+keywords: [patent, invention, fig 1, overall system]
+required_fields:
+  - figure_number
+  - reference_registry
+  - components
+  - connections
+  - embodiment
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

@@ -1,0 +1,16 @@
+id: graphical-abstract
+title: 'Graphical Abstract'
+category: publication
+keywords: [graphical abstract, abstract figure, paper overview]
+required_fields:
+  - problem
+  - method
+  - system_or_data
+  - key_result
+  - contribution
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

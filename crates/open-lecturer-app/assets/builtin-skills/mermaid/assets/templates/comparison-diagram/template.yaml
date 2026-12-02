@@ -1,0 +1,15 @@
+id: comparison-diagram
+title: 'Comparison Diagram'
+category: comparison
+keywords: [compare, comparison, versus, vs]
+required_fields:
+  - items
+  - shared_dimensions
+  - differences
+  - tradeoffs
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

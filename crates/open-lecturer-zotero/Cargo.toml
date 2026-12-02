@@ -1,0 +1,15 @@
+[package]
+name = "open-lecturer-zotero"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+open-lecturer-api-types.workspace = true
+open-lecturer-auth.workspace = true
+open-lecturer-common.workspace = true
+axum.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

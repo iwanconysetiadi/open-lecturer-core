@@ -1,0 +1,16 @@
+id: publication-overview
+title: 'Publication Overview Figure'
+category: publication
+keywords: [publication, figure 1, overview]
+required_fields:
+  - context
+  - method
+  - evidence
+  - interpretation
+  - scope
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

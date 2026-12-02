@@ -1,0 +1,29 @@
+[package]
+name = "open-lecturer-assistant"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+open-lecturer-common = { workspace = true }
+open-lecturer-api-types = { workspace = true }
+open-lecturer-db = { workspace = true }
+open-lecturer-auth = { workspace = true }
+open-lecturer-extension = { workspace = true }
+open-lecturer-realtime = { workspace = true }
+axum = { workspace = true }
+dirs = { workspace = true }
+include_dir = "0.7"
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tower = { workspace = true, features = ["util"] }
+http-body-util = { workspace = true }

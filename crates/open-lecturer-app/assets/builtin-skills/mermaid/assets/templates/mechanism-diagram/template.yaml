@@ -1,0 +1,16 @@
+id: mechanism-diagram
+title: 'Scientific Mechanism Diagram'
+category: scientific
+keywords: [mechanism, cause, effect, physics]
+required_fields:
+  - initial_state
+  - drivers
+  - intermediate_mechanisms
+  - observable_effects
+  - assumptions
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

@@ -1,0 +1,15 @@
+id: teaching-concept-map
+title: 'Teaching Concept Map'
+category: teaching
+keywords: [concept map, teaching, lesson, lecture]
+required_fields:
+  - prerequisites
+  - core_concepts
+  - relationships
+  - applications
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

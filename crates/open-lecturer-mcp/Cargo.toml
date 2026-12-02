@@ -1,0 +1,33 @@
+[package]
+name = "open-lecturer-mcp"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+open-lecturer-runtime.workspace = true
+open-lecturer-common.workspace = true
+open-lecturer-db.workspace = true
+open-lecturer-api-types.workspace = true
+open-lecturer-auth.workspace = true
+open-lecturer-realtime.workspace = true
+open-lecturer-system.workspace = true
+async-trait.workspace = true
+dashmap.workspace = true
+axum.workspace = true
+dirs.workspace = true
+thiserror.workspace = true
+oauth2.workspace = true
+open.workspace = true
+toml.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+axum.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }
+tracing-subscriber.workspace = true

@@ -1,0 +1,15 @@
+id: research-workflow
+title: 'Research Workflow'
+category: process
+keywords: [research, workflow, study, project]
+required_fields:
+  - stages
+  - inputs
+  - outputs
+  - decision_points
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

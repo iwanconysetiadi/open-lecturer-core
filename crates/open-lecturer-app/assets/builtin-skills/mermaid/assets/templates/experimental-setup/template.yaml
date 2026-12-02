@@ -1,0 +1,16 @@
+id: experimental-setup
+title: 'Experimental Setup'
+category: physical
+keywords: [experiment, apparatus, setup, laboratory]
+required_fields:
+  - source
+  - system_or_sample
+  - sensor_or_detector
+  - acquisition
+  - connections
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

@@ -1,15 +1,15 @@
-name: "🔨 Manual Build"
+name: '🔨 Manual Build'
 
 on:
   workflow_dispatch:
     inputs:
       branch:
-        description: "Branch, tag, or commit to build from"
+        description: 'Branch, tag, or commit to build from'
         required: true
-        default: "main"
+        default: 'main'
         type: string
       platform:
-        description: "Platform to build"
+        description: 'Platform to build'
         required: true
         type: choice
         options:
@@ -20,20 +20,20 @@ on:
           - linux-x64
           - linux-arm64
           - all
-        default: "macos-arm64"
+        default: 'macos-arm64'
 
 permissions:
   contents: read
 
 env:
-  BINARY_NAME: aioncore
+  BINARY_NAME: open-lecturer-core
   CARGO_TERM_COLOR: always
-  CARGO_HTTP_TIMEOUT: "600"
-  CARGO_NET_RETRY: "10"
+  CARGO_HTTP_TIMEOUT: '600'
+  CARGO_NET_RETRY: '10'
   # cross commit used by the v0.1.39/v0.1.40 Linux ARM64 release builds.
-  CROSS_GIT_REV: "29d00c7803f221f1b3f35e561b03792368fb8339"
-  LINUX_X64_GLIBC_MAX: "GLIBC_2.34"
-  LINUX_ARM64_GLIBC_MAX: "GLIBC_2.30"
+  CROSS_GIT_REV: '29d00c7803f221f1b3f35e561b03792368fb8339'
+  LINUX_X64_GLIBC_MAX: 'GLIBC_2.34'
+  LINUX_ARM64_GLIBC_MAX: 'GLIBC_2.30'
 
 jobs:
   prepare-matrix:
@@ -49,12 +49,12 @@ jobs:
         run: |
           PLATFORM="${{ inputs.platform }}"
 
-          MACOS_ARM64='{"platform":"macos-arm64","os":"macos-latest","target":"aarch64-apple-darwin","binary_name":"aioncore","artifact_name":"aioncore-manual-macos-arm64","use_cross":false}'
-          MACOS_X64='{"platform":"macos-x64","os":"macos-latest","target":"x86_64-apple-darwin","binary_name":"aioncore","artifact_name":"aioncore-manual-macos-x64","use_cross":false}'
-          WINDOWS_X64='{"platform":"windows-x64","os":"windows-latest","target":"x86_64-pc-windows-msvc","binary_name":"aioncore.exe","artifact_name":"aioncore-manual-windows-x64","rustflags":"-C target-feature=+crt-static","use_cross":false}'
-          WINDOWS_ARM64='{"platform":"windows-arm64","os":"windows-latest","target":"aarch64-pc-windows-msvc","binary_name":"aioncore.exe","artifact_name":"aioncore-manual-windows-arm64","rustflags":"-C target-feature=+crt-static","use_cross":false}'
-          LINUX_X64='{"platform":"linux-x64","os":"ubuntu-22.04","target":"x86_64-unknown-linux-gnu","binary_name":"aioncore","artifact_name":"aioncore-manual-linux-x64","use_cross":false}'
-          LINUX_ARM64='{"platform":"linux-arm64","os":"ubuntu-latest","target":"aarch64-unknown-linux-gnu","binary_name":"aioncore","artifact_name":"aioncore-manual-linux-arm64","use_cross":true}'
+          MACOS_ARM64='{"platform":"macos-arm64","os":"macos-latest","target":"aarch64-apple-darwin","binary_name":"open-lecturer-core","artifact_name":"open-lecturer-core-manual-macos-arm64","use_cross":false}'
+          MACOS_X64='{"platform":"macos-x64","os":"macos-latest","target":"x86_64-apple-darwin","binary_name":"open-lecturer-core","artifact_name":"open-lecturer-core-manual-macos-x64","use_cross":false}'
+          WINDOWS_X64='{"platform":"windows-x64","os":"windows-latest","target":"x86_64-pc-windows-msvc","binary_name":"open-lecturer-core.exe","artifact_name":"open-lecturer-core-manual-windows-x64","rustflags":"-C target-feature=+crt-static","use_cross":false}'
+          WINDOWS_ARM64='{"platform":"windows-arm64","os":"windows-latest","target":"aarch64-pc-windows-msvc","binary_name":"open-lecturer-core.exe","artifact_name":"open-lecturer-core-manual-windows-arm64","rustflags":"-C target-feature=+crt-static","use_cross":false}'
+          LINUX_X64='{"platform":"linux-x64","os":"ubuntu-22.04","target":"x86_64-unknown-linux-gnu","binary_name":"open-lecturer-core","artifact_name":"open-lecturer-core-manual-linux-x64","use_cross":false}'
+          LINUX_ARM64='{"platform":"linux-arm64","os":"ubuntu-latest","target":"aarch64-unknown-linux-gnu","binary_name":"open-lecturer-core","artifact_name":"open-lecturer-core-manual-linux-arm64","use_cross":true}'
 
           if [ "$PLATFORM" = "all" ]; then
             MATRIX="{\"include\":[$MACOS_ARM64,$MACOS_X64,$WINDOWS_X64,$WINDOWS_ARM64,$LINUX_X64,$LINUX_ARM64]}"
@@ -99,7 +99,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.95.0"
+          toolchain: '1.95.0'
           targets: ${{ matrix.target }}
 
       - name: Fix MSVC linker (remove Git's link.exe)
@@ -130,9 +130,9 @@ jobs:
           fi
 
           if [[ "${{ matrix.use_cross }}" == "true" ]]; then
-            cross build --release --target ${{ matrix.target }} -p aionui-app
+            cross build --release --target ${{ matrix.target }} -p open-lecturer-app
           else
-            cargo build --release --target ${{ matrix.target }} -p aionui-app
+            cargo build --release --target ${{ matrix.target }} -p open-lecturer-app
           fi
 
       - name: Verify Linux ARM64 GLIBC baseline
@@ -152,7 +152,7 @@ jobs:
           COMMIT_SHORT: ${{ steps.commit.outputs.short }}
         run: |
           mkdir -p dist
-          ARCHIVE="aioncore-${COMMIT_SHORT}-${{ matrix.target }}.tar.gz"
+          ARCHIVE="open-lecturer-core-${COMMIT_SHORT}-${{ matrix.target }}.tar.gz"
           tar -C target/${{ matrix.target }}/release -czf "dist/${ARCHIVE}" ${{ matrix.binary_name }}
           echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_ENV"
 
@@ -163,7 +163,7 @@ jobs:
           COMMIT_SHORT: ${{ steps.commit.outputs.short }}
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          $archive = "aioncore-${env:COMMIT_SHORT}-${{ matrix.target }}.zip"
+          $archive = "open-lecturer-core-${env:COMMIT_SHORT}-${{ matrix.target }}.zip"
           Compress-Archive -Path "target/${{ matrix.target }}/release/${{ matrix.binary_name }}" -DestinationPath "dist/${archive}" -Force
           "ARCHIVE=${archive}" | Out-File -FilePath $env:GITHUB_ENV -Append
 
@@ -191,7 +191,7 @@ jobs:
           PLATFORMS=$(echo "$MATRIX" | jq -r '[.include[].platform] | join(", ")')
           ARTIFACTS=$(echo "$MATRIX" | jq -r '[.include[].artifact_name] | join(", ")')
 
-          echo "## AionCore Manual Build" >> "$GITHUB_STEP_SUMMARY"
+          echo "## OpenLecturerCore Manual Build" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "| Key | Value |" >> "$GITHUB_STEP_SUMMARY"
           echo "|-----|-------|" >> "$GITHUB_STEP_SUMMARY"

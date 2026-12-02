@@ -1,0 +1,17 @@
+id: data-pipeline
+title: 'Data Pipeline'
+category: data
+keywords: [data, pipeline, etl, preprocessing]
+required_fields:
+  - sources
+  - ingestion
+  - transformations
+  - storage
+  - analysis
+  - outputs
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

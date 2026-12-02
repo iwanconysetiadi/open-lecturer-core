@@ -1,0 +1,16 @@
+id: instrumentation-chain
+title: 'Instrumentation Chain'
+category: system
+keywords: [instrumentation, sensor, daq, measurement]
+required_fields:
+  - sensor
+  - signal_conditioning
+  - daq
+  - processing
+  - output
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

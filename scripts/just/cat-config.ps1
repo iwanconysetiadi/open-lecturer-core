@@ -1,9 +1,9 @@
 $ErrorActionPreference = "Stop"
 
-$configFile = if ([string]::IsNullOrWhiteSpace($env:AIONUI_CONFIG_DEV_FILE)) {
-    Join-Path $HOME ".aionui-config-dev/aionui-config.txt"
+$configFile = if ([string]::IsNullOrWhiteSpace($env:OPEN_LECTURER_CONFIG_DEV_FILE)) {
+    Join-Path $HOME ".open-lecturer-config-dev/open-lecturer-config.txt"
 } else {
-    $env:AIONUI_CONFIG_DEV_FILE
+    $env:OPEN_LECTURER_CONFIG_DEV_FILE
 }
 
 if (-not (Test-Path -LiteralPath $configFile -PathType Leaf)) {

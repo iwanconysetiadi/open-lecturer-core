@@ -1,0 +1,16 @@
+id: patent-process-flow
+title: 'Patent Method / Process Flow'
+category: patent
+keywords: [patent, method, process]
+required_fields:
+  - steps
+  - decision_points
+  - inputs
+  - outputs
+  - reference_registry
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

@@ -1,0 +1,16 @@
+id: signal-flow
+title: 'Signal Flow Diagram'
+category: system
+keywords: [signal, flow, processing]
+required_fields:
+  - sources
+  - transformations
+  - branches
+  - feedback
+  - outputs
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

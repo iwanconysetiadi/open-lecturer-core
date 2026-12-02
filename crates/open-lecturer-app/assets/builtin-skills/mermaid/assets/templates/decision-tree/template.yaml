@@ -1,0 +1,15 @@
+id: decision-tree
+title: 'Decision Tree'
+category: process
+keywords: [decision, diagnostic, troubleshoot]
+required_fields:
+  - entry_condition
+  - decision_nodes
+  - branches
+  - terminal_states
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

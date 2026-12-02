@@ -1,0 +1,16 @@
+id: ai-ml-pipeline
+title: 'AI / ML Pipeline'
+category: data
+keywords: [ai, ml, machine learning, neural]
+required_fields:
+  - data
+  - preprocessing
+  - model
+  - training_or_inference
+  - evaluation
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

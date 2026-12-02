@@ -1,0 +1,16 @@
+id: optical-setup
+title: 'Optical / Photonics Setup'
+category: physical
+keywords: [optical, photonics, laser, fiber, interferometer]
+required_fields:
+  - source
+  - optical_components
+  - sample_or_sensor
+  - detector
+  - propagation_direction
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred

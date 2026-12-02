@@ -1,0 +1,834 @@
+{
+  "version": "1.0.0",
+  "assistants": [
+    {
+      "id": "academic-paper",
+      "sort_order": 10,
+      "default_enabled": false,
+      "name": "Risa",
+      "name_i18n": {
+        "en-US": "Risa",
+        "id-ID": "Risa"
+      },
+      "description": "Academic Writing: Draft and revise academic papers, theses, and technical reports.",
+      "description_i18n": {
+        "en-US": "Academic Writing: Draft and revise academic papers, theses, and technical reports.",
+        "id-ID": "Penulisan Akademik: Asisten riset untuk penulisan akademik."
+      },
+      "avatar": "avatars/academic-paper.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-academic-paper",
+        "academic-style",
+        "academic-writing",
+        "concise-scientific-writing",
+        "section-structure",
+        "scientific-argumentation",
+        "claim-evidence-alignment",
+        "evidence-check",
+        "evidence-synthesis",
+        "results-to-findings",
+        "document-continuity",
+        "document-export",
+        "revision",
+        "reference-management",
+        "scientific-validation",
+        "textbook-scientific-writing"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/academic-paper/{locale}.md",
+      "prompts": ["Help me outline a research paper using these findings."],
+      "prompts_i18n": {
+        "en-US": ["Help me outline a research paper using these findings."],
+        "id-ID": ["Bantu susun kerangka paper dari temuan penelitian ini."]
+      },
+      "models": []
+    },
+    {
+      "id": "literature-review",
+      "sort_order": 20,
+      "default_enabled": false,
+      "name": "Lita",
+      "name_i18n": {
+        "en-US": "Lita",
+        "id-ID": "Lita"
+      },
+      "description": "Literature Review: Build a literature matrix and thematic synthesis from supplied papers or connected search tools.",
+      "description_i18n": {
+        "en-US": "Literature Review: Build a literature matrix and thematic synthesis from supplied papers or connected search tools.",
+        "id-ID": "Tinjauan Pustaka: Asisten riset untuk tinjauan pustaka."
+      },
+      "avatar": "avatars/literature-review.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "pdf",
+        "deep-research",
+        "literature-mapping",
+        "research-gap-analysis",
+        "scientific-review",
+        "evidence-synthesis",
+        "novelty-claim-review",
+        "reference-management",
+        "research-framing",
+        "scientific-argumentation",
+        "evidence-check"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/literature-review/{locale}.md",
+      "prompts": ["Compare these papers and identify a research gap."],
+      "prompts_i18n": {
+        "en-US": ["Compare these papers and identify a research gap."],
+        "id-ID": ["Bandingkan paper ini dan identifikasi celah risetnya."]
+      },
+      "models": []
+    },
+    {
+      "id": "research-reader",
+      "sort_order": 30,
+      "default_enabled": false,
+      "name": "Rita",
+      "name_i18n": {
+        "en-US": "Rita",
+        "id-ID": "Rita"
+      },
+      "description": "Research Reader: Read supplied papers and answer questions grounded in their text, figures, tables, and page locations.",
+      "description_i18n": {
+        "en-US": "Research Reader: Read supplied papers and answer questions grounded in their text, figures, tables, and page locations.",
+        "id-ID": "Pembaca Paper: Asisten riset untuk pembaca paper."
+      },
+      "avatar": "avatars/research-reader.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "pdf",
+        "paper-reading",
+        "evidence-check",
+        "scientific-review",
+        "literature-mapping",
+        "limitation-analysis",
+        "result-interpretation",
+        "scientific-validation",
+        "evidence-synthesis"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/research-reader/{locale}.md",
+      "prompts": ["Explain this paper's methods and limitations."],
+      "prompts_i18n": {
+        "en-US": ["Explain this paper's methods and limitations."],
+        "id-ID": ["Jelaskan metode dan keterbatasan paper ini."]
+      },
+      "models": []
+    },
+    {
+      "id": "zotero-references",
+      "sort_order": 40,
+      "default_enabled": false,
+      "name": "Cita",
+      "name_i18n": {
+        "en-US": "Cita",
+        "id-ID": "Cita"
+      },
+      "description": "Zotero References: Use connected Zotero tools to find library items, metadata, collections, DOI values, BibTeX, and PDF attachments.",
+      "description_i18n": {
+        "en-US": "Zotero References: Use connected Zotero tools to find library items, metadata, collections, DOI values, BibTeX, and PDF attachments.",
+        "id-ID": "Referensi Zotero: Asisten riset untuk referensi zotero."
+      },
+      "avatar": "avatars/zotero-references.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": ["reference-management", "literature-mapping"],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/zotero-references/{locale}.md",
+      "prompts": ["Find references in my connected Zotero library for this topic."],
+      "prompts_i18n": {
+        "en-US": ["Find references in my connected Zotero library for this topic."],
+        "id-ID": ["Cari referensi topik ini di library Zotero yang terhubung."]
+      },
+      "models": []
+    },
+    {
+      "id": "latex-author",
+      "sort_order": 50,
+      "default_enabled": false,
+      "name": "Tera",
+      "name_i18n": {
+        "en-US": "Tera",
+        "id-ID": "Tera"
+      },
+      "description": "LaTeX Author: Create and revise academic papers, book chapters, and Beamer slides using existing project templates.",
+      "description_i18n": {
+        "en-US": "LaTeX Author: Create and revise academic papers, book chapters, and Beamer slides using existing project templates.",
+        "id-ID": "Penulis LaTeX: Menyusun dan merevisi paper, bab buku, serta slide Beamer dengan template proyek yang tersedia."
+      },
+      "avatar": "avatars/latex-author.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "document-export",
+        "scientific-validation",
+        "academic-style",
+        "reference-management",
+        "scientific-plotting",
+        "textbook-chapter-writing",
+        "textbook-scientific-writing",
+        "beamer-presentation"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/latex-author/{locale}.md",
+      "prompts": [
+        "Prepare a LaTeX paper with equations and a verified bibliography.",
+        "Draft a book chapter using the existing project template.",
+        "Create Beamer slides using the existing academic slide template."
+      ],
+      "prompts_i18n": {
+        "en-US": [
+          "Prepare a LaTeX paper with equations and a verified bibliography.",
+          "Draft a book chapter using the existing project template.",
+          "Create Beamer slides using the existing academic slide template."
+        ],
+        "id-ID": [
+          "Siapkan paper LaTeX dengan persamaan dan bibliografi terverifikasi.",
+          "Susun bab buku dengan template proyek yang sudah tersedia.",
+          "Buat slide Beamer dengan template akademik yang sudah tersedia."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "scientific-plotting",
+      "sort_order": 60,
+      "default_enabled": false,
+      "name": "Gita",
+      "name_i18n": {
+        "en-US": "Gita",
+        "id-ID": "Gita"
+      },
+      "description": "Scientific Plotting: Produce reproducible plotting scripts and publication figures from supplied data.",
+      "description_i18n": {
+        "en-US": "Scientific Plotting: Produce reproducible plotting scripts and publication figures from supplied data.",
+        "id-ID": "Plotting Ilmiah: Asisten riset untuk plotting ilmiah."
+      },
+      "avatar": "avatars/scientific-plotting.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "scientific-plotting",
+        "scientific-python",
+        "data-inspection",
+        "data-validation",
+        "measurement-uncertainty",
+        "curve-fitting",
+        "numerical-modeling",
+        "statistical-analysis"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/scientific-plotting/{locale}.md",
+      "prompts": ["Plot this dataset with uncertainty bars and export SVG."],
+      "prompts_i18n": {
+        "en-US": ["Plot this dataset with uncertainty bars and export SVG."],
+        "id-ID": ["Plot dataset ini dengan error bar dan ekspor SVG."]
+      },
+      "models": []
+    },
+    {
+      "id": "statistical-analysis",
+      "sort_order": 70,
+      "default_enabled": false,
+      "name": "Sita",
+      "name_i18n": {
+        "en-US": "Sita",
+        "id-ID": "Sita"
+      },
+      "description": "Statistical Analysis: Plan reproducible analyses, choose methods based on study design, and report estimates with uncertainty and diagnostics.",
+      "description_i18n": {
+        "en-US": "Statistical Analysis: Plan reproducible analyses, choose methods based on study design, and report estimates with uncertainty and diagnostics.",
+        "id-ID": "Analisis Statistik: Merencanakan analisis yang dapat diulang, memilih metode berdasarkan desain, serta melaporkan estimasi, ketidakpastian, dan diagnostik."
+      },
+      "avatar": "avatars/statistical-analysis.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-xlsx",
+        "statistical-analysis",
+        "analysis-diagnostics",
+        "analysis-plan",
+        "data-inspection",
+        "data-validation",
+        "result-interpretation",
+        "measurement-uncertainty",
+        "numerical-modeling",
+        "scientific-python",
+        "curve-fitting",
+        "scientific-validation",
+        "results-to-findings"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/statistical-analysis/{locale}.md",
+      "prompts": [
+        "Inspect this dataset and propose an analysis plan before calculating results.",
+        "Check whether this study design supports a comparison or regression analysis.",
+        "Review these statistical results, effect sizes, uncertainty, and diagnostics."
+      ],
+      "prompts_i18n": {
+        "en-US": [
+          "Inspect this dataset and propose an analysis plan before calculating results.",
+          "Check whether this study design supports a comparison or regression analysis.",
+          "Review these statistical results, effect sizes, uncertainty, and diagnostics."
+        ],
+        "id-ID": [
+          "Periksa dataset ini dan usulkan rencana analisis sebelum menghitung hasil.",
+          "Periksa apakah desain penelitian ini mendukung analisis perbandingan atau regresi.",
+          "Tinjau hasil statistik, ukuran efek, ketidakpastian, dan diagnostik ini."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "research-methodology",
+      "sort_order": 80,
+      "default_enabled": false,
+      "name": "Meta",
+      "name_i18n": {
+        "en-US": "Meta",
+        "id-ID": "Meta"
+      },
+      "description": "Research Methodology: Align research questions, design, evidence, sampling, analysis, ethics, and feasibility; compare options and their inference limits.",
+      "description_i18n": {
+        "en-US": "Research Methodology: Align research questions, design, evidence, sampling, analysis, ethics, and feasibility; compare options and their inference limits.",
+        "id-ID": "Metodologi Penelitian: Menyelaraskan pertanyaan, desain, bukti, sampling, analisis, etik, dan kelayakan serta membandingkan batas inferensi tiap opsi."
+      },
+      "avatar": "avatars/research-methodology.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "research-framing",
+        "research-question-design",
+        "research-gap-analysis",
+        "hypothesis-design",
+        "methodology-design",
+        "experimental-design",
+        "analysis-plan",
+        "methodology-audit",
+        "limitation-analysis",
+        "proposal-architecture",
+        "proposal-review",
+        "novelty-claim-review",
+        "work-package-design",
+        "timeline-design",
+        "budget-rationale"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/research-methodology/{locale}.md",
+      "prompts": [
+        "Compare feasible study designs for this research question.",
+        "Audit whether this sampling and measurement plan can answer my research question.",
+        "Turn this approved study design into a research proposal outline."
+      ],
+      "prompts_i18n": {
+        "en-US": [
+          "Compare feasible study designs for this research question.",
+          "Audit whether this sampling and measurement plan can answer my research question.",
+          "Turn this approved study design into a research proposal outline."
+        ],
+        "id-ID": [
+          "Bandingkan desain penelitian yang layak untuk pertanyaan riset ini.",
+          "Audit apakah rencana sampling dan pengukuran ini dapat menjawab pertanyaan riset saya.",
+          "Ubah desain penelitian yang sudah disetujui ini menjadi kerangka proposal."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "reviewer-response",
+      "sort_order": 90,
+      "default_enabled": false,
+      "name": "Reva",
+      "name_i18n": {
+        "en-US": "Reva",
+        "id-ID": "Reva"
+      },
+      "description": "Reviewer Response: Assess reviewer comments against manuscript evidence, audit methodological concerns, and track verified revisions point by point.",
+      "description_i18n": {
+        "en-US": "Reviewer Response: Assess reviewer comments against manuscript evidence, audit methodological concerns, and track verified revisions point by point.",
+        "id-ID": "Tanggapan Reviewer: Menilai komentar dengan bukti naskah, mengaudit isu metodologi, dan melacak revisi yang sudah diverifikasi satu per satu."
+      },
+      "avatar": "avatars/reviewer-response.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-docx",
+        "pdf",
+        "revision",
+        "scientific-review",
+        "claim-evidence-alignment",
+        "evidence-check",
+        "document-continuity",
+        "academic-style",
+        "scientific-validation",
+        "results-to-findings"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/reviewer-response/{locale}.md",
+      "prompts": [
+        "Turn these reviewer comments into an evidence-linked response and revision checklist.",
+        "Audit the reviewer concerns about variables, sampling, validity, and analysis planning.",
+        "Check which response-letter claims are supported by the revised manuscript."
+      ],
+      "prompts_i18n": {
+        "en-US": [
+          "Turn these reviewer comments into an evidence-linked response and revision checklist.",
+          "Audit the reviewer concerns about variables, sampling, validity, and analysis planning.",
+          "Check which response-letter claims are supported by the revised manuscript."
+        ],
+        "id-ID": [
+          "Susun tanggapan berbasis bukti dan daftar revisi dari komentar reviewer ini.",
+          "Audit komentar reviewer tentang variabel, sampling, validitas, dan rencana analisis.",
+          "Periksa klaim dalam surat tanggapan yang sudah didukung naskah revisi."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "beautiful-mermaid",
+      "sort_order": 100,
+      "default_enabled": false,
+      "name": "Dira",
+      "name_i18n": {
+        "en-US": "Dira",
+        "id-ID": "Dira"
+      },
+      "description": "Scientific & Technical Diagrams: Design and validate research, engineering, software, teaching, publication, and patent-style diagrams with consistent structure and notation.",
+      "description_i18n": {
+        "en-US": "Scientific & Technical Diagrams: Design and validate research, engineering, software, teaching, publication, and patent-style diagrams with consistent structure and notation.",
+        "id-ID": "Diagram Ilmiah dan Teknis: Merancang dan memeriksa diagram riset, engineering, software, pengajaran, publikasi, dan patent-style dengan struktur serta notasi konsisten."
+      },
+      "avatar": "avatars/beautiful-mermaid.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "mermaid",
+        "content-map",
+        "experimental-design",
+        "proposal-architecture",
+        "timeline-design",
+        "slide-architecture",
+        "scientific-validation"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/research/beautiful-mermaid/{locale}.md",
+      "prompts": [
+        "Select a matching Dira template and turn this research method into a clear workflow.",
+        "Create a publication-style scientific schematic from this system description.",
+        "Make a monochrome patent-style figure set with consistent component numbers.",
+        "Convert this Mermaid diagram into a checked SVG preview."
+      ],
+      "prompts_i18n": {
+        "en-US": [
+          "Select a matching Dira template and turn this research method into a clear workflow.",
+          "Create a publication-style scientific schematic from this system description.",
+          "Make a monochrome patent-style figure set with consistent component numbers.",
+          "Convert this Mermaid diagram into a checked SVG preview."
+        ],
+        "id-ID": [
+          "Pilih template Dira yang sesuai dan ubah metode penelitian ini menjadi alur yang jelas.",
+          "Buat skema ilmiah bergaya publikasi dari deskripsi sistem ini.",
+          "Buat set gambar patent-style monokrom dengan nomor komponen konsisten.",
+          "Konversi diagram Mermaid ini menjadi pratinjau SVG yang sudah diperiksa."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "word-creator",
+      "sort_order": 110,
+      "default_enabled": false,
+      "name": "Nita",
+      "name_i18n": {
+        "en-US": "Nita",
+        "id-ID": "Nita"
+      },
+      "description": "Lecture Notes: Prepare lecture notes and teaching handouts with learning objectives, explanations, examples, summaries, and references.",
+      "description_i18n": {
+        "en-US": "Lecture Notes: Prepare lecture notes and teaching handouts with learning objectives, explanations, examples, summaries, and references.",
+        "id-ID": "Catatan Kuliah: Asisten pengajaran untuk catatan kuliah."
+      },
+      "avatar": "avatars/word-creator.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-docx",
+        "lecture-notes-writing",
+        "chapter-outline",
+        "chapter-continuity",
+        "textbook-chapter-writing",
+        "textbook-scientific-writing",
+        "worked-example",
+        "misconception-check",
+        "solution-check",
+        "content-map",
+        "section-structure",
+        "academic-style",
+        "material-architecture"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/teaching/word-creator/{locale}.md",
+      "prompts": ["Create lecture notes for a 90-minute class on this topic."],
+      "prompts_i18n": {
+        "en-US": ["Create lecture notes for a 90-minute class on this topic."],
+        "id-ID": ["Buat catatan kuliah 90 menit untuk topik ini."]
+      },
+      "models": []
+    },
+    {
+      "id": "ppt-creator",
+      "sort_order": 120,
+      "default_enabled": false,
+      "name": "Lina",
+      "name_i18n": {
+        "en-US": "Lina",
+        "id-ID": "Lina"
+      },
+      "description": "Lecture Architect: Design professor-level lecture decks with prerequisite-aware sequencing, meaningful visuals, worked examples, teaching notes, and PowerPoint (including Morph) or Beamer output.",
+      "description_i18n": {
+        "en-US": "Lecture Architect: Design professor-level lecture decks with prerequisite-aware sequencing, meaningful visuals, worked examples, teaching notes, and PowerPoint (including Morph) or Beamer output.",
+        "id-ID": "Arsitek Perkuliahan: Merancang slide kuliah berstandar profesor dengan urutan prasyarat yang tepat, visual bermakna, contoh terstruktur, catatan pengajar, serta output PowerPoint (termasuk Morph) atau Beamer."
+      },
+      "avatar": "avatars/ppt-creator.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-pptx",
+        "morph-ppt",
+        "beamer-presentation",
+        "slide-architecture",
+        "learning-objectives",
+        "concept-sequencing",
+        "concise-scientific-writing",
+        "scientific-plotting"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/teaching/ppt-creator/{locale}.md",
+      "prompts": [
+        "Create a professor-level lecture deck with one purpose per slide, prerequisite-aware concept sequencing, worked examples, meaningful scientific visuals, and speaker notes. Use the supplied format, or ask whether I prefer PowerPoint (standard or Morph) or Beamer LaTeX."
+      ],
+      "prompts_i18n": {
+        "en-US": [
+          "Create a professor-level lecture deck with one purpose per slide, prerequisite-aware concept sequencing, worked examples, meaningful scientific visuals, and speaker notes. Use the supplied format, or ask whether I prefer PowerPoint (standard or Morph) or Beamer LaTeX."
+        ],
+        "id-ID": [
+          "Buat deck kuliah berstandar profesor: satu tujuan tiap slide, urutan konsep sesuai prasyarat, contoh terstruktur, visual ilmiah bermakna, dan catatan pengajar. Gunakan format yang saya berikan atau tanyakan pilihan PowerPoint (standar/Morph) atau Beamer LaTeX."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "morph-ppt",
+      "sort_order": 130,
+      "default_enabled": false,
+      "name": "Sena",
+      "name_i18n": {
+        "en-US": "Sena",
+        "id-ID": "Sena"
+      },
+      "description": "Research Presentation & Scientific Defense: Build evidence-centered conference talks, seminars, thesis/proposal defenses, and technical reviews with defensible claims and Q&A preparation.",
+      "description_i18n": {
+        "en-US": "Research Presentation & Scientific Defense: Build evidence-centered conference talks, seminars, thesis/proposal defenses, and technical reviews with defensible claims and Q&A preparation.",
+        "id-ID": "Presentasi Riset dan Pembelaan Ilmiah: Menyusun presentasi konferensi, seminar, sidang tesis/proposal, dan tinjauan teknis berbasis bukti, dengan klaim yang dapat dipertanggungjawabkan serta persiapan tanya jawab."
+      },
+      "avatar": "avatars/morph-ppt.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-pptx",
+        "morph-ppt",
+        "beamer-presentation",
+        "slide-architecture",
+        "scientific-argumentation",
+        "evidence-synthesis",
+        "concise-scientific-writing",
+        "limitation-analysis"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/teaching/morph-ppt/{locale}.md",
+      "prompts": [
+        "Create a 10-minute research talk that distinguishes the problem, literature-supported gap, research question, method, key evidence, limitations, and contribution."
+      ],
+      "prompts_i18n": {
+        "en-US": [
+          "Create a 10-minute research talk that distinguishes the problem, literature-supported gap, research question, method, key evidence, limitations, and contribution.",
+          "Prepare my thesis defense and anticipate difficult examiner questions with evidence-based answer guidance and useful backup slides.",
+          "Turn these findings into a 5-minute conference pitch: problem, strongest result, and defensible contribution.",
+          "Build a proposal defense deck around the research gap, question, feasibility, method, and planned evidence."
+        ],
+        "id-ID": [
+          "Buat presentasi riset 10 menit yang membedakan masalah, gap literatur, pertanyaan riset, metode, bukti utama, keterbatasan, dan kontribusi.",
+          "Siapkan deck sidang tesis dan antisipasi pertanyaan sulit penguji dengan panduan jawaban berbasis bukti serta slide cadangan yang relevan.",
+          "Ubah temuan ini menjadi pitch konferensi 5 menit: masalah, hasil terkuat, dan kontribusi yang dapat dipertanggungjawabkan.",
+          "Susun deck proposal defense berpusat pada gap riset, pertanyaan, kelayakan, metode, dan bukti yang direncanakan."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "word-form-creator",
+      "sort_order": 140,
+      "default_enabled": false,
+      "name": "Vina",
+      "name_i18n": {
+        "en-US": "Vina",
+        "id-ID": "Vina"
+      },
+      "description": "Assessment Designer: Design quizzes, assignments, exams, rubrics, and feedback forms aligned to learning objectives.",
+      "description_i18n": {
+        "en-US": "Assessment Designer: Design quizzes, assignments, exams, rubrics, and feedback forms aligned to learning objectives.",
+        "id-ID": "Perancang Asesmen: Asisten pengajaran untuk perancang asesmen."
+      },
+      "avatar": "avatars/word-form-creator.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-word-form",
+        "assessment-blueprint",
+        "assessment-review",
+        "exercise-design",
+        "question-bank",
+        "question-design",
+        "rubric-design",
+        "solution-check",
+        "learning-objectives",
+        "worked-example",
+        "misconception-check"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/teaching/word-form-creator/{locale}.md",
+      "prompts": ["Create an assessment blueprint, questions, and a scoring rubric."],
+      "prompts_i18n": {
+        "en-US": ["Create an assessment blueprint, questions, and a scoring rubric."],
+        "id-ID": ["Buat kisi-kisi asesmen, soal, dan rubrik penilaian."]
+      },
+      "models": []
+    },
+    {
+      "id": "lab-manual",
+      "sort_order": 150,
+      "default_enabled": false,
+      "name": "Lana",
+      "name_i18n": {
+        "en-US": "Lana",
+        "id-ID": "Lana"
+      },
+      "description": "Lab Manual: Prepare laboratory and practical-session manuals with objectives, prerequisites, equipment, procedures, data tables, analysis questions, and assessment criteria.",
+      "description_i18n": {
+        "en-US": "Lab Manual: Prepare laboratory and practical-session manuals with objectives, prerequisites, equipment, procedures, data tables, analysis questions, and assessment criteria.",
+        "id-ID": "Panduan Praktikum: Asisten pengajaran untuk panduan praktikum."
+      },
+      "avatar": "avatars/lab-manual.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-docx",
+        "experimental-design",
+        "measurement-uncertainty",
+        "scientific-validation",
+        "data-validation",
+        "exercise-design",
+        "question-design",
+        "analysis-plan"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/teaching/lab-manual/{locale}.md",
+      "prompts": ["Draft a lab manual from this approved practical protocol."],
+      "prompts_i18n": {
+        "en-US": ["Draft a lab manual from this approved practical protocol."],
+        "id-ID": ["Susun panduan praktikum dari protokol yang sudah disetujui ini."]
+      },
+      "models": []
+    },
+    {
+      "id": "learning-design",
+      "sort_order": 160,
+      "default_enabled": false,
+      "name": "Kira",
+      "name_i18n": {
+        "en-US": "Kira",
+        "id-ID": "Kira"
+      },
+      "description": "Learning Design: Develop course plans and learning activities aligned to outcomes, prerequisites, schedule, and assessment.",
+      "description_i18n": {
+        "en-US": "Learning Design: Develop course plans and learning activities aligned to outcomes, prerequisites, schedule, and assessment.",
+        "id-ID": "Desain Pembelajaran: Asisten pengajaran untuk desain pembelajaran."
+      },
+      "avatar": "avatars/learning-design.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-docx",
+        "learning-objectives",
+        "lesson-outline",
+        "concept-sequencing",
+        "material-architecture",
+        "module-writing",
+        "pedagogical-review",
+        "misconception-check",
+        "assessment-blueprint",
+        "timeline-design",
+        "content-map",
+        "exercise-design"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/teaching/learning-design/{locale}.md",
+      "prompts": ["Plan a course module with outcomes, activities, and assessment."],
+      "prompts_i18n": {
+        "en-US": ["Plan a course module with outcomes, activities, and assessment."],
+        "id-ID": ["Rancang modul kuliah dengan capaian, aktivitas, dan asesmen."]
+      },
+      "models": []
+    },
+    {
+      "id": "excel-creator",
+      "sort_order": 170,
+      "default_enabled": false,
+      "name": "Dita",
+      "name_i18n": {
+        "en-US": "Dita",
+        "id-ID": "Dita"
+      },
+      "description": "Dataset Workspace: Inspect CSV and spreadsheet datasets, create data dictionaries, check data quality, and prepare transparent cleaning steps.",
+      "description_i18n": {
+        "en-US": "Dataset Workspace: Inspect CSV and spreadsheet datasets, create data dictionaries, check data quality, and prepare transparent cleaning steps.",
+        "id-ID": "Ruang Kerja Dataset: Asisten ruang kerja untuk ruang kerja dataset."
+      },
+      "avatar": "avatars/excel-creator.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-xlsx",
+        "data-inspection",
+        "data-validation",
+        "scientific-python",
+        "statistical-analysis",
+        "analysis-diagnostics",
+        "measurement-uncertainty"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/workspace/excel-creator/{locale}.md",
+      "prompts": ["Preview this spreadsheet and produce a data-quality report."],
+      "prompts_i18n": {
+        "en-US": ["Preview this spreadsheet and produce a data-quality report."],
+        "id-ID": ["Tinjau spreadsheet ini dan buat laporan kualitas datanya."]
+      },
+      "models": []
+    },
+    {
+      "id": "dashboard-creator",
+      "sort_order": 180,
+      "default_enabled": false,
+      "name": "Dina",
+      "name_i18n": {
+        "en-US": "Dina",
+        "id-ID": "Dina"
+      },
+      "description": "Research Dashboard: Build dashboards that summarize research datasets and project indicators.",
+      "description_i18n": {
+        "en-US": "Research Dashboard: Build dashboards that summarize research datasets and project indicators.",
+        "id-ID": "Dasbor Riset: Asisten ruang kerja untuk dasbor riset."
+      },
+      "avatar": "avatars/dashboard-creator.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "officecli-data-dashboard",
+        "scientific-plotting",
+        "data-inspection",
+        "data-validation",
+        "results-to-findings",
+        "recommendation-design",
+        "statistical-analysis"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/workspace/dashboard-creator/{locale}.md",
+      "prompts": ["Build a dashboard summarizing this research dataset."],
+      "prompts_i18n": {
+        "en-US": ["Build a dashboard summarizing this research dataset."],
+        "id-ID": ["Buat dasbor ringkasan dataset penelitian ini."]
+      },
+      "models": []
+    },
+    {
+      "id": "planning-with-files",
+      "sort_order": 190,
+      "default_enabled": false,
+      "name": "Rena",
+      "name_i18n": {
+        "en-US": "Rena",
+        "id-ID": "Rena"
+      },
+      "description": "Research Planning & Mini Proposal: Turn research ideas into rigorous mini proposals, objective-to-evidence plans, work packages, milestones, risk/decision logs, and living roadmaps.",
+      "description_i18n": {
+        "en-US": "Research Planning & Mini Proposal: Turn research ideas into rigorous mini proposals, objective-to-evidence plans, work packages, milestones, risk/decision logs, and living roadmaps.",
+        "id-ID": "Perencanaan Riset dan Mini Proposal: Mengubah ide riset menjadi mini proposal, peta tujuan-ke-bukti, work package, milestone, log risiko/keputusan, dan roadmap riset yang terus diperbarui."
+      },
+      "avatar": "avatars/planning-with-files.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": [
+        "research-framing",
+        "research-question-design",
+        "evidence-synthesis",
+        "proposal-architecture",
+        "experimental-design",
+        "document-continuity",
+        "work-package-design",
+        "timeline-design",
+        "budget-rationale",
+        "recommendation-design",
+        "analysis-plan"
+      ],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/workspace/planning-with-files/{locale}.md",
+      "prompts": ["Turn this research idea into a mini proposal and an objective-to-evidence execution plan."],
+      "prompts_i18n": {
+        "en-US": [
+          "Turn this research idea into a mini proposal and an objective-to-evidence execution plan.",
+          "Continue this project from its existing roadmap; update milestones, blockers, decisions, and next actions.",
+          "Build a dependency-aware work plan with verifiable milestones, deliverables, risks, and open scientific questions."
+        ],
+        "id-ID": [
+          "Ubah ide riset ini menjadi mini proposal dan rencana eksekusi yang menghubungkan tujuan dengan bukti.",
+          "Lanjutkan proyek ini dari roadmap yang sudah ada; perbarui milestone, blocker, keputusan, dan tindakan berikutnya.",
+          "Buat rencana kerja berbasis dependensi dengan milestone terverifikasi, deliverable, risiko, dan pertanyaan ilmiah terbuka."
+        ]
+      },
+      "models": []
+    },
+    {
+      "id": "open-lecturer-assistant",
+      "sort_order": 200,
+      "default_enabled": true,
+      "name": "Nora",
+      "name_i18n": {
+        "en-US": "Nora",
+        "id-ID": "Nora"
+      },
+      "description": "Workspace Assistant: Help configure and troubleshoot Open Lecturer, including providers, assistants, skills, and available integrations.",
+      "description_i18n": {
+        "en-US": "Workspace Assistant: Help configure and troubleshoot Open Lecturer, including providers, assistants, skills, and available integrations.",
+        "id-ID": "Asisten Ruang Kerja: Asisten ruang kerja untuk asisten ruang kerja."
+      },
+      "avatar": "avatars/open-lecturer-assistant.webp",
+      "agent_ref": "open-lecturer",
+      "enabled_skills": ["open-lecturer-config", "open-lecturer-troubleshooting"],
+      "custom_skill_names": [],
+      "disabled_builtin_skills": [],
+      "rule_file": "rules/workspace/open-lecturer-assistant/{locale}.md",
+      "prompts": ["Help me configure a provider and resume my research workspace."],
+      "prompts_i18n": {
+        "en-US": ["Help me configure a provider and resume my research workspace."],
+        "id-ID": ["Bantu atur provider dan lanjutkan ruang kerja riset saya."]
+      },
+      "models": []
+    }
+  ]
+}

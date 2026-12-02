@@ -1,0 +1,9 @@
+[package]
+name = "open-lecturer-team-prompts"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+open-lecturer-api-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true

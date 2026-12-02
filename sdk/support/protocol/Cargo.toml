@@ -1,0 +1,18 @@
+[package]
+name = "open-lecturer-sdk-protocol"
+description = "JSON stream protocol (events, commands, approval manager) for lecturer_sdk host integration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+open-lecturer-sdk-types.workspace = true
+
+tracing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+workspace-hack.workspace = true
+
+[dev-dependencies]
+rstest.workspace = true

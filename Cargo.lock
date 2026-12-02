@@ -115,942 +115,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aion-agent"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-compact",
- "aion-config",
- "aion-mcp",
- "aion-memory",
- "aion-protocol",
- "aion-providers",
- "aion-skills",
- "aion-tools",
- "aion-types",
- "anyhow",
- "async-trait",
- "chrono",
- "crossterm",
- "dirs",
- "futures",
- "glob",
- "is-terminal",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "uuid",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-compact"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "regex",
- "serde",
- "serde_json",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-config"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-compact",
- "aion-process",
- "aion-types",
- "anyhow",
- "chrono",
- "dirs",
- "glob",
- "reqwest",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "toml 1.1.2+spec-1.1.0",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "which 8.0.3",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-mcp"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-config",
- "aion-protocol",
- "aion-tools",
- "aion-types",
- "anyhow",
- "async-trait",
- "futures",
- "reqwest",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-memory"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-config",
- "chrono",
- "serde",
- "serde_yaml",
- "thiserror 2.0.18",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-process"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "libc",
- "tokio",
- "windows-sys 0.61.2",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-protocol"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-types",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-providers"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-config",
- "aion-types",
- "anyhow",
- "async-trait",
- "aws-config",
- "aws-credential-types",
- "aws-sdk-sts",
- "aws-sigv4",
- "base64",
- "chrono",
- "dirs",
- "futures",
- "http 1.4.0",
- "jsonwebtoken 10.4.0",
- "reqwest",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "url",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-skills"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-config",
- "aion-mcp",
- "aion-process",
- "aion-types",
- "anyhow",
- "async-trait",
- "dirs",
- "futures",
- "glob",
- "libc",
- "notify",
- "regex",
- "serde",
- "serde_json",
- "serde_yaml",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "unicode-width",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-tools"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "aion-config",
- "aion-process",
- "aion-protocol",
- "aion-types",
- "anyhow",
- "async-trait",
- "base64",
- "futures",
- "glob",
- "lru",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "workspace-hack",
-]
-
-[[package]]
-name = "aion-types"
-version = "0.2.11"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
-dependencies = [
- "async-trait",
- "base64",
- "chrono",
- "serde",
- "serde_json",
- "workspace-hack",
-]
-
-[[package]]
-name = "aionui-ai-agent"
-version = "0.2.2"
-dependencies = [
- "agent-client-protocol",
- "aion-agent",
- "aion-config",
- "aion-mcp",
- "aion-protocol",
- "aion-providers",
- "aion-types",
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-extension",
- "aionui-mcp",
- "aionui-process",
- "aionui-realtime",
- "aionui-runtime",
- "aionui-session",
- "aionui-system",
- "aionui-team-prompts",
- "async-trait",
- "axum",
- "base64",
- "dashmap",
- "dirs",
- "ed25519-dalek",
- "fs2",
- "futures-util",
- "getrandom 0.2.17",
- "hex",
- "http 1.4.0",
- "libc",
- "mime_guess",
- "regex",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tokio-tungstenite 0.26.2",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "uuid",
- "which 7.0.3",
-]
-
-[[package]]
-name = "aionui-api-types"
-version = "0.2.2"
-dependencies = [
- "aionui-common",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "aionui-app"
-version = "0.2.2"
-dependencies = [
- "aion-config",
- "aionui-ai-agent",
- "aionui-api-types",
- "aionui-assets",
- "aionui-assistant",
- "aionui-auth",
- "aionui-channel",
- "aionui-common",
- "aionui-conversation",
- "aionui-cron",
- "aionui-db",
- "aionui-extension",
- "aionui-file",
- "aionui-mcp",
- "aionui-office",
- "aionui-process",
- "aionui-project",
- "aionui-realtime",
- "aionui-runtime",
- "aionui-session",
- "aionui-session-message",
- "aionui-shell",
- "aionui-sidebar",
- "aionui-skill-runtime",
- "aionui-system",
- "aionui-team",
- "aionui-team-prompts",
- "anyhow",
- "async-trait",
- "axum",
- "base64",
- "chrono",
- "clap",
- "dirs",
- "dunce",
- "futures-util",
- "git2",
- "http-body-util",
- "libc",
- "reqwest",
- "rmcp",
- "rpassword",
- "rust_xlsxwriter",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sqlx",
- "tempfile",
- "tokio",
- "tokio-tungstenite 0.26.2",
- "tower",
- "tower-http",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "uuid",
- "windows-sys 0.61.2",
- "wiremock",
-]
-
-[[package]]
-name = "aionui-assets"
-version = "0.2.2"
-dependencies = [
- "aionui-common",
- "axum",
- "http 1.4.0",
- "http-body-util",
- "mime_guess",
- "rust-embed",
- "sha2 0.10.9",
- "tokio",
- "tower",
-]
-
-[[package]]
-name = "aionui-assistant"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-extension",
- "aionui-realtime",
- "async-trait",
- "axum",
- "chrono",
- "dirs",
- "http-body-util",
- "include_dir",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "aionui-auth"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-common",
- "aionui-db",
- "async-trait",
- "axum",
- "base64",
- "bcrypt",
- "dashmap",
- "getrandom 0.2.17",
- "http-body-util",
- "jsonwebtoken 9.3.1",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tower-http",
- "tracing",
-]
-
-[[package]]
-name = "aionui-channel"
-version = "0.2.2"
-dependencies = [
- "aionui-ai-agent",
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-conversation",
- "aionui-db",
- "aionui-extension",
- "aionui-realtime",
- "async-trait",
- "axum",
- "base64",
- "dashmap",
- "futures-util",
- "getrandom 0.2.17",
- "prost",
- "regex",
- "reqwest",
- "rustls",
- "rustls-native-certs",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "tokio-tungstenite 0.26.2",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "aionui-common"
-version = "0.2.2"
-dependencies = [
- "aes-gcm",
- "async-trait",
- "axum",
- "base64",
- "getrandom 0.2.17",
- "semver",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "aionui-conversation"
-version = "0.2.2"
-dependencies = [
- "aionui-ai-agent",
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-extension",
- "aionui-mcp",
- "aionui-project",
- "aionui-realtime",
- "aionui-runtime",
- "aionui-session",
- "async-trait",
- "axum",
- "base64",
- "chrono",
- "futures-util",
- "regex",
- "serde",
- "serde_json",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "aionui-cron"
-version = "0.2.2"
-dependencies = [
- "aionui-ai-agent",
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-conversation",
- "aionui-db",
- "aionui-realtime",
- "aionui-system",
- "async-trait",
- "axum",
- "chrono",
- "chrono-tz",
- "cron",
- "dashmap",
- "iana-time-zone",
- "serde",
- "serde_json",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
-]
-
-[[package]]
-name = "aionui-db"
-version = "0.2.2"
-dependencies = [
- "aionui-common",
- "async-trait",
- "fs2",
- "serde",
- "serde_json",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "aionui-extension"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-realtime",
- "aionui-runtime",
- "async-trait",
- "axum",
- "dirs",
- "fs2",
- "hex",
- "http-body-util",
- "include_dir",
- "junction",
- "mime_guess",
- "notify",
- "semver",
- "serde",
- "serde_json",
- "serde_yaml",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
- "zip 2.4.2",
-]
-
-[[package]]
-name = "aionui-file"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-project",
- "aionui-realtime",
- "async-trait",
- "axum",
- "base64",
- "dashmap",
- "dirs",
- "git2",
- "ignore",
- "mime_guess",
- "notify",
- "reqwest",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tower-http",
- "tracing",
- "walkdir",
- "zip 2.4.2",
-]
-
-[[package]]
-name = "aionui-mcp"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-realtime",
- "aionui-runtime",
- "aionui-system",
- "async-trait",
- "axum",
- "dashmap",
- "dirs",
- "oauth2",
- "open",
- "reqwest",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "toml 0.8.23",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "aionui-office"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-file",
- "aionui-project",
- "aionui-realtime",
- "aionui-runtime",
- "async-trait",
- "axum",
- "calamine",
- "dashmap",
- "reqwest",
- "rust_xlsxwriter",
- "serde",
- "serde_json",
- "sha1",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "which 7.0.3",
-]
-
-[[package]]
-name = "aionui-process"
-version = "0.2.2"
-dependencies = [
- "aionui-common",
- "aionui-runtime",
- "async-trait",
- "fs2",
- "libc",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tokio-util",
- "tracing",
- "uuid",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "aionui-project"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "async-trait",
- "axum",
- "base64",
- "chrono",
- "git2",
- "http-body-util",
- "ignore",
- "notify",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
- "trash",
- "url",
-]
-
-[[package]]
-name = "aionui-realtime"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "axum",
- "dashmap",
- "futures-util",
- "serde",
- "serde_json",
- "tokio",
- "tokio-tungstenite 0.26.2",
- "tracing",
-]
-
-[[package]]
-name = "aionui-runtime"
-version = "0.2.2"
-dependencies = [
- "dirs",
- "flate2",
- "fs2",
- "hex",
- "libc",
- "reqwest",
- "semver",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tar",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "wait-timeout",
- "walkdir",
- "which 7.0.3",
- "zip 2.4.2",
-]
-
-[[package]]
-name = "aionui-session"
-version = "0.2.2"
-dependencies = [
- "aionui-common",
- "aionui-process",
- "aionui-session",
- "async-trait",
- "base64",
- "futures-util",
- "proptest",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "uuid",
-]
-
-[[package]]
-name = "aionui-session-message"
-version = "0.2.2"
-dependencies = [
- "aionui-ai-agent",
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-conversation",
- "aionui-db",
- "aionui-project",
- "aionui-realtime",
- "async-trait",
- "axum",
- "serde",
- "serde_json",
- "sqlx",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
-]
-
-[[package]]
-name = "aionui-shell"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-runtime",
- "aionui-system",
- "arboard",
- "async-trait",
- "axum",
- "base64",
- "futures-util",
- "http-body-util",
- "open",
- "reqwest",
- "rustls",
- "rustls-native-certs",
- "serde",
- "serde_json",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tokio-tungstenite 0.26.2",
- "tower",
- "tracing",
- "which 7.0.3",
- "wiremock",
-]
-
-[[package]]
-name = "aionui-sidebar"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-conversation",
- "aionui-db",
- "aionui-project",
- "async-trait",
- "axum",
- "base64",
- "http-body-util",
- "serde",
- "serde_json",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "aionui-skill-runtime"
-version = "0.2.2"
-dependencies = [
- "aionui-ai-agent",
- "aionui-api-types",
- "aionui-common",
- "aionui-db",
- "aionui-extension",
- "async-trait",
- "axum",
- "http-body-util",
- "serde",
- "serde_json",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
-]
-
-[[package]]
-name = "aionui-system"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-realtime",
- "aionui-runtime",
- "async-trait",
- "aws-config",
- "aws-sdk-bedrock",
- "axum",
- "dirs",
- "http-body-util",
- "reqwest",
- "semver",
- "serde",
- "serde_json",
- "sqlx",
- "thiserror 2.0.18",
- "tokio",
- "tower",
- "tracing",
- "tracing-subscriber",
- "windows-sys 0.61.2",
- "wiremock",
-]
-
-[[package]]
-name = "aionui-team"
-version = "0.2.2"
-dependencies = [
- "agent-client-protocol",
- "aionui-ai-agent",
- "aionui-api-types",
- "aionui-auth",
- "aionui-common",
- "aionui-db",
- "aionui-project",
- "aionui-realtime",
- "aionui-team-prompts",
- "async-trait",
- "axum",
- "dashmap",
- "futures-util",
- "regex",
- "reqwest",
- "serde",
- "serde_json",
- "sqlx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "aionui-team-prompts"
-version = "0.2.2"
-dependencies = [
- "aionui-api-types",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "allocator-api2"
 version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4175,6 +3239,946 @@ dependencies = [
 ]
 
 [[package]]
+name = "open-lecturer-ai-agent"
+version = "0.2.2"
+dependencies = [
+ "agent-client-protocol",
+ "async-trait",
+ "axum",
+ "base64",
+ "dashmap",
+ "dirs",
+ "ed25519-dalek",
+ "fs2",
+ "futures-util",
+ "getrandom 0.2.17",
+ "hex",
+ "http 1.4.0",
+ "libc",
+ "mime_guess",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-extension",
+ "open-lecturer-mcp",
+ "open-lecturer-process",
+ "open-lecturer-realtime",
+ "open-lecturer-runtime",
+ "open-lecturer-sdk-agent",
+ "open-lecturer-sdk-config",
+ "open-lecturer-sdk-mcp",
+ "open-lecturer-sdk-protocol",
+ "open-lecturer-sdk-providers",
+ "open-lecturer-sdk-types",
+ "open-lecturer-session",
+ "open-lecturer-system",
+ "open-lecturer-team-prompts",
+ "regex",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-tungstenite 0.26.2",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+ "which 7.0.3",
+]
+
+[[package]]
+name = "open-lecturer-api-types"
+version = "0.2.2"
+dependencies = [
+ "open-lecturer-common",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "open-lecturer-app"
+version = "0.2.2"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "axum",
+ "base64",
+ "chrono",
+ "clap",
+ "dirs",
+ "dunce",
+ "futures-util",
+ "git2",
+ "http-body-util",
+ "libc",
+ "open-lecturer-ai-agent",
+ "open-lecturer-api-types",
+ "open-lecturer-assets",
+ "open-lecturer-assistant",
+ "open-lecturer-auth",
+ "open-lecturer-channel",
+ "open-lecturer-common",
+ "open-lecturer-conversation",
+ "open-lecturer-cron",
+ "open-lecturer-db",
+ "open-lecturer-extension",
+ "open-lecturer-file",
+ "open-lecturer-mcp",
+ "open-lecturer-office",
+ "open-lecturer-process",
+ "open-lecturer-project",
+ "open-lecturer-realtime",
+ "open-lecturer-runtime",
+ "open-lecturer-sdk-config",
+ "open-lecturer-session",
+ "open-lecturer-session-message",
+ "open-lecturer-shell",
+ "open-lecturer-sidebar",
+ "open-lecturer-skill-runtime",
+ "open-lecturer-system",
+ "open-lecturer-team",
+ "open-lecturer-team-prompts",
+ "open-lecturer-zotero",
+ "reqwest",
+ "rmcp",
+ "rpassword",
+ "rust_xlsxwriter",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sqlx",
+ "tempfile",
+ "tokio",
+ "tokio-tungstenite 0.26.2",
+ "tower",
+ "tower-http",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "uuid",
+ "windows-sys 0.61.2",
+ "wiremock",
+]
+
+[[package]]
+name = "open-lecturer-assets"
+version = "0.2.2"
+dependencies = [
+ "axum",
+ "http 1.4.0",
+ "http-body-util",
+ "mime_guess",
+ "open-lecturer-common",
+ "rust-embed",
+ "sha2 0.10.9",
+ "tokio",
+ "tower",
+]
+
+[[package]]
+name = "open-lecturer-assistant"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "chrono",
+ "dirs",
+ "http-body-util",
+ "include_dir",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-extension",
+ "open-lecturer-realtime",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "open-lecturer-auth"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64",
+ "bcrypt",
+ "dashmap",
+ "getrandom 0.2.17",
+ "http-body-util",
+ "jsonwebtoken 9.3.1",
+ "open-lecturer-api-types",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tower-http",
+ "tracing",
+]
+
+[[package]]
+name = "open-lecturer-channel"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64",
+ "dashmap",
+ "futures-util",
+ "getrandom 0.2.17",
+ "open-lecturer-ai-agent",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-conversation",
+ "open-lecturer-db",
+ "open-lecturer-extension",
+ "open-lecturer-realtime",
+ "prost",
+ "regex",
+ "reqwest",
+ "rustls",
+ "rustls-native-certs",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-tungstenite 0.26.2",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "open-lecturer-common"
+version = "0.2.2"
+dependencies = [
+ "aes-gcm",
+ "async-trait",
+ "axum",
+ "base64",
+ "getrandom 0.2.17",
+ "semver",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "open-lecturer-conversation"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64",
+ "chrono",
+ "futures-util",
+ "open-lecturer-ai-agent",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-extension",
+ "open-lecturer-mcp",
+ "open-lecturer-project",
+ "open-lecturer-realtime",
+ "open-lecturer-runtime",
+ "open-lecturer-session",
+ "regex",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "open-lecturer-cron"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "chrono",
+ "chrono-tz",
+ "cron",
+ "dashmap",
+ "iana-time-zone",
+ "open-lecturer-ai-agent",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-conversation",
+ "open-lecturer-db",
+ "open-lecturer-realtime",
+ "open-lecturer-system",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+]
+
+[[package]]
+name = "open-lecturer-db"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "fs2",
+ "open-lecturer-common",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "open-lecturer-extension"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "dirs",
+ "fs2",
+ "hex",
+ "http-body-util",
+ "include_dir",
+ "junction",
+ "mime_guess",
+ "notify",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-realtime",
+ "open-lecturer-runtime",
+ "semver",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+ "zip 2.4.2",
+]
+
+[[package]]
+name = "open-lecturer-file"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64",
+ "dashmap",
+ "dirs",
+ "git2",
+ "ignore",
+ "mime_guess",
+ "notify",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-project",
+ "open-lecturer-realtime",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tower-http",
+ "tracing",
+ "walkdir",
+ "zip 2.4.2",
+]
+
+[[package]]
+name = "open-lecturer-mcp"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "dashmap",
+ "dirs",
+ "oauth2",
+ "open",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-realtime",
+ "open-lecturer-runtime",
+ "open-lecturer-system",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "toml 0.8.23",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "open-lecturer-office"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "calamine",
+ "dashmap",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-file",
+ "open-lecturer-project",
+ "open-lecturer-realtime",
+ "open-lecturer-runtime",
+ "reqwest",
+ "rust_xlsxwriter",
+ "serde",
+ "serde_json",
+ "sha1",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "which 7.0.3",
+]
+
+[[package]]
+name = "open-lecturer-process"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "fs2",
+ "libc",
+ "open-lecturer-common",
+ "open-lecturer-runtime",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "open-lecturer-project"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64",
+ "chrono",
+ "git2",
+ "http-body-util",
+ "ignore",
+ "notify",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+ "trash",
+ "url",
+]
+
+[[package]]
+name = "open-lecturer-realtime"
+version = "0.2.2"
+dependencies = [
+ "axum",
+ "dashmap",
+ "futures-util",
+ "open-lecturer-api-types",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite 0.26.2",
+ "tracing",
+]
+
+[[package]]
+name = "open-lecturer-runtime"
+version = "0.2.2"
+dependencies = [
+ "dirs",
+ "flate2",
+ "fs2",
+ "hex",
+ "libc",
+ "reqwest",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "wait-timeout",
+ "walkdir",
+ "which 7.0.3",
+ "zip 2.4.2",
+]
+
+[[package]]
+name = "open-lecturer-sdk-agent"
+version = "0.2.11"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "chrono",
+ "crossterm",
+ "dirs",
+ "futures",
+ "glob",
+ "is-terminal",
+ "open-lecturer-sdk-compact",
+ "open-lecturer-sdk-config",
+ "open-lecturer-sdk-mcp",
+ "open-lecturer-sdk-memory",
+ "open-lecturer-sdk-protocol",
+ "open-lecturer-sdk-providers",
+ "open-lecturer-sdk-skills",
+ "open-lecturer-sdk-tools",
+ "open-lecturer-sdk-types",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "uuid",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-compact"
+version = "0.2.11"
+dependencies = [
+ "regex",
+ "serde",
+ "serde_json",
+ "tracing",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-config"
+version = "0.2.11"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "dirs",
+ "glob",
+ "open-lecturer-sdk-compact",
+ "open-lecturer-sdk-process",
+ "open-lecturer-sdk-types",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+ "toml 1.1.2+spec-1.1.0",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "which 8.0.3",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-mcp"
+version = "0.2.11"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "futures",
+ "open-lecturer-sdk-config",
+ "open-lecturer-sdk-protocol",
+ "open-lecturer-sdk-tools",
+ "open-lecturer-sdk-types",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-memory"
+version = "0.2.11"
+dependencies = [
+ "chrono",
+ "open-lecturer-sdk-config",
+ "serde",
+ "serde_yaml",
+ "thiserror 2.0.18",
+ "tracing",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-process"
+version = "0.2.11"
+dependencies = [
+ "libc",
+ "tokio",
+ "windows-sys 0.61.2",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-protocol"
+version = "0.2.11"
+dependencies = [
+ "open-lecturer-sdk-types",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-providers"
+version = "0.2.11"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "aws-config",
+ "aws-credential-types",
+ "aws-sdk-sts",
+ "aws-sigv4",
+ "base64",
+ "chrono",
+ "dirs",
+ "futures",
+ "http 1.4.0",
+ "jsonwebtoken 10.4.0",
+ "open-lecturer-sdk-config",
+ "open-lecturer-sdk-types",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "url",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-skills"
+version = "0.2.11"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "dirs",
+ "futures",
+ "glob",
+ "libc",
+ "notify",
+ "open-lecturer-sdk-config",
+ "open-lecturer-sdk-mcp",
+ "open-lecturer-sdk-process",
+ "open-lecturer-sdk-types",
+ "regex",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "unicode-width",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-tools"
+version = "0.2.11"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "base64",
+ "futures",
+ "glob",
+ "lru",
+ "open-lecturer-sdk-config",
+ "open-lecturer-sdk-process",
+ "open-lecturer-sdk-protocol",
+ "open-lecturer-sdk-types",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-sdk-types"
+version = "0.2.11"
+dependencies = [
+ "async-trait",
+ "base64",
+ "chrono",
+ "serde",
+ "serde_json",
+ "workspace-hack",
+]
+
+[[package]]
+name = "open-lecturer-session"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "base64",
+ "futures-util",
+ "open-lecturer-common",
+ "open-lecturer-process",
+ "open-lecturer-session",
+ "proptest",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+]
+
+[[package]]
+name = "open-lecturer-session-message"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "open-lecturer-ai-agent",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-conversation",
+ "open-lecturer-db",
+ "open-lecturer-project",
+ "open-lecturer-realtime",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+]
+
+[[package]]
+name = "open-lecturer-shell"
+version = "0.2.2"
+dependencies = [
+ "arboard",
+ "async-trait",
+ "axum",
+ "base64",
+ "futures-util",
+ "http-body-util",
+ "open",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-runtime",
+ "open-lecturer-system",
+ "reqwest",
+ "rustls",
+ "rustls-native-certs",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-tungstenite 0.26.2",
+ "tower",
+ "tracing",
+ "which 7.0.3",
+ "wiremock",
+]
+
+[[package]]
+name = "open-lecturer-sidebar"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64",
+ "http-body-util",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-conversation",
+ "open-lecturer-db",
+ "open-lecturer-project",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "open-lecturer-skill-runtime"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "axum",
+ "http-body-util",
+ "open-lecturer-ai-agent",
+ "open-lecturer-api-types",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-extension",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+]
+
+[[package]]
+name = "open-lecturer-system"
+version = "0.2.2"
+dependencies = [
+ "async-trait",
+ "aws-config",
+ "aws-sdk-bedrock",
+ "axum",
+ "dirs",
+ "http-body-util",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-realtime",
+ "open-lecturer-runtime",
+ "reqwest",
+ "semver",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "thiserror 2.0.18",
+ "tokio",
+ "tower",
+ "tracing",
+ "tracing-subscriber",
+ "windows-sys 0.61.2",
+ "wiremock",
+]
+
+[[package]]
+name = "open-lecturer-team"
+version = "0.2.2"
+dependencies = [
+ "agent-client-protocol",
+ "async-trait",
+ "axum",
+ "dashmap",
+ "futures-util",
+ "open-lecturer-ai-agent",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "open-lecturer-db",
+ "open-lecturer-project",
+ "open-lecturer-realtime",
+ "open-lecturer-team-prompts",
+ "regex",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "open-lecturer-team-prompts"
+version = "0.2.2"
+dependencies = [
+ "open-lecturer-api-types",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "open-lecturer-zotero"
+version = "0.2.2"
+dependencies = [
+ "axum",
+ "open-lecturer-api-types",
+ "open-lecturer-auth",
+ "open-lecturer-common",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "openssl-probe"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7117,7 +7121,6 @@ dependencies = [
 [[package]]
 name = "workspace-hack"
 version = "0.1.0"
-source = "git+https://github.com/iOfficeAI/aionrs.git?tag=v0.2.11#8e61a90329fa9f67c4fdf7e97fe02c24dba33f75"
 dependencies = [
  "bitflags",
  "cc",

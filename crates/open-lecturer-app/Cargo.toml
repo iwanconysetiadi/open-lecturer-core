@@ -1,0 +1,91 @@
+[package]
+name = "open-lecturer-app"
+version.workspace = true
+edition.workspace = true
+exclude = ["data/**"]
+
+[[bin]]
+name = "open-lecturer-core"
+path = "src/main.rs"
+
+[features]
+default = ["telegram", "lark", "dingtalk", "weixin", "slack", "discord"]
+telegram = ["open-lecturer-channel/telegram"]
+lark = ["open-lecturer-channel/lark"]
+dingtalk = ["open-lecturer-channel/dingtalk"]
+weixin = ["open-lecturer-channel/weixin"]
+slack = ["open-lecturer-channel/slack"]
+discord = ["open-lecturer-channel/discord"]
+
+[dependencies]
+open-lecturer-common.workspace = true
+open-lecturer-assets.workspace = true
+open-lecturer-db.workspace = true
+open-lecturer-api-types.workspace = true
+open-lecturer-realtime.workspace = true
+open-lecturer-auth.workspace = true
+open-lecturer-system.workspace = true
+open-lecturer-file.workspace = true
+open-lecturer-office.workspace = true
+open-lecturer-shell.workspace = true
+open-lecturer-ai-agent.workspace = true
+open-lecturer-session.workspace = true
+open-lecturer-session-message.workspace = true
+open-lecturer-skill-runtime.workspace = true
+open-lecturer-mcp.workspace = true
+open-lecturer-conversation.workspace = true
+open-lecturer-extension.workspace = true
+open-lecturer-channel.workspace = true
+open-lecturer-team.workspace = true
+open-lecturer-team-prompts.workspace = true
+open-lecturer-cron.workspace = true
+open-lecturer-project.workspace = true
+open-lecturer-sidebar.workspace = true
+open-lecturer-assistant.workspace = true
+open-lecturer-zotero.workspace = true
+open-lecturer-runtime.workspace = true
+open-lecturer-process.workspace = true
+open-lecturer-config.workspace = true
+axum.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+dunce.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+reqwest.workspace = true
+rmcp = { version = "1.5", features = ["server", "transport-io", "schemars"] }
+anyhow.workspace = true
+async-trait.workspace = true
+rpassword.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[dev-dependencies]
+open-lecturer-api-types.workspace = true
+open-lecturer-realtime.workspace = true
+# Enable the `AgentInstance::Mock` variant so tests can build fake agents
+# through the trait-object escape hatch without spawning real CLI processes.
+open-lecturer-ai-agent = { workspace = true, features = ["test-support"] }
+base64.workspace = true
+git2.workspace = true
+http-body-util.workspace = true
+rust_xlsxwriter.workspace = true
+sqlx = { workspace = true, features = ["migrate"] }
+tempfile = "3"
+tower = { workspace = true, features = ["util"] }
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+wiremock = "0.6"

@@ -1,0 +1,15 @@
+id: theoretical-framework
+title: 'Theoretical Framework'
+category: concept
+keywords: [theoretical, theory, framework]
+required_fields:
+  - theories
+  - constructs
+  - propositions
+  - scope
+validation:
+  - relationship_semantics_explicit
+  - no_unsupported_components
+  - labels_consistent
+  - reading_order_clear
+  - editable_output_preferred
