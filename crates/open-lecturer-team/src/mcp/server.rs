@@ -494,7 +494,7 @@ pub(crate) struct ToolCallError {
 }
 
 impl ToolCallError {
-    fn from_message(message: impl Into<String>) -> Self {
+    pub(super) fn from_message(message: impl Into<String>) -> Self {
         let message = message.into();
         let classified = classify_public_error(&message);
         Self {
@@ -523,6 +523,9 @@ pub(crate) async fn dispatch_tool(
     super::tools::authorize_tool(caller_role, tool_name).map_err(ToolCallError::from_message)?;
 
     match tool_name {
+        "team_artifact_ingest" | "team_artifact_search" | "team_artifact_read" => {
+            super::knowledge::execute(tool_name, arguments, service, team_id).await
+        }
         "team_read_messages" => exec_read_messages(arguments, service, team_id, caller_slot_id).await,
         "team_send_message" => exec_send_message(arguments, scheduler, service, team_id, caller_slot_id).await,
         "team_interrupt_agent" => {

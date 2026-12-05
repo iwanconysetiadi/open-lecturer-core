@@ -91,34 +91,38 @@ fn resolve_engine(requested: Option<&str>) -> Result<(String, PathBuf), Authorin
     Err(AuthoringError::EngineNotFound)
 }
 
-fn compile_args(engine: &str, dir: &Path) -> Vec<String> {
+fn compile_args(engine: &str, dir: &Path, source_path: &str) -> Vec<String> {
     let out = dir.display().to_string();
     match engine {
         "latexmk" => vec![
             "-pdf".to_string(),
             "-interaction=nonstopmode".to_string(),
             "-halt-on-error".to_string(),
+            "-no-shell-escape".to_string(),
+            "-file-line-error".to_string(),
             format!("-outdir={out}"),
-            "main.tex".to_string(),
+            source_path.to_string(),
         ],
         "tectonic" => vec![
             "-X".to_string(),
             "compile".to_string(),
             "--outdir".to_string(),
             out,
-            "main.tex".to_string(),
+            source_path.to_string(),
         ],
         _ => vec![
             "-interaction=nonstopmode".to_string(),
             "-halt-on-error".to_string(),
+            "-no-shell-escape".to_string(),
+            "-file-line-error".to_string(),
             format!("-output-directory={out}"),
-            "main.tex".to_string(),
+            source_path.to_string(),
         ],
     }
 }
 
-async fn read_log(dir: &Path) -> Option<String> {
-    let log = tokio::fs::read_to_string(dir.join("main.log")).await.ok()?;
+async fn read_named_log(dir: &Path, stem: &str) -> Option<String> {
+    let log = tokio::fs::read_to_string(dir.join(format!("{stem}.log"))).await.ok()?;
     Some(clip_log(&log, MAX_LOG_BYTES))
 }
 
@@ -142,7 +146,20 @@ pub fn parse_diagnostics(log: &str) -> Vec<LatexDiagnosticDto> {
         if trimmed.is_empty() {
             continue;
         }
-        if let Some(message) = trimmed.strip_prefix('!') {
+        if let Some((line_number, source)) = parse_tex_error_location(trimmed) {
+            if let Some(diagnostic) = diagnostics
+                .iter_mut()
+                .rev()
+                .find(|diagnostic: &&mut LatexDiagnosticDto| {
+                    diagnostic.severity == "error" && diagnostic.line.is_none()
+                })
+            {
+                diagnostic.line = Some(line_number);
+                if !source.is_empty() {
+                    diagnostic.message = format!("{} — {}", diagnostic.message, source);
+                }
+            }
+        } else if let Some(message) = trimmed.strip_prefix('!') {
             diagnostics.push(LatexDiagnosticDto {
                 severity: "error".to_string(),
                 message: message.trim().to_string(),
@@ -166,6 +183,16 @@ pub fn parse_diagnostics(log: &str) -> Vec<LatexDiagnosticDto> {
     diagnostics
 }
 
+fn parse_tex_error_location(line: &str) -> Option<(u32, &str)> {
+    let location = line.strip_prefix("l.")?;
+    let digit_count = location.bytes().take_while(u8::is_ascii_digit).count();
+    if digit_count == 0 {
+        return None;
+    }
+    let line_number = location[..digit_count].parse().ok()?;
+    Some((line_number, location[digit_count..].trim()))
+}
+
 fn parse_file_line(line: &str) -> Option<LatexDiagnosticDto> {
     let (file, rest) = line.split_once(':')?;
     if !file.ends_with(".tex") {
@@ -185,8 +212,8 @@ fn parse_file_line(line: &str) -> Option<LatexDiagnosticDto> {
     })
 }
 
-/// Compile LaTeX source in an isolated scratch directory. The directory is
-/// removed when the `TempDir` is dropped, including on error.
+/// Compile a project document with its project root as the working directory,
+/// or compile generated source in an isolated scratch directory.
 pub async fn compile_latex(
     work_dir: &Path,
     request: LatexCompileRequest,
@@ -197,28 +224,103 @@ pub async fn compile_latex(
 
     let (engine, program) = resolve_engine(request.engine.as_deref())?;
 
+    let workspace = request
+        .workspace
+        .as_deref()
+        .map(|path| {
+            let root = PathBuf::from(path)
+                .canonicalize()
+                .map_err(|_| AuthoringError::InvalidProjectSource)?;
+            if !root.is_dir() {
+                return Err(AuthoringError::InvalidProjectSource);
+            }
+            Ok(root)
+        })
+        .transpose()?;
+    let source_file = match (workspace.as_deref(), request.relative_path.as_deref()) {
+        (Some(root), Some(relative_path)) => {
+            let relative = Path::new(relative_path);
+            if relative.as_os_str().is_empty()
+                || relative.is_absolute()
+                || !relative
+                    .extension()
+                    .and_then(|extension| extension.to_str())
+                    .is_some_and(|extension| extension.eq_ignore_ascii_case("tex"))
+                || relative
+                    .components()
+                    .any(|component| !matches!(component, std::path::Component::Normal(_)))
+            {
+                return Err(AuthoringError::InvalidProjectSource);
+            }
+            let file = root
+                .join(relative)
+                .canonicalize()
+                .map_err(|_| AuthoringError::InvalidProjectSource)?;
+            if !file.starts_with(root) || !file.is_file() {
+                return Err(AuthoringError::InvalidProjectSource);
+            }
+            Some(file)
+        }
+        (None, Some(_)) => return Err(AuthoringError::InvalidProjectSource),
+        _ => None,
+    };
+
     tokio::fs::create_dir_all(work_dir).await?;
     let dir = tempfile::Builder::new().prefix("latex-").tempdir_in(work_dir)?;
-    tokio::fs::write(dir.path().join("main.tex"), request.source.as_bytes()).await?;
+    let compile_source = if let Some(source_file) = source_file.as_deref() {
+        source_file
+            .file_name()
+            .and_then(|name| name.to_str())
+            .ok_or(AuthoringError::InvalidProjectSource)?
+            .to_string()
+    } else {
+        tokio::fs::write(dir.path().join("main.tex"), request.source.as_bytes()).await?;
+        if workspace.is_some() {
+            dir.path().join("main.tex").to_string_lossy().into_owned()
+        } else {
+            "main.tex".to_string()
+        }
+    };
 
-    let args = compile_args(&engine, dir.path());
+    let args = compile_args(&engine, dir.path(), &compile_source);
     let mut builder = Builder::clean_cli(program.as_os_str());
     builder.args(args);
-    builder.current_dir(dir.path());
+    let source_directory = source_file.as_deref().and_then(Path::parent);
+    let compile_directory = source_directory.or(workspace.as_deref()).unwrap_or(dir.path());
+    builder.current_dir(compile_directory);
+    if let Some(workspace) = workspace.as_deref() {
+        // Let TeX resolve project-local includes, styles, figures, and bibliography files
+        // even when the master document and its assets live in different subfolders.
+        let path_separator = if cfg!(windows) { ';' } else { ':' };
+        let project_search_path = format!("{}//{path_separator}", workspace.display());
+        builder
+            .env("TEXINPUTS", &project_search_path)
+            .env("BIBINPUTS", &project_search_path)
+            .env("BSTINPUTS", &project_search_path);
+    }
 
     let output = tokio::time::timeout(Duration::from_secs(COMPILE_TIMEOUT_SECS), builder.output())
         .await
         .map_err(|_| AuthoringError::Timeout)??;
 
-    let log = read_log(dir.path()).await;
+    let engine_stem = source_file
+        .as_deref()
+        .and_then(Path::file_stem)
+        .and_then(|stem| stem.to_str())
+        .unwrap_or("main");
+    let log = read_named_log(dir.path(), engine_stem).await;
     let mut diagnostics = log.as_deref().map(parse_diagnostics).unwrap_or_default();
 
     let pdf = if output.status.success() {
-        tokio::fs::read(dir.path().join("main.pdf")).await.ok()
+        tokio::fs::read(dir.path().join(format!("{engine_stem}.pdf")))
+            .await
+            .ok()
     } else {
         None
     };
-    let pdf_base64 = pdf.map(|bytes| base64::engine::general_purpose::STANDARD.encode(bytes));
+    let pdf_base64 = pdf
+        .as_ref()
+        .map(|bytes| base64::engine::general_purpose::STANDARD.encode(bytes));
 
     if pdf_base64.is_none() {
         if diagnostics.is_empty() {
@@ -246,10 +348,54 @@ pub async fn compile_latex(
         }
     }
 
+    let source_stem_path = request
+        .relative_path
+        .as_deref()
+        .map(Path::new)
+        .map(|path| path.with_extension(""));
+    let source_stem = source_stem_path.as_deref().unwrap_or_else(|| Path::new("main"));
+    let source_stem = source_stem.to_string_lossy();
+    let output_stem: String = source_stem
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() || matches!(character, '-' | '_') {
+                character
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let artifact_path = if source_file.is_some() {
+        if let (Some(bytes), Some(workspace)) = (pdf.as_deref(), workspace.as_deref()) {
+            let project_output = workspace.join(".open-lecturer");
+            if !project_output.exists() {
+                tokio::fs::create_dir(&project_output).await?;
+            }
+            let project_output = project_output.canonicalize()?;
+            if !project_output.starts_with(&workspace) {
+                return Err(AuthoringError::InvalidProjectSource);
+            }
+            let output_dir = project_output.join("latex-build");
+            tokio::fs::create_dir_all(&output_dir).await?;
+            let output_dir = output_dir.canonicalize()?;
+            if !output_dir.starts_with(&workspace) {
+                return Err(AuthoringError::InvalidProjectSource);
+            }
+            let filename = format!("{output_stem}.pdf");
+            tokio::fs::write(output_dir.join(&filename), bytes).await?;
+            Some(format!(".open-lecturer/latex-build/{filename}"))
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
     Ok(LatexCompileResponse {
         ok: pdf_base64.is_some(),
         engine: Some(engine),
         pdf_base64,
+        artifact_path,
         diagnostics,
         log,
     })

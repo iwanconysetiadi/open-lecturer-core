@@ -1,6 +1,7 @@
 mod describe_support;
 mod response_builder;
 pub(crate) mod spawn_support;
+mod template_support;
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -149,6 +150,7 @@ struct MemberRuntimeReconcileWork {
 }
 
 pub struct TeamSessionService {
+    template_preferences: RwLock<Option<Arc<dyn open_lecturer_db::IClientPreferenceRepository>>>,
     repo: Arc<dyn ITeamRepository>,
     agent_metadata_repo: Arc<dyn IAgentMetadataRepository>,
     assistant_catalog: Arc<dyn TeamAssistantCatalogPort>,
@@ -307,6 +309,7 @@ impl TeamSessionService {
             ensure_session_locks: Arc::new(DashMap::new()),
             project_service: Arc::new(RwLock::new(None)),
             user_order: Arc::new(RwLock::new(None)),
+            template_preferences: RwLock::new(None),
             self_ref: weak.clone(),
         })
     }

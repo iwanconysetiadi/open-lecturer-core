@@ -27,6 +27,12 @@ pub struct AuthoringEnginesResponse {
 pub struct LatexCompileRequest {
     /// Full LaTeX source. Bounded server-side.
     pub source: String,
+    /// Optional project root containing the source and its referenced assets.
+    #[serde(default)]
+    pub workspace: Option<String>,
+    /// Existing source path relative to `workspace`. Omit for generated documents.
+    #[serde(default)]
+    pub relative_path: Option<String>,
     /// Engine id; defaults to the server's preferred engine.
     #[serde(default)]
     pub engine: Option<String>,
@@ -53,6 +59,9 @@ pub struct LatexCompileResponse {
     /// Base64-encoded PDF bytes; absent when compilation failed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pdf_base64: Option<String>,
+    /// Project-relative path where the generated PDF was saved.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub artifact_path: Option<String>,
     pub diagnostics: Vec<LatexDiagnosticDto>,
     /// Bounded compiler log tail for debugging.
     #[serde(default, skip_serializing_if = "Option::is_none")]

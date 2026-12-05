@@ -76,6 +76,9 @@ mod tests {
         assert_eq!(
             permissions,
             vec![
+                ("team_artifact_ingest".to_owned(), TeamToolPermission::AnyTeamAgent),
+                ("team_artifact_search".to_owned(), TeamToolPermission::AnyTeamAgent),
+                ("team_artifact_read".to_owned(), TeamToolPermission::AnyTeamAgent),
                 ("team_members".to_owned(), TeamToolPermission::AnyTeamAgent),
                 ("team_read_messages".to_owned(), TeamToolPermission::AnyTeamAgent),
                 ("team_send_message".to_owned(), TeamToolPermission::AnyTeamAgent),

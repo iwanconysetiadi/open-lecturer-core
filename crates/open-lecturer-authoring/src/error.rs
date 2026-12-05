@@ -12,6 +12,8 @@ pub enum AuthoringError {
     SourceTooLarge(usize),
     #[error("LaTeX compilation timed out")]
     Timeout,
+    #[error("LaTeX document must be an existing file inside the selected project")]
+    InvalidProjectSource,
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),
 }
@@ -23,6 +25,7 @@ impl From<AuthoringError> for ApiError {
                 ApiError::BadRequest(err.to_string())
             }
             AuthoringError::SourceTooLarge(_) => ApiError::BadRequest(err.to_string()),
+            AuthoringError::InvalidProjectSource => ApiError::BadRequest(err.to_string()),
             AuthoringError::Timeout => ApiError::Timeout(err.to_string()),
             AuthoringError::Io(e) => ApiError::Internal(format!("authoring IO error: {e}")),
         }

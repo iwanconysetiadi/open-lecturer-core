@@ -46,6 +46,9 @@ async fn run_team_inner(args: TeamArgs) -> Result<(), ExitCode> {
         }
         TeamCommand::Members => call_tool(vec!["members"]).await,
         TeamCommand::ReadMessages => call_tool(vec!["read-messages"]).await,
+        TeamCommand::ArtifactIngest => call_tool(vec!["artifact-ingest"]).await,
+        TeamCommand::ArtifactSearch => call_tool(vec!["artifact-search"]).await,
+        TeamCommand::ArtifactRead => call_tool(vec!["artifact-read"]).await,
         TeamCommand::SendMessage => call_tool(vec!["send-message"]).await,
         TeamCommand::InterruptAgent => call_tool(vec!["interrupt-agent"]).await,
         TeamCommand::Task(task) => match task.command {

@@ -441,7 +441,40 @@ impl TeamSession {
                         .unwrap_or_default();
                     (command, false)
                 } else {
-                    let wake_body = build_wake_payload(&agent, &tasks, &claimed_unread, &current_slot_ids);
+                    let prepared = crate::mcp::knowledge::prepare(
+                        self.team.workspace.clone(),
+                        self.team.id.clone(),
+                        agent.clone(),
+                        tasks.clone(),
+                        claimed_unread.clone(),
+                    )
+                    .await;
+                    let wake_body = match prepared {
+                        Ok(context) => format!(
+                            "{}{}",
+                            build_wake_payload(&agent, &tasks, &context.messages, &current_slot_ids),
+                            context.evidence
+                        ),
+                        Err(_) => {
+                            // Never lose instructions when the index or filesystem is unavailable.
+                            warn!(team_id = %self.team.id, slot_id, "artifact context unavailable; preserving original wake messages");
+                            build_wake_payload(&agent, &tasks, &claimed_unread, &current_slot_ids)
+                        }
+                    };
+                    let wake_body = if agent.role == TeammateRole::Lead {
+                        if let Some(service) = self.service.upgrade() {
+                            let template_context = service.template_context(&self.user_id).await;
+                            if template_context.is_empty() {
+                                wake_body
+                            } else {
+                                format!("{template_context}\n\n{wake_body}")
+                            }
+                        } else {
+                            wake_body
+                        }
+                    } else {
+                        wake_body
+                    };
                     let needs_role_prompt = self.scheduler.take_needs_role_prompt(slot_id).await;
                     let first_message = if needs_role_prompt {
                         let tool_transport = self.team_tool_transport_for_agent(&agent).await?;

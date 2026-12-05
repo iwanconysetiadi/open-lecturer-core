@@ -1,3 +1,4 @@
+pub(crate) mod knowledge;
 pub mod protocol;
 pub mod server;
 pub mod tools;

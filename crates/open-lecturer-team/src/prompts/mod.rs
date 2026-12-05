@@ -130,7 +130,9 @@ pub fn build_wake_payload(
                 "- From `{}` [{}]: {}\n",
                 msg.from_agent_id, type_label, msg.content,
             ));
-            if let Some(ref summary) = msg.summary {
+            if let Some(ref summary) = msg.summary
+                && summary != &msg.content
+            {
                 payload.push_str(&format!("  Summary: {summary}\n"));
             }
         }

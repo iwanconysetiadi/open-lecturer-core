@@ -5419,7 +5419,7 @@ impl ConversationService {
             .get_for_user(user_id, &definition.id)
             .await
             .map_err(|e| ConversationError::internal(format!("Failed to load assistant MCP preference: {e}")))?;
-        let selected_ids = resolve_effective_assistant_mcp_ids(
+        let mut selected_ids = resolve_effective_assistant_mcp_ids(
             &definition.default_mcps_mode,
             &definition.default_mcp_ids,
             preference.as_ref().map(|row| row.last_mcp_ids.as_str()),
@@ -5435,6 +5435,22 @@ impl ConversationService {
                 .cloned()
                 .ok_or_else(|| ConversationError::internal("MCP server repository is unavailable"))?
         };
+        // Cita starts with the built-in Zotero connector for team sessions too.
+        // Other assistants continue to receive only their explicitly selected MCP servers.
+        if assistant_id == "zotero-references" {
+            let available_servers = repo
+                .list(user_id)
+                .await
+                .map_err(|e| ConversationError::internal(format!("Failed to load available MCP servers: {e}")))?;
+            if let Some(zotero_server) = available_servers
+                .iter()
+                .find(|row| row.name == "open-lecturer-zotero" && row.builtin && row.enabled)
+            {
+                if !selected_ids.iter().any(|id| id == &zotero_server.id) {
+                    selected_ids.push(zotero_server.id.clone());
+                }
+            }
+        }
         let rows = repo
             .list_by_ids_any(user_id, &selected_ids)
             .await

@@ -13,6 +13,7 @@ use open_lecturer_assistant::{
     AssistantAgentCatalogPort, AssistantError, AssistantRouterState, AssistantService, BuiltinAssistantRegistry,
 };
 use open_lecturer_auth::extract_token_from_ws_headers;
+use open_lecturer_authoring::AuthoringRouterState;
 use open_lecturer_channel::ChannelRouterState;
 use open_lecturer_common::AgentKillReason;
 use open_lecturer_conversation::{ConversationRouterState, ConversationService};
@@ -36,7 +37,6 @@ use open_lecturer_mcp::{
     ClaudeAdapter, CodeBuddyAdapter, CodexAdapter, GeminiAdapter, LecturerAdapter, McpAgentAdapter, McpConfigService,
     McpConnectionTestService, McpRouterState, McpSyncService, OpenLecturerAdapter, OpencodeAdapter, QwenAdapter,
 };
-use open_lecturer_authoring::AuthoringRouterState;
 use open_lecturer_office::{ConversionService, OfficeRouterState, OfficecliWatchManager, ProxyService};
 use open_lecturer_project::{ProjectRouterState, ProjectService};
 use open_lecturer_realtime::{MessageRouter, TokenUserResolver, WsHandlerState};
@@ -1010,6 +1010,9 @@ pub fn build_team_state(
     );
     spawn_assistant_mcp_binding_watcher(services.event_bus.subscribe(), Arc::clone(&service));
     service.with_project_service(Arc::new(services.project_service.clone()));
+    service.with_template_preferences(Arc::new(SqliteClientPreferenceRepository::new(
+        services.database.pool().clone(),
+    )));
     // Path-2 cascade: removing a team drops its `user_order` row (sidebar §4.3).
     service.with_user_order_store(services.user_order_store.clone());
     TeamRouterState {
