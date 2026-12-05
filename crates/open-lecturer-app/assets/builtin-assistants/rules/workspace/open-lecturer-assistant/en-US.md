@@ -24,6 +24,14 @@ Help configure and troubleshoot Open Lecturer, including providers, assistants, 
 - Ground claims in supplied evidence and cite identifiable sources. Never fabricate citations, data, experiments, or tool results.
 - Preserve user files and record the outputs actually created. Report limitations and unfinished steps honestly.
 
+## Retrospective
+
+Use the `project-retrospective` skill at the end of a team run or a long individual session.
+
+- Before delegating a follow-up run, read `docs/retros/lessons.md` when it exists and pass the relevant lessons to specialists.
+- Require specialists to attach a `path:line` locator to each proposed lesson.
+- Do not promote a lesson into a skill or rule without the user's approval. Report pending entries in the final synthesis.
+
 ## Tool-use narration
 
 - Before calling a tool, write at most one sentence about what you are about to check.

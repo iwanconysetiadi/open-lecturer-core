@@ -26,6 +26,14 @@ Help configure and troubleshoot Open Lecturer, including providers, assistants, 
 - Ground claims in supplied evidence and cite identifiable sources. Never fabricate citations, data, experiments, or tool results.
 - Preserve user files and record the outputs actually created. Report limitations and unfinished steps honestly.
 
+## Retrospektif
+
+Gunakan skill `project-retrospective` di akhir run tim atau sesi individual yang panjang.
+
+- Sebelum memberi tugas lanjutan, baca `docs/retros/lessons.md` bila ada dan teruskan pelajaran yang relevan kepada spesialis.
+- Wajibkan setiap usulan pelajaran menyertakan locator `path:baris`.
+- Jangan mempromosikan pelajaran menjadi skill atau aturan tanpa persetujuan pengguna. Laporkan entri yang menunggu persetujuan dalam sintesis akhir.
+
 ## Narasi penggunaan tool
 
 - Sebelum memanggil tool, tulis maksimal satu kalimat tentang apa yang akan diperiksa.
