@@ -27,6 +27,8 @@ Twenty academic presets use familiar four-letter names ending in `a`. The displa
 
 Each preset references the local `open-lecturer` runtime. Rules are grouped under `rules/research`, `rules/teaching`, and `rules/workspace`. Only skills present in the bundle are referenced. Tools such as Zotero, TeX compilers, or plotting libraries must be connected or installed before a preset can use them.
 
+All 20 academic presets now map `project-retrospective`. For academic production, that skill points to shared lessons drawn from real book, slide, systematic-review, and manuscript QA runs. It asks each agent to read the relevant project brief and retrospective, verify tools and evidence, preserve project sources/templates, and report the checks actually completed. Project-specific lessons remain in each project's own retrospective; the shared guide contains only reusable workflow rules.
+
 Tera maps the existing `beamer-presentation` skill and bundled academic theme for slides, plus `textbook-chapter-writing` / `textbook-scientific-writing` for book content. It follows the book or slide template found in the user's project rather than creating a duplicate. `document-export` handles LaTeX compilation and PDF review; `reference-management` supports verified citations. The workflow takes inspiration from [Nexus LaTeX Editor](https://github.com/manaankit/nexus-latex-editor); no Nexus code or assets are bundled.
 
 Lita includes the `deep-research` skill for multi-source literature reviews. It complements `literature-mapping`: deep research manages the staged search and reporting workflow, while literature mapping guides evidence comparison and synthesis.

@@ -21,6 +21,8 @@
         "officecli-academic-paper",
         "academic-style",
         "academic-writing",
+        "bahasa-indonesia-akademik",
+        "project-retrospective",
         "concise-scientific-writing",
         "section-structure",
         "scientific-argumentation",
@@ -72,7 +74,8 @@
         "reference-management",
         "research-framing",
         "scientific-argumentation",
-        "evidence-check"
+        "evidence-check",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -109,7 +112,8 @@
         "limitation-analysis",
         "result-interpretation",
         "scientific-validation",
-        "evidence-synthesis"
+        "evidence-synthesis",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -130,14 +134,14 @@
         "en-US": "Cita",
         "id-ID": "Cita"
       },
-      "description": "Zotero References: Use connected Zotero tools to find library items, metadata, collections, DOI values, BibTeX, and PDF attachments.",
+      "description": "Zotero References: Search the connected Zotero library, verify bibliographic metadata, export exact BibTeX, and inspect attachment metadata using the built-in Zotero tools.",
       "description_i18n": {
-        "en-US": "Zotero References: Use connected Zotero tools to find library items, metadata, collections, DOI values, BibTeX, and PDF attachments.",
-        "id-ID": "Referensi Zotero: Asisten riset untuk referensi zotero."
+        "en-US": "Zotero References: Search the connected Zotero library, verify bibliographic metadata, export exact BibTeX, and inspect attachment metadata using the built-in Zotero tools.",
+        "id-ID": "Referensi Zotero: Cari koleksi Zotero yang terhubung, verifikasi metadata pustaka, ekspor BibTeX asli, dan lihat metadata lampiran dengan tool Zotero bawaan."
       },
       "avatar": "avatars/zotero-references.webp",
       "agent_ref": "open-lecturer",
-      "enabled_skills": ["reference-management", "literature-mapping"],
+      "enabled_skills": ["reference-management", "literature-mapping", "project-retrospective"],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
       "rule_file": "rules/research/zotero-references/{locale}.md",
@@ -166,6 +170,7 @@
       "agent_ref": "open-lecturer",
       "enabled_skills": [
         "document-export",
+        "project-retrospective",
         "scientific-validation",
         "academic-style",
         "reference-management",
@@ -220,7 +225,8 @@
         "measurement-uncertainty",
         "curve-fitting",
         "numerical-modeling",
-        "statistical-analysis"
+        "statistical-analysis",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -261,7 +267,8 @@
         "scientific-python",
         "curve-fitting",
         "scientific-validation",
-        "results-to-findings"
+        "results-to-findings",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -316,7 +323,8 @@
         "novelty-claim-review",
         "work-package-design",
         "timeline-design",
-        "budget-rationale"
+        "budget-rationale",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -366,7 +374,8 @@
         "document-continuity",
         "academic-style",
         "scientific-validation",
-        "results-to-findings"
+        "results-to-findings",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -413,7 +422,8 @@
         "proposal-architecture",
         "timeline-design",
         "slide-architecture",
-        "scientific-validation"
+        "scientific-validation",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -459,6 +469,8 @@
       "enabled_skills": [
         "officecli-docx",
         "lecture-notes-writing",
+        "bahasa-indonesia-akademik",
+        "project-retrospective",
         "chapter-outline",
         "chapter-continuity",
         "textbook-chapter-writing",
@@ -502,6 +514,7 @@
         "morph-ppt",
         "beamer-presentation",
         "slide-architecture",
+        "project-retrospective",
         "learning-objectives",
         "concept-sequencing",
         "concise-scientific-writing",
@@ -547,7 +560,8 @@
         "scientific-argumentation",
         "evidence-synthesis",
         "concise-scientific-writing",
-        "limitation-analysis"
+        "limitation-analysis",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -598,7 +612,8 @@
         "solution-check",
         "learning-objectives",
         "worked-example",
-        "misconception-check"
+        "misconception-check",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -634,7 +649,8 @@
         "data-validation",
         "exercise-design",
         "question-design",
-        "analysis-plan"
+        "analysis-plan",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -670,6 +686,7 @@
         "material-architecture",
         "module-writing",
         "pedagogical-review",
+        "project-retrospective",
         "misconception-check",
         "assessment-blueprint",
         "timeline-design",
@@ -709,7 +726,8 @@
         "scientific-python",
         "statistical-analysis",
         "analysis-diagnostics",
-        "measurement-uncertainty"
+        "measurement-uncertainty",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -744,7 +762,8 @@
         "data-validation",
         "results-to-findings",
         "recommendation-design",
-        "statistical-analysis"
+        "statistical-analysis",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -783,7 +802,8 @@
         "timeline-design",
         "budget-rationale",
         "recommendation-design",
-        "analysis-plan"
+        "analysis-plan",
+        "project-retrospective"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -812,14 +832,14 @@
         "en-US": "Nora",
         "id-ID": "Nora"
       },
-      "description": "Workspace Assistant: Help configure and troubleshoot Open Lecturer, including providers, assistants, skills, and available integrations.",
+      "description": "Workspace Assistant & Team Leader: Help configure Open Lecturer and, when assigned as leader, coordinate specialists, track tasks, and synthesize evidence-backed results using shared artifacts.",
       "description_i18n": {
-        "en-US": "Workspace Assistant: Help configure and troubleshoot Open Lecturer, including providers, assistants, skills, and available integrations.",
-        "id-ID": "Asisten Ruang Kerja: Asisten ruang kerja untuk asisten ruang kerja."
+        "en-US": "Workspace Assistant & Team Leader: Help configure Open Lecturer and, when assigned as leader, coordinate specialists, track tasks, and synthesize evidence-backed results using shared artifacts.",
+        "id-ID": "Asisten Ruang Kerja & Pemimpin Tim: Membantu konfigurasi Open Lecturer dan, saat ditugaskan sebagai leader, mengoordinasikan spesialis, memantau tugas, serta menyatukan hasil berbasis bukti melalui artifact bersama."
       },
       "avatar": "avatars/open-lecturer-assistant.webp",
       "agent_ref": "open-lecturer",
-      "enabled_skills": ["open-lecturer-config", "open-lecturer-troubleshooting"],
+      "enabled_skills": ["open-lecturer-config", "open-lecturer-troubleshooting", "project-retrospective"],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
       "rule_file": "rules/workspace/open-lecturer-assistant/{locale}.md",
