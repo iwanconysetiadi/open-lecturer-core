@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -6,6 +7,7 @@ use open_lecturer_api_types::{
     ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroReferenceResponse, ZoteroStatusResponse,
 };
 use reqwest::{Client, StatusCode};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::error::ZoteroError;
@@ -13,28 +15,72 @@ use crate::error::ZoteroError;
 const ZOTERO_API_BASE: &str = "http://localhost:23119/api/";
 /// Upper bound on cached pages so repeated searches cannot grow without limit.
 const MAX_CACHED_PAGES: usize = 128;
+/// Pages kept on disk so the library stays readable after a restart.
+const DISK_CACHE_PAGES: usize = 8;
 
 struct CachedPage {
     page: ZoteroReferencePageResponse,
     built_at: i64,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct PersistedPage {
+    key: String,
+    built_at: i64,
+    page: ZoteroReferencePageResponse,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct PersistedCollections {
+    items: Vec<ZoteroCollectionResponse>,
+    built_at: i64,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+struct PersistedCache {
+    #[serde(default)]
+    pages: Vec<PersistedPage>,
+    #[serde(default)]
+    collections: Option<PersistedCollections>,
+}
+
 pub struct ZoteroService {
     client: Client,
     pages: Mutex<HashMap<String, CachedPage>>,
     collections: Mutex<Option<(Vec<ZoteroCollectionResponse>, i64)>>,
+    cache_path: PathBuf,
 }
 
 impl ZoteroService {
-    pub fn new() -> Self {
+    /// `cache_path` is where the most recent pages are persisted so the library
+    /// remains readable after a restart with Zotero closed.
+    pub fn new(cache_path: PathBuf) -> Self {
         let client = Client::builder()
             .timeout(Duration::from_secs(4))
             .build()
             .expect("the Zotero HTTP client configuration is valid");
+        let persisted = load_cache(&cache_path);
+        let pages = persisted
+            .pages
+            .into_iter()
+            .map(|entry| {
+                (
+                    entry.key,
+                    CachedPage {
+                        page: entry.page,
+                        built_at: entry.built_at,
+                    },
+                )
+            })
+            .collect();
+        let collections = persisted
+            .collections
+            .map(|entry| (entry.items, entry.built_at));
         Self {
             client,
-            pages: Mutex::new(HashMap::new()),
-            collections: Mutex::new(None),
+            pages: Mutex::new(pages),
+            collections: Mutex::new(collections),
+            cache_path,
         }
     }
 
@@ -70,6 +116,7 @@ impl ZoteroService {
                 if let Ok(mut cache) = self.collections.lock() {
                     *cache = Some((collections.clone(), built_at));
                 }
+                self.persist_cache();
                 Ok(collections)
             }
             Err(ZoteroError::Unavailable) => {
@@ -137,6 +184,7 @@ impl ZoteroService {
                         },
                     );
                 }
+                self.persist_cache();
                 Ok(page)
             }
             Err(ZoteroError::Unavailable) => {
@@ -237,6 +285,39 @@ impl ZoteroService {
         let response = self.get_response(path, params).await?;
         response.json().await.map_err(|_| ZoteroError::InvalidResponse)
     }
+
+    /// Persist the most recent pages and the collection list. Best effort: a
+    /// failed write must never fail a successful Zotero request.
+    fn persist_cache(&self) {
+        let (mut pages, collections) = {
+            let Ok(map) = self.pages.lock() else { return };
+            let entries: Vec<PersistedPage> = map
+                .iter()
+                .map(|(key, cached)| PersistedPage {
+                    key: key.clone(),
+                    built_at: cached.built_at,
+                    page: cached.page.clone(),
+                })
+                .collect();
+            let collections = self.collections.lock().ok().and_then(|guard| {
+                guard.as_ref().map(|(items, built_at)| PersistedCollections {
+                    items: items.clone(),
+                    built_at: *built_at,
+                })
+            });
+            (entries, collections)
+        };
+        pages.sort_by_key(|entry| std::cmp::Reverse(entry.built_at));
+        pages.truncate(DISK_CACHE_PAGES);
+
+        let payload = PersistedCache { pages, collections };
+        let Ok(bytes) = serde_json::to_vec(&payload) else { return };
+        if let Some(parent) = self.cache_path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        // Bounded by DISK_CACHE_PAGES, so this stays a small, fast write.
+        let _ = std::fs::write(&self.cache_path, bytes);
+    }
 }
 
 fn map_status(status: StatusCode) -> Result<(), ZoteroError> {
@@ -291,6 +372,15 @@ fn map_reference(item: &Value) -> Option<ZoteroReferenceResponse> {
         url: optional_string(data, "url"),
         abstract_note: optional_string(data, "abstractNote"),
     })
+}
+
+/// Load the persisted page cache. A missing or malformed file is an ordinary
+/// cold start, never an error.
+fn load_cache(path: &Path) -> PersistedCache {
+    std::fs::read_to_string(path)
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
 }
 
 /// Current wall-clock time in epoch milliseconds, used to stamp cached pages.
@@ -349,5 +439,72 @@ mod tests {
     fn reference_mapping_rejects_items_without_key() {
         let item = json!({ "data": { "title": "No key" } });
         assert!(map_reference(&item).is_none());
+    }
+}
+
+#[cfg(test)]
+mod cache_tests {
+    use super::{load_cache, PersistedCache, PersistedCollections, PersistedPage};
+    use open_lecturer_api_types::ZoteroReferencePageResponse;
+    use std::path::PathBuf;
+
+    #[test]
+    fn persisted_cache_round_trips() {
+        let dir = temp_dir("roundtrip");
+        let path = dir.join("cache.json");
+        let payload = PersistedCache {
+            pages: vec![PersistedPage {
+                key: "collection|query|0|100".to_owned(),
+                built_at: 42,
+                page: reference_page(42),
+            }],
+            collections: Some(PersistedCollections {
+                items: Vec::new(),
+                built_at: 42,
+            }),
+        };
+        std::fs::write(&path, serde_json::to_vec(&payload).unwrap()).unwrap();
+
+        let loaded = load_cache(&path);
+        assert_eq!(loaded.pages.len(), 1);
+        assert_eq!(loaded.pages[0].built_at, 42);
+        assert_eq!(loaded.collections.expect("collections persist").built_at, 42);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn missing_or_corrupt_cache_is_a_cold_start() {
+        let missing = temp_dir("missing").join("absent.json");
+        assert!(load_cache(&missing).pages.is_empty());
+
+        let dir = temp_dir("corrupt");
+        let corrupt = dir.join("cache.json");
+        std::fs::write(&corrupt, b"{not json").unwrap();
+        assert!(load_cache(&corrupt).pages.is_empty());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    fn reference_page(built_at: i64) -> ZoteroReferencePageResponse {
+        ZoteroReferencePageResponse {
+            items: Vec::new(),
+            total: Some(0),
+            start: 0,
+            limit: 100,
+            source: Some("cache".to_owned()),
+            built_at: Some(built_at),
+        }
+    }
+
+    fn temp_dir(prefix: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "ol-zotero-cache-{prefix}-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|value| value.as_nanos())
+                .unwrap_or_default()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
     }
 }

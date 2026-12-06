@@ -339,7 +339,7 @@ pub async fn build_module_states(
         cron,
         office: build_module_state_phase(&boot, "office", || build_office_state(services)),
         authoring: build_module_state_phase(&boot, "authoring", || build_authoring_state(services)),
-        zotero: build_module_state_phase(&boot, "zotero", build_zotero_state),
+        zotero: build_module_state_phase(&boot, "zotero", || build_zotero_state(&services.data_dir)),
         shell: build_module_state_phase(&boot, "shell", || build_shell_state(services)),
         assistant,
     };
@@ -1008,6 +1008,7 @@ pub fn build_team_state(
         backend_binary_path,
         open_lecturer_team::TeamPromptDumpConfig::from_data_dir(&services.data_dir, services.dump_prompts),
     );
+    service.with_embedding_encryption_key(derive_encryption_key(&services.encryption_secret_raw));
     spawn_assistant_mcp_binding_watcher(services.event_bus.subscribe(), Arc::clone(&service));
     service.with_project_service(Arc::new(services.project_service.clone()));
     service.with_template_preferences(Arc::new(SqliteClientPreferenceRepository::new(
@@ -1113,9 +1114,10 @@ pub fn build_office_state(services: &AppServices) -> OfficeRouterState {
 }
 
 /// Build the Zotero local-library integration state.
-pub fn build_zotero_state() -> ZoteroRouterState {
+pub fn build_zotero_state(data_dir: &std::path::Path) -> ZoteroRouterState {
+    let cache_path = data_dir.join("cache").join("zotero-library.json");
     ZoteroRouterState {
-        service: Arc::new(ZoteroService::new()),
+        service: Arc::new(ZoteroService::new(cache_path)),
     }
 }
 
