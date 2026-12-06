@@ -1,4 +1,6 @@
-use std::time::Duration;
+use std::collections::HashMap;
+use std::sync::Mutex;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use open_lecturer_api_types::{
     ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroReferenceResponse, ZoteroStatusResponse,
@@ -9,9 +11,18 @@ use serde_json::Value;
 use crate::error::ZoteroError;
 
 const ZOTERO_API_BASE: &str = "http://localhost:23119/api/";
+/// Upper bound on cached pages so repeated searches cannot grow without limit.
+const MAX_CACHED_PAGES: usize = 128;
+
+struct CachedPage {
+    page: ZoteroReferencePageResponse,
+    built_at: i64,
+}
 
 pub struct ZoteroService {
     client: Client,
+    pages: Mutex<HashMap<String, CachedPage>>,
+    collections: Mutex<Option<(Vec<ZoteroCollectionResponse>, i64)>>,
 }
 
 impl ZoteroService {
@@ -20,7 +31,11 @@ impl ZoteroService {
             .timeout(Duration::from_secs(4))
             .build()
             .expect("the Zotero HTTP client configuration is valid");
-        Self { client }
+        Self {
+            client,
+            pages: Mutex::new(HashMap::new()),
+            collections: Mutex::new(None),
+        }
     }
 
     pub async fn status(&self) -> ZoteroStatusResponse {
@@ -49,6 +64,27 @@ impl ZoteroService {
     }
 
     pub async fn collections(&self) -> Result<Vec<ZoteroCollectionResponse>, ZoteroError> {
+        match self.fetch_collections().await {
+            Ok(collections) => {
+                let built_at = now_ms();
+                if let Ok(mut cache) = self.collections.lock() {
+                    *cache = Some((collections.clone(), built_at));
+                }
+                Ok(collections)
+            }
+            Err(ZoteroError::Unavailable) => {
+                if let Ok(cache) = self.collections.lock() {
+                    if let Some((collections, _)) = cache.as_ref() {
+                        return Ok(collections.clone());
+                    }
+                }
+                Err(ZoteroError::Unavailable)
+            }
+            Err(error) => Err(error),
+        }
+    }
+
+    async fn fetch_collections(&self) -> Result<Vec<ZoteroCollectionResponse>, ZoteroError> {
         let values = self
             .get_json("users/0/collections", &[("format", "json".into())])
             .await?;
@@ -70,6 +106,55 @@ impl ZoteroService {
     }
 
     pub async fn references(
+        &self,
+        collection_key: Option<&str>,
+        query: Option<&str>,
+        start: u32,
+        limit: u32,
+    ) -> Result<ZoteroReferencePageResponse, ZoteroError> {
+        let cache_key = format!(
+            "{}|{}|{}|{}",
+            collection_key.unwrap_or_default(),
+            query.unwrap_or_default(),
+            start,
+            limit
+        );
+
+        match self.fetch_references(collection_key, query, start, limit).await {
+            Ok(mut page) => {
+                let built_at = now_ms();
+                page.source = Some("zotero".to_owned());
+                page.built_at = Some(built_at);
+                if let Ok(mut pages) = self.pages.lock() {
+                    if pages.len() >= MAX_CACHED_PAGES {
+                        pages.clear();
+                    }
+                    pages.insert(
+                        cache_key,
+                        CachedPage {
+                            page: page.clone(),
+                            built_at,
+                        },
+                    );
+                }
+                Ok(page)
+            }
+            Err(ZoteroError::Unavailable) => {
+                if let Ok(pages) = self.pages.lock() {
+                    if let Some(cached) = pages.get(&cache_key) {
+                        let mut page = cached.page.clone();
+                        page.source = Some("cache".to_owned());
+                        page.built_at = Some(cached.built_at);
+                        return Ok(page);
+                    }
+                }
+                Err(ZoteroError::Unavailable)
+            }
+            Err(error) => Err(error),
+        }
+    }
+
+    async fn fetch_references(
         &self,
         collection_key: Option<&str>,
         query: Option<&str>,
@@ -110,6 +195,8 @@ impl ZoteroService {
             total,
             start,
             limit,
+            source: None,
+            built_at: None,
         })
     }
 
@@ -204,6 +291,14 @@ fn map_reference(item: &Value) -> Option<ZoteroReferenceResponse> {
         url: optional_string(data, "url"),
         abstract_note: optional_string(data, "abstractNote"),
     })
+}
+
+/// Current wall-clock time in epoch milliseconds, used to stamp cached pages.
+fn now_ms() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_millis() as i64)
+        .unwrap_or_default()
 }
 
 /// Zotero reports the size of an item list in a `Total-Results` header. The

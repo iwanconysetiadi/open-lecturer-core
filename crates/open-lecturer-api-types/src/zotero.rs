@@ -37,4 +37,11 @@ pub struct ZoteroReferencePageResponse {
     pub total: Option<u32>,
     pub start: u32,
     pub limit: u32,
+    /// `"zotero"` when fetched live, `"cache"` when served from the last
+    /// successful page because Zotero is unreachable.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    /// Epoch milliseconds when the served page was fetched.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub built_at: Option<i64>,
 }
