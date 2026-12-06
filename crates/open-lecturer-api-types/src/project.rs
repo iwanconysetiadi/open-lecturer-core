@@ -93,3 +93,29 @@ pub struct ResolveRefResponse {
     /// write when nothing changed, without comparing the refs itself.
     pub upgraded: bool,
 }
+
+/// One place in the project source that cites a key.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CitationLocation {
+    /// Workspace-relative path with forward slashes.
+    pub file: String,
+    /// 1-based line number.
+    pub line: u32,
+}
+
+/// Result of scanning a project for citation integrity.
+///
+/// Reads LaTeX/Markdown sources for citation keys and `.bib` files for
+/// definitions. `missing` is cited but undefined; `unused` is defined but never
+/// cited.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectCitationsResponse {
+    pub project_id: String,
+    pub files_scanned: u32,
+    pub bib_files: Vec<String>,
+    pub keys: std::collections::BTreeMap<String, Vec<CitationLocation>>,
+    pub missing: Vec<String>,
+    pub unused: Vec<String>,
+}

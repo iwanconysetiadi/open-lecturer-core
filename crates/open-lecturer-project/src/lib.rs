@@ -10,6 +10,7 @@
 
 pub mod canonical;
 pub mod chat_files;
+pub mod citations;
 pub mod containment;
 pub mod monitor;
 pub mod routes;

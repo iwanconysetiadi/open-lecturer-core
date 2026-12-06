@@ -24,8 +24,8 @@ use axum::http::StatusCode;
 use axum::routing::{delete, get, post};
 use axum::{Extension, Router};
 use open_lecturer_api_types::{
-    ApiResponse, AttachFolderRequest, ProjectDetailResponse, ProjectEntry, ProjectExplorer, ResolveRefRequest,
-    ResolveRefResponse,
+    ApiResponse, AttachFolderRequest, ProjectCitationsResponse, ProjectDetailResponse, ProjectEntry, ProjectExplorer,
+    ResolveRefRequest, ResolveRefResponse,
 };
 use open_lecturer_auth::CurrentUser;
 use open_lecturer_common::ApiError;
@@ -50,6 +50,7 @@ pub fn project_routes(state: ProjectRouterState) -> Router {
         .route("/api/projects/{project_id}/folders", post(attach_folder))
         .route("/api/projects/{project_id}/folders/{pe_id}", delete(remove_folder))
         .route("/api/projects/{project_id}/resolve-ref", post(resolve_ref))
+        .route("/api/projects/{project_id}/citations", get(citations))
         .with_state(state)
 }
 
@@ -62,6 +63,17 @@ async fn get_project(
 ) -> Result<Json<ApiResponse<ProjectDetailResponse>>, ApiError> {
     let detail = state.project.get_project(&user.id, &project_id).await?;
     Ok(Json(ApiResponse::ok(to_detail_response(detail))))
+}
+
+/// `GET /api/projects/{project_id}/citations` — citation-integrity scan of the
+/// project workspace. Read-only and deterministic.
+async fn citations(
+    State(state): State<ProjectRouterState>,
+    Extension(user): Extension<CurrentUser>,
+    Path(project_id): Path<String>,
+) -> Result<Json<ApiResponse<ProjectCitationsResponse>>, ApiError> {
+    let report = state.project.citations(&user.id, &project_id).await?;
+    Ok(Json(ApiResponse::ok(report)))
 }
 
 /// `POST /api/projects/{project_id}/resolve-ref` — re-express a `ChatFileRef` in

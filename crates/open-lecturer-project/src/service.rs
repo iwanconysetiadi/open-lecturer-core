@@ -2,6 +2,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
 use chrono::{Datelike, Local};
+use open_lecturer_api_types::ProjectCitationsResponse;
 use open_lecturer_common::generate_short_id;
 use open_lecturer_db::{FolderRow, IProjectStore, ProjectExplorerRow, ProjectKind, Role};
 use tokio::sync::mpsc::UnboundedSender;
@@ -311,6 +312,32 @@ impl ProjectService {
             },
             created_at: project.created_at,
             updated_at: project.updated_at,
+        })
+    }
+
+    /// Scan the project's workspace for citation integrity. Read-only: the
+    /// workspace is never modified.
+    pub async fn citations(&self, user_id: &str, project_id: &str) -> Result<ProjectCitationsResponse, ProjectError> {
+        let root = self.workspace_root(user_id, project_id).await?;
+        Ok(crate::citations::scan(project_id, &root))
+    }
+
+    /// Canonical filesystem path of the project's pinned workspace root.
+    async fn workspace_root(&self, user_id: &str, project_id: &str) -> Result<PathBuf, ProjectError> {
+        // Ownership check first: a foreign project must not reach the filesystem.
+        self.store
+            .get_project(user_id, project_id)
+            .await?
+            .ok_or_else(|| ProjectError::ProjectNotFound {
+                project_id: project_id.to_owned(),
+            })?;
+        for (entry, folder) in self.store.list_entries(user_id, project_id).await? {
+            if entry.role == Role::Workspace.as_str() {
+                return canonical::uri_to_path(&folder.resource_canonical);
+            }
+        }
+        Err(ProjectError::ProjectNotFound {
+            project_id: project_id.to_owned(),
         })
     }
 
