@@ -37,14 +37,11 @@ pub fn scan(project_id: &str, root: &Path) -> ProjectCitationsResponse {
         let Some(text) = read_text(path) else { continue };
         files_scanned += 1;
         let file = relative(root, path);
-        for (index, line) in text.lines().enumerate() {
-            let line_number = (index + 1) as u32;
-            for key in cited_keys(line) {
-                keys.entry(key).or_default().push(CitationLocation {
-                    file: file.clone(),
-                    line: line_number,
-                });
-            }
+        for (key, line) in cited_keys(&text) {
+            keys.entry(key).or_default().push(CitationLocation {
+                file: file.clone(),
+                line,
+            });
         }
     }
 
@@ -69,16 +66,20 @@ pub fn scan(project_id: &str, root: &Path) -> ProjectCitationsResponse {
     }
 }
 
-/// All citation keys mentioned on one line, LaTeX and Markdown forms.
-fn cited_keys(line: &str) -> Vec<String> {
-    let mut keys = latex_cite_keys(line);
-    keys.extend(markdown_cite_keys(line));
-    keys
+/// Every citation key in `text`, with its 1-based line. Handles commands that
+/// span lines, because a key list is sometimes wrapped by the editor.
+fn cited_keys(text: &str) -> Vec<(String, u32)> {
+    let mut keys = latex_cite_occurrences(text);
+    keys.extend(markdown_cite_occurrences(text));
+    keys.sort_by_key(|(_, offset)| *offset);
+    keys.into_iter()
+        .map(|(key, offset)| (key, line_at(text, offset)))
+        .collect()
 }
 
 /// `\cite{a,b}`, `\citep[p. 3]{c}`, `\parencite*{d}` and friends.
-fn latex_cite_keys(line: &str) -> Vec<String> {
-    let bytes = line.as_bytes();
+fn latex_cite_occurrences(text: &str) -> Vec<(String, usize)> {
+    let bytes = text.as_bytes();
     let mut keys = Vec::new();
     let mut index = 0;
     while index < bytes.len() {
@@ -90,12 +91,15 @@ fn latex_cite_keys(line: &str) -> Vec<String> {
         while cursor < bytes.len() && bytes[cursor].is_ascii_alphabetic() {
             cursor += 1;
         }
-        let command = &line[index + 1..cursor];
+        let command = &text[index + 1..cursor];
         if !command.contains("cite") {
             index = cursor.max(index + 1);
             continue;
         }
         if cursor < bytes.len() && bytes[cursor] == b'*' {
+            cursor += 1;
+        }
+        while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
             cursor += 1;
         }
         while cursor < bytes.len() && bytes[cursor] == b'[' {
@@ -114,15 +118,25 @@ fn latex_cite_keys(line: &str) -> Vec<String> {
                 }
                 cursor += 1;
             }
+            while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
+                cursor += 1;
+            }
         }
         if cursor < bytes.len() && bytes[cursor] == b'{' {
             let start = cursor + 1;
-            if let Some(offset) = line[start..].find('}') {
+            if let Some(offset) = text[start..].find('}') {
                 let end = start + offset;
-                for key in line[start..end].split(',') {
-                    let key = key.trim();
+                let body = &text[start..end];
+                for part in body.split(',') {
+                    let trimmed = part.trim_start();
+                    let key_end = trimmed
+                        .find(|c: char| c == ',' || c.is_whitespace())
+                        .unwrap_or(trimmed.len());
+                    let key = &trimmed[..key_end];
                     if !key.is_empty() {
-                        keys.push(key.to_owned());
+                        // Point at the command, not the key: a wrapped key list
+                        // should still link to the line the reader must open.
+                        keys.push((key.to_owned(), index));
                     }
                 }
                 cursor = end + 1;
@@ -133,25 +147,27 @@ fn latex_cite_keys(line: &str) -> Vec<String> {
     keys
 }
 
-/// Pandoc-style `[@key]` and `[@a; @b, p. 3]`.
-fn markdown_cite_keys(line: &str) -> Vec<String> {
+/// Pandoc-style `[@key]` and `[@a; @b, p. 3]`, possibly wrapped across lines.
+fn markdown_cite_occurrences(text: &str) -> Vec<(String, usize)> {
     let mut keys = Vec::new();
-    let mut rest = line;
-    while let Some(start) = rest.find("[@") {
-        let after = &rest[start + 2..];
-        let Some(end) = after.find(']') else { break };
-        for part in after[..end].split(';') {
-            let token = part.trim().trim_start_matches('@').trim();
-            let key = token
-                .split(|c: char| c == ',' || c.is_whitespace())
-                .next()
-                .unwrap_or_default()
-                .trim();
+    let mut rest_start = 0usize;
+    while let Some(found) = text[rest_start..].find("[@") {
+        let open = rest_start + found;
+        let after = open + 2;
+        let Some(close_offset) = text[after..].find(']') else { break };
+        let close = after + close_offset;
+        let body = &text[after..close];
+        for part in body.split(';') {
+            let trimmed = part.trim_start().trim_start_matches('@').trim();
+            let key_end = trimmed
+                .find(|c: char| c == ',' || c.is_whitespace())
+                .unwrap_or(trimmed.len());
+            let key = &trimmed[..key_end];
             if !key.is_empty() {
-                keys.push(key.to_owned());
+                keys.push((key.to_owned(), open));
             }
         }
-        rest = &after[end + 1..];
+        rest_start = close + 1;
     }
     keys
 }
@@ -193,6 +209,11 @@ fn parse_bib_keys(text: &str) -> Vec<String> {
         index = cursor.max(index + 1);
     }
     keys
+}
+
+fn line_at(text: &str, offset: usize) -> u32 {
+    let end = offset.min(text.len());
+    (text[..end].bytes().filter(|byte| *byte == b'\n').count() + 1) as u32
 }
 
 fn walk(dir: &Path, sources: &mut Vec<PathBuf>, bibs: &mut Vec<PathBuf>) {
@@ -249,13 +270,25 @@ mod tests {
     #[test]
     fn latex_forms_are_extracted() {
         let keys = cited_keys(r"See \cite{alpha,beta} and \citep[p. 3]{gamma} and \parencite*{delta}.");
-        assert_eq!(keys, vec!["alpha", "beta", "gamma", "delta"]);
+        let names: Vec<&str> = keys.iter().map(|(key, _)| key.as_str()).collect();
+        assert_eq!(names, vec!["alpha", "beta", "gamma", "delta"]);
     }
 
     #[test]
     fn markdown_forms_are_extracted() {
         let keys = cited_keys("Claims [@one; @two, p. 9] and [@three].");
-        assert_eq!(keys, vec!["one", "two", "three"]);
+        let names: Vec<&str> = keys.iter().map(|(key, _)| key.as_str()).collect();
+        assert_eq!(names, vec!["one", "two", "three"]);
+    }
+
+    #[test]
+    fn citation_wrapped_across_lines_keeps_its_line_numbers() {
+        let text = "Intro\n\\cite{\n  alpha,\n  beta\n}\nEnd";
+        let keys = cited_keys(text);
+        assert_eq!(keys[0].0, "alpha");
+        assert_eq!(keys[0].1, 2, "command line, not the key line");
+        assert_eq!(keys[1].0, "beta");
+        assert_eq!(keys[1].1, 2);
     }
 
     #[test]

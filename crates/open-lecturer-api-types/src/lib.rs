@@ -151,7 +151,7 @@ pub use office::{
 };
 pub use project::{
     AttachFolderRequest, CitationLocation, ProjectCitationsResponse, ProjectDetailResponse, ProjectEntry,
-    ProjectExplorer, ResolveRefRequest, ResolveRefResponse,
+    ProjectExplorer, ProjectFileSnippetResponse, ProjectSnippetLine, ResolveRefRequest, ResolveRefResponse,
 };
 pub use provider::{
     BedrockAuthMethod, BedrockConfig, CreateProviderRequest, DetectProtocolRequest, DetectionSuggestion,

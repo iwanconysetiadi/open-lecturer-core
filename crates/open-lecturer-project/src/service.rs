@@ -1,8 +1,8 @@
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
 use chrono::{Datelike, Local};
-use open_lecturer_api_types::ProjectCitationsResponse;
+use open_lecturer_api_types::{ProjectCitationsResponse, ProjectFileSnippetResponse, ProjectSnippetLine};
 use open_lecturer_common::generate_short_id;
 use open_lecturer_db::{FolderRow, IProjectStore, ProjectExplorerRow, ProjectKind, Role};
 use tokio::sync::mpsc::UnboundedSender;
@@ -320,6 +320,63 @@ impl ProjectService {
     pub async fn citations(&self, user_id: &str, project_id: &str) -> Result<ProjectCitationsResponse, ProjectError> {
         let root = self.workspace_root(user_id, project_id).await?;
         Ok(crate::citations::scan(project_id, &root))
+    }
+
+    /// Read a small window of a project source file around `line`. The path is
+    /// validated against the workspace root; absolute paths and `..` are
+    /// rejected rather than normalised, so a caller cannot escape the root.
+    pub async fn file_snippet(
+        &self,
+        user_id: &str,
+        project_id: &str,
+        file: &str,
+        line: u32,
+        radius: u32,
+    ) -> Result<ProjectFileSnippetResponse, ProjectError> {
+        let root = self.workspace_root(user_id, project_id).await?;
+        let relative = Path::new(file);
+        if relative.is_absolute() || relative.components().any(|part| !matches!(part, Component::Normal(_))) {
+            return Err(ProjectError::InvalidRelativePath {
+                relative_path: file.to_owned(),
+            });
+        }
+
+        let path = root.join(relative);
+        let bytes = tokio::fs::read(&path)
+            .await
+            .map_err(|_| ProjectError::LocalPathNotReadable {
+                path: path.to_string_lossy().into_owned(),
+            })?;
+        let text = String::from_utf8_lossy(&bytes);
+        let all: Vec<&str> = text.lines().collect();
+        if all.is_empty() {
+            return Ok(ProjectFileSnippetResponse {
+                file: file.to_owned(),
+                target_line: 1,
+                start_line: 1,
+                end_line: 1,
+                lines: Vec::new(),
+            });
+        }
+
+        let target = (line.max(1) as usize).min(all.len());
+        let radius = radius.min(20) as usize;
+        let start = target.saturating_sub(radius + 1);
+        let end = (target + radius).min(all.len());
+        let lines = (start..end)
+            .map(|index| ProjectSnippetLine {
+                number: (index + 1) as u32,
+                text: all[index].to_owned(),
+            })
+            .collect();
+
+        Ok(ProjectFileSnippetResponse {
+            file: file.to_owned(),
+            target_line: target as u32,
+            start_line: (start + 1) as u32,
+            end_line: end as u32,
+            lines,
+        })
     }
 
     /// Canonical filesystem path of the project's pinned workspace root.

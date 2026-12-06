@@ -119,3 +119,22 @@ pub struct ProjectCitationsResponse {
     pub missing: Vec<String>,
     pub unused: Vec<String>,
 }
+
+/// One line of a project source snippet.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectSnippetLine {
+    pub number: u32,
+    pub text: String,
+}
+
+/// A small window of a project source file around a citation location.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectFileSnippetResponse {
+    pub file: String,
+    pub target_line: u32,
+    pub start_line: u32,
+    pub end_line: u32,
+    pub lines: Vec<ProjectSnippetLine>,
+}
