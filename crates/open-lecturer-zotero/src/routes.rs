@@ -4,7 +4,9 @@ use axum::routing::get;
 use axum::{Json, extract::Path};
 use serde::Deserialize;
 
-use open_lecturer_api_types::{ApiResponse, ZoteroCollectionResponse, ZoteroReferenceResponse, ZoteroStatusResponse};
+use open_lecturer_api_types::{
+    ApiResponse, ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroStatusResponse,
+};
 use open_lecturer_auth::CurrentUser;
 use open_lecturer_common::ApiError;
 
@@ -61,14 +63,14 @@ async fn references(
     State(state): State<ZoteroRouterState>,
     Extension(_user): Extension<CurrentUser>,
     Query(query): Query<ReferenceQuery>,
-) -> Result<Json<ApiResponse<Vec<ZoteroReferenceResponse>>>, ApiError> {
+) -> Result<Json<ApiResponse<ZoteroReferencePageResponse>>, ApiError> {
     let start = query.start.unwrap_or(0).min(10_000);
     let limit = query.limit.unwrap_or(50).clamp(1, 100);
-    let items = state
+    let page = state
         .service
         .references(query.collection_key.as_deref(), query.q.as_deref(), start, limit)
         .await?;
-    Ok(Json(ApiResponse::ok(items)))
+    Ok(Json(ApiResponse::ok(page)))
 }
 
 async fn bibtex(

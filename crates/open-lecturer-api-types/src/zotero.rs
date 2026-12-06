@@ -28,3 +28,13 @@ pub struct ZoteroReferenceResponse {
     pub url: Option<String>,
     pub abstract_note: Option<String>,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ZoteroReferencePageResponse {
+    pub items: Vec<ZoteroReferenceResponse>,
+    /// Total matching items reported by Zotero, when the response carries it.
+    pub total: Option<u32>,
+    pub start: u32,
+    pub limit: u32,
+}

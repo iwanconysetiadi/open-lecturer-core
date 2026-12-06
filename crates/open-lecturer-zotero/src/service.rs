@@ -1,6 +1,8 @@
 use std::time::Duration;
 
-use open_lecturer_api_types::{ZoteroCollectionResponse, ZoteroReferenceResponse, ZoteroStatusResponse};
+use open_lecturer_api_types::{
+    ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroReferenceResponse, ZoteroStatusResponse,
+};
 use reqwest::{Client, StatusCode};
 use serde_json::Value;
 
@@ -73,7 +75,7 @@ impl ZoteroService {
         query: Option<&str>,
         start: u32,
         limit: u32,
-    ) -> Result<Vec<ZoteroReferenceResponse>, ZoteroError> {
+    ) -> Result<ZoteroReferencePageResponse, ZoteroError> {
         let path = match collection_key {
             Some(key) if is_zotero_key(key) => format!("users/0/collections/{key}/items"),
             Some(_) => return Err(ZoteroError::BadRequest("Invalid collection key".into())),
@@ -91,12 +93,24 @@ impl ZoteroService {
             params.push(("q", query.to_owned()));
         }
 
-        let values = self.get_json(&path, &params).await?;
+        let response = self.get_response(&path, &params).await?;
+        let total = parse_total_header(
+            response
+                .headers()
+                .get("Total-Results")
+                .and_then(|value| value.to_str().ok()),
+        );
+        let values: Value = response.json().await.map_err(|_| ZoteroError::InvalidResponse)?;
         let Some(items) = values.as_array() else {
             return Err(ZoteroError::InvalidResponse);
         };
 
-        Ok(items.iter().filter_map(map_reference).collect())
+        Ok(ZoteroReferencePageResponse {
+            items: items.iter().filter_map(map_reference).collect(),
+            total,
+            start,
+            limit,
+        })
     }
 
     pub async fn bibtex(&self, item_key: &str) -> Result<String, ZoteroError> {
@@ -119,7 +133,7 @@ impl ZoteroService {
         Ok(value)
     }
 
-    async fn get_json(&self, path: &str, params: &[(&str, String)]) -> Result<Value, ZoteroError> {
+    async fn get_response(&self, path: &str, params: &[(&str, String)]) -> Result<reqwest::Response, ZoteroError> {
         let response = self
             .client
             .get(format!("{ZOTERO_API_BASE}{path}"))
@@ -129,6 +143,11 @@ impl ZoteroService {
             .await
             .map_err(|_| ZoteroError::Unavailable)?;
         map_status(response.status())?;
+        Ok(response)
+    }
+
+    async fn get_json(&self, path: &str, params: &[(&str, String)]) -> Result<Value, ZoteroError> {
+        let response = self.get_response(path, params).await?;
         response.json().await.map_err(|_| ZoteroError::InvalidResponse)
     }
 }
@@ -185,4 +204,55 @@ fn map_reference(item: &Value) -> Option<ZoteroReferenceResponse> {
         url: optional_string(data, "url"),
         abstract_note: optional_string(data, "abstractNote"),
     })
+}
+
+/// Zotero reports the size of an item list in a `Total-Results` header. The
+/// header is absent for some endpoints, so callers must treat `None` as
+/// "unknown", never as zero.
+fn parse_total_header(value: Option<&str>) -> Option<u32> {
+    let raw = value?.trim();
+    if raw.is_empty() {
+        return None;
+    }
+    raw.parse::<u32>().ok()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{map_reference, parse_total_header};
+    use serde_json::json;
+
+    #[test]
+    fn total_header_parsing_handles_absent_and_malformed_values() {
+        assert_eq!(parse_total_header(None), None);
+        assert_eq!(parse_total_header(Some("")), None);
+        assert_eq!(parse_total_header(Some("   ")), None);
+        assert_eq!(parse_total_header(Some("abc")), None);
+        assert_eq!(parse_total_header(Some("1842")), Some(1842));
+        assert_eq!(parse_total_header(Some(" 1842 ")), Some(1842));
+    }
+
+    #[test]
+    fn reference_mapping_survives_missing_optional_fields() {
+        let item = json!({
+            "key": "ABCD1234",
+            "data": {
+                "itemType": "journalArticle",
+                "title": "A title",
+                "creators": [{ "lastName": "Saputra" }]
+            }
+        });
+
+        let reference = map_reference(&item).expect("item with key and data maps");
+        assert_eq!(reference.key, "ABCD1234");
+        assert_eq!(reference.creators, vec!["Saputra"]);
+        assert_eq!(reference.year, None);
+        assert_eq!(reference.doi, None);
+    }
+
+    #[test]
+    fn reference_mapping_rejects_items_without_key() {
+        let item = json!({ "data": { "title": "No key" } });
+        assert!(map_reference(&item).is_none());
+    }
 }

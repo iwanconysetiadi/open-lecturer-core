@@ -8,9 +8,9 @@ mod agent_discovery;
 mod agent_error;
 mod antigravity_hook;
 mod ask;
-mod authoring;
 mod assistant;
 mod auth;
+mod authoring;
 mod channel;
 mod chat_file;
 mod confirmation;
@@ -50,9 +50,6 @@ pub use acp::{
     TryConnectCustomAgentResponse, WorkspaceBrowseQuery, WorkspaceEntry,
 };
 pub use acp_prompt_hook::AcpPromptHookWarningPayload;
-pub use authoring::{
-    AuthoringEngineDto, AuthoringEnginesResponse, LatexCompileRequest, LatexCompileResponse, LatexDiagnosticDto,
-};
 pub use agent_build_extra::{
     AcpBuildExtra, AcpModelInfo, ForkSpec, LecturerBuildExtra, SessionMcpServer, SessionMcpTransport,
     SlashCommandCompletionBehavior, SlashCommandItem,
@@ -86,6 +83,9 @@ pub use auth::{
     LoginResponse, PublicUser, QrLoginRequest, RefreshResponse, RefreshTokenRequest, RevokeExternalSessionRequest,
     RevokeExternalSessionResponse, UserInfoResponse, WebuiChangePasswordRequest, WebuiChangeUsernameRequest,
     WebuiChangeUsernameResponse, WebuiGenerateQrTokenResponse, WebuiResetPasswordResponse, WsTokenResponse,
+};
+pub use authoring::{
+    AuthoringEngineDto, AuthoringEnginesResponse, LatexCompileRequest, LatexCompileResponse, LatexDiagnosticDto,
 };
 pub use channel::{
     ApprovePairingRequest, BridgeResponse, ChannelAssistantSettingRequest, ChannelAssistantSettingResponse,
@@ -229,7 +229,9 @@ pub use team_tools::{
     team_tool_descriptor, team_tool_descriptors, team_tool_descriptors_for_role, tool_name_for_cli_path,
 };
 pub use websocket::WebSocketMessage;
-pub use zotero::{ZoteroCollectionResponse, ZoteroReferenceResponse, ZoteroStatusResponse};
+pub use zotero::{
+    ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroReferenceResponse, ZoteroStatusResponse,
+};
 
 #[cfg(test)]
 mod public_contract_tests {
