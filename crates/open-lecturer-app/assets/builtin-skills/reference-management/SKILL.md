@@ -30,6 +30,28 @@ Deteksi citation tanpa entry, entry tidak dipakai, key/metadata duplikat, field 
 3. Periksa kelengkapan metadata dari sumber yang tersedia.
 4. Label DOI/fakta yang belum dicek sebagai `[DOI BELUM DIVERIFIKASI]`/`[REFERENSI DIPERLUKAN]`.
 
+## Pemeriksaan integritas sitasi (deterministik)
+
+Sebelum menyatakan naskah siap, jalankan pemeriksaan lokal di workspace proyek:
+
+```bash
+"$OPEN_LECTURER_HELPER_BIN" citations check --workspace .
+```
+
+Keluaran JSON:
+
+- `missing` — key yang dikutip tetapi tidak ada di `.bib`.
+- `unused` — entri `.bib` yang tidak pernah dikutip.
+- `keys` — lokasi setiap kutipan (`file` + `line`).
+- `ok` — `true` hanya bila `missing` kosong.
+
+Aturan:
+
+- `ok: false` berarti naskah belum boleh dinyatakan selesai sebelum `missing` kosong atau setiap sisa dijelaskan kepada pengguna.
+- Jangan membuat entri pengganti untuk menghapus `missing`. Tambahkan entri hanya dari sumber yang dapat diverifikasi.
+- `unused` adalah informasi, bukan kesalahan; laporkan tanpa memaksa penghapusan.
+- Perintah ini tidak memanggil model dan tidak mengubah berkas.
+
 ## Quality checks
 
 Setiap peringatan dapat ditelusuri; citation style tidak diubah tanpa permintaan; tiada metadata fiktif.

@@ -125,6 +125,9 @@ pub(crate) enum Command {
     /// Channel A of skill delivery: a normal tool call instead of the
     /// `[LOAD_SKILL]` text-protocol round trip.
     Skills(SkillsArgs),
+    /// Deterministic citation integrity for a manuscript workspace:
+    /// cited-but-undefined and defined-but-uncited bibliography keys.
+    Citations(CitationsArgs),
     /// PreToolUse permission gate for the Antigravity CLI (spawned by agy).
     /// Reads the tool request on stdin, asks the running Open Lecturer backend, and
     /// writes agy's decision to stdout.
@@ -166,6 +169,7 @@ impl Command {
             Self::Session(_) => "session",
             Self::Conversation(_) => "conversation",
             Self::Skills(_) => "skills",
+            Self::Citations(_) => "citations",
             Self::AntigravityHook => "antigravity-hook",
             Self::McpTeamStdio => "mcp-team-stdio",
             Self::Doctor => "doctor",
@@ -264,6 +268,23 @@ pub(crate) enum ConversationCommand {
     Create,
     #[command(external_subcommand)]
     Unknown(Vec<OsString>),
+}
+
+#[derive(Args, Debug, Clone)]
+pub(crate) struct CitationsArgs {
+    #[command(subcommand)]
+    pub command: CitationsCommand,
+}
+
+#[derive(Subcommand, Debug, Clone)]
+pub(crate) enum CitationsCommand {
+    /// Scan a workspace and print the citation-integrity report as JSON.
+    Check {
+        /// Workspace root. Defaults to the current directory, which is the
+        /// project workspace for an agent running inside it.
+        #[arg(long)]
+        workspace: Option<std::path::PathBuf>,
+    },
 }
 
 #[derive(Args, Debug, Clone)]
