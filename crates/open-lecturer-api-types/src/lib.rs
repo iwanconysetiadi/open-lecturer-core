@@ -231,7 +231,8 @@ pub use team_tools::{
 };
 pub use websocket::WebSocketMessage;
 pub use zotero::{
-    ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroReferenceResponse, ZoteroStatusResponse,
+    ZoteroAttachmentResponse, ZoteroCollectionResponse, ZoteroFulltextResponse, ZoteroReferencePageResponse,
+    ZoteroReferenceResponse, ZoteroStatusResponse,
 };
 
 #[cfg(test)]

@@ -45,3 +45,28 @@ pub struct ZoteroReferencePageResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub built_at: Option<i64>,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ZoteroAttachmentResponse {
+    pub key: String,
+    pub title: String,
+    pub content_type: Option<String>,
+    pub filename: Option<String>,
+    /// Local object version; changes when the attachment is replaced.
+    pub version: Option<i64>,
+}
+
+/// Zotero's own extracted full text for one attachment.
+///
+/// PDFs report pages; text documents report characters. The content is a single
+/// string without page boundaries.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ZoteroFulltextResponse {
+    pub content: String,
+    pub indexed_pages: Option<u32>,
+    pub total_pages: Option<u32>,
+    pub indexed_chars: Option<u32>,
+    pub total_chars: Option<u32>,
+}

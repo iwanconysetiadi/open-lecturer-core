@@ -5,7 +5,8 @@ use axum::{Json, extract::Path};
 use serde::Deserialize;
 
 use open_lecturer_api_types::{
-    ApiResponse, ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroStatusResponse,
+    ApiResponse, ZoteroAttachmentResponse, ZoteroCollectionResponse, ZoteroFulltextResponse,
+    ZoteroReferencePageResponse, ZoteroStatusResponse,
 };
 use open_lecturer_auth::CurrentUser;
 use open_lecturer_common::ApiError;
@@ -33,6 +34,8 @@ pub fn zotero_routes(state: ZoteroRouterState) -> Router {
         .route("/api/zotero/collections", get(collections))
         .route("/api/zotero/references", get(references))
         .route("/api/zotero/references/{key}/bibtex", get(bibtex))
+        .route("/api/zotero/items/{key}/attachments", get(attachments))
+        .route("/api/zotero/items/{key}/fulltext", get(fulltext))
         .with_state(state)
 }
 
@@ -80,4 +83,23 @@ async fn bibtex(
 ) -> Result<Json<ApiResponse<String>>, ApiError> {
     let text = state.service.bibtex(&key).await?;
     Ok(Json(ApiResponse::ok(text)))
+}
+
+async fn attachments(
+    State(state): State<ZoteroRouterState>,
+    Extension(_user): Extension<CurrentUser>,
+    Path(key): Path<String>,
+) -> Result<Json<ApiResponse<Vec<ZoteroAttachmentResponse>>>, ApiError> {
+    let attachments = state.service.attachments(&key).await?;
+    Ok(Json(ApiResponse::ok(attachments)))
+}
+
+/// `null` means the attachment has no indexed text (for example a scanned PDF).
+async fn fulltext(
+    State(state): State<ZoteroRouterState>,
+    Extension(_user): Extension<CurrentUser>,
+    Path(key): Path<String>,
+) -> Result<Json<ApiResponse<Option<ZoteroFulltextResponse>>>, ApiError> {
+    let fulltext = state.service.fulltext(&key).await?;
+    Ok(Json(ApiResponse::ok(fulltext)))
 }

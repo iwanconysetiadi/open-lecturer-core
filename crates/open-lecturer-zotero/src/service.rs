@@ -4,7 +4,8 @@ use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use open_lecturer_api_types::{
-    ZoteroCollectionResponse, ZoteroReferencePageResponse, ZoteroReferenceResponse, ZoteroStatusResponse,
+    ZoteroAttachmentResponse, ZoteroCollectionResponse, ZoteroFulltextResponse, ZoteroReferencePageResponse,
+    ZoteroReferenceResponse, ZoteroStatusResponse,
 };
 use reqwest::{Client, StatusCode};
 use serde::{Deserialize, Serialize};
@@ -268,6 +269,43 @@ impl ZoteroService {
         Ok(value)
     }
 
+    /// Attachment children of an item. Notes and other child types are filtered
+    /// out; the caller decides which content types it can read.
+    pub async fn attachments(&self, item_key: &str) -> Result<Vec<ZoteroAttachmentResponse>, ZoteroError> {
+        if !is_zotero_key(item_key) {
+            return Err(ZoteroError::BadRequest("Invalid Zotero item key".into()));
+        }
+        let values = self
+            .get_json(
+                &format!("users/0/items/{item_key}/children"),
+                &[("format", "json".into())],
+            )
+            .await?;
+        let Some(items) = values.as_array() else {
+            return Err(ZoteroError::InvalidResponse);
+        };
+        Ok(items.iter().filter_map(map_attachment).collect())
+    }
+
+    /// Zotero's own extracted full text for an attachment. `Ok(None)` means the
+    /// attachment exists but has no indexed text (for example a scanned PDF).
+    pub async fn fulltext(&self, attachment_key: &str) -> Result<Option<ZoteroFulltextResponse>, ZoteroError> {
+        if !is_zotero_key(attachment_key) {
+            return Err(ZoteroError::BadRequest("Invalid Zotero attachment key".into()));
+        }
+        match self
+            .get_json(
+                &format!("users/0/items/{attachment_key}/fulltext"),
+                &[("format", "json".into())],
+            )
+            .await
+        {
+            Ok(value) => map_fulltext(&value).map(Some),
+            Err(ZoteroError::NotFound) => Ok(None),
+            Err(error) => Err(error),
+        }
+    }
+
     async fn get_response(&self, path: &str, params: &[(&str, String)]) -> Result<reqwest::Response, ZoteroError> {
         let response = self
             .client
@@ -374,6 +412,45 @@ fn map_reference(item: &Value) -> Option<ZoteroReferenceResponse> {
     })
 }
 
+/// Child item → attachment metadata. Notes, annotations, and other child types
+/// are not attachments and return `None`.
+fn map_attachment(item: &Value) -> Option<ZoteroAttachmentResponse> {
+    let data = item.get("data")?;
+    if data.get("itemType")?.as_str()? != "attachment" {
+        return None;
+    }
+    Some(ZoteroAttachmentResponse {
+        key: string_field(item, "key")?,
+        title: string_field(data, "title").unwrap_or_else(|| "Attachment".into()),
+        content_type: optional_string(data, "contentType"),
+        filename: optional_string(data, "filename"),
+        version: item.get("version").and_then(Value::as_i64),
+    })
+}
+
+/// Full-text response → typed value. `content` is required; page and character
+/// counts are advisory and may be absent.
+fn map_fulltext(value: &Value) -> Result<ZoteroFulltextResponse, ZoteroError> {
+    let content = value
+        .get("content")
+        .and_then(Value::as_str)
+        .ok_or(ZoteroError::InvalidResponse)?;
+    Ok(ZoteroFulltextResponse {
+        content: content.to_owned(),
+        indexed_pages: count_field(value, "indexedPages"),
+        total_pages: count_field(value, "totalPages"),
+        indexed_chars: count_field(value, "indexedChars"),
+        total_chars: count_field(value, "totalChars"),
+    })
+}
+
+fn count_field(value: &Value, key: &str) -> Option<u32> {
+    value
+        .get(key)
+        .and_then(Value::as_u64)
+        .map(|count| count.min(u64::from(u32::MAX)) as u32)
+}
+
 /// Load the persisted page cache. A missing or malformed file is an ordinary
 /// cold start, never an error.
 fn load_cache(path: &Path) -> PersistedCache {
@@ -404,7 +481,7 @@ fn parse_total_header(value: Option<&str>) -> Option<u32> {
 
 #[cfg(test)]
 mod tests {
-    use super::{map_reference, parse_total_header};
+    use super::{map_attachment, map_fulltext, map_reference, parse_total_header};
     use serde_json::json;
 
     #[test]
@@ -439,6 +516,47 @@ mod tests {
     fn reference_mapping_rejects_items_without_key() {
         let item = json!({ "data": { "title": "No key" } });
         assert!(map_reference(&item).is_none());
+    }
+
+    #[test]
+    fn attachment_mapping_skips_notes_and_keeps_pdfs() {
+        let note = json!({
+            "key": "NOTE0001",
+            "data": { "itemType": "note", "note": "hello" }
+        });
+        assert!(map_attachment(&note).is_none());
+
+        let pdf = json!({
+            "key": "PDF00001",
+            "version": 12,
+            "data": {
+                "itemType": "attachment",
+                "title": "Full Text PDF",
+                "contentType": "application/pdf",
+                "filename": "paper.pdf"
+            }
+        });
+        let attachment = map_attachment(&pdf).expect("pdf attachment maps");
+        assert_eq!(attachment.key, "PDF00001");
+        assert_eq!(attachment.content_type.as_deref(), Some("application/pdf"));
+        assert_eq!(attachment.version, Some(12));
+    }
+
+    #[test]
+    fn fulltext_mapping_reads_pdf_pages_and_text_chars() {
+        let pdf = json!({ "content": "abc", "indexedPages": 42, "totalPages": 50 });
+        let report = map_fulltext(&pdf).expect("pdf fulltext maps");
+        assert_eq!(report.content, "abc");
+        assert_eq!(report.indexed_pages, Some(42));
+        assert_eq!(report.total_pages, Some(50));
+        assert_eq!(report.indexed_chars, None);
+
+        let text = json!({ "content": "xyz", "indexedChars": 3, "totalChars": 4 });
+        let report = map_fulltext(&text).expect("text fulltext maps");
+        assert_eq!(report.indexed_chars, Some(3));
+        assert_eq!(report.total_chars, Some(4));
+
+        assert!(map_fulltext(&json!({ "indexedPages": 1 })).is_err());
     }
 }
 
