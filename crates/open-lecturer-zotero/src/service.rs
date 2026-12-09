@@ -4,8 +4,9 @@ use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use open_lecturer_api_types::{
-    ZoteroAttachmentResponse, ZoteroCollectionResponse, ZoteroFulltextResponse, ZoteroReferencePageResponse,
-    ZoteroReferenceResponse, ZoteroStatusResponse,
+    ZoteroAttachmentResponse, ZoteroCollectionResponse, ZoteroCreateCreator, ZoteroCreateItemRequest,
+    ZoteroCreateItemResponse, ZoteroFulltextResponse, ZoteroReferencePageResponse, ZoteroReferenceResponse,
+    ZoteroStatusResponse,
 };
 use reqwest::{Client, StatusCode};
 use serde::{Deserialize, Serialize};
@@ -14,6 +15,7 @@ use serde_json::Value;
 use crate::error::ZoteroError;
 
 const ZOTERO_API_BASE: &str = "http://localhost:23119/api/";
+const ZOTERO_CONNECTOR_BASE: &str = "http://localhost:23119/connector/";
 /// Upper bound on cached pages so repeated searches cannot grow without limit.
 const MAX_CACHED_PAGES: usize = 128;
 /// Pages kept on disk so the library stays readable after a restart.
@@ -108,6 +110,82 @@ impl ZoteroService {
                 api_version: None,
             },
         }
+    }
+
+    /// Create one item through the Zotero connector after checking for an
+    /// existing DOI. The local read API cannot write; the connector can.
+    pub async fn create_item(&self, request: ZoteroCreateItemRequest) -> Result<ZoteroCreateItemResponse, ZoteroError> {
+        let title = request.title.trim();
+        if title.is_empty() {
+            return Err(ZoteroError::BadRequest("Title is required".into()));
+        }
+
+        let doi = request
+            .doi
+            .as_deref()
+            .map(normalize_doi)
+            .filter(|value| !value.is_empty());
+        if let Some(doi) = doi.as_deref()
+            && let Some(key) = self.find_item_by_doi(doi).await?
+        {
+            return Ok(ZoteroCreateItemResponse {
+                key: Some(key),
+                duplicate: true,
+            });
+        }
+
+        let item = build_create_item(&request);
+        let uri = request
+            .url
+            .as_deref()
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned)
+            .or_else(|| doi.as_ref().map(|value| format!("https://doi.org/{value}")))
+            .unwrap_or_else(|| "https://open-lecturer.local".to_owned());
+        let session_id = format!("open-lecturer-{}-{}", now_ms(), std::process::id());
+        let payload = serde_json::json!({
+            "items": [item],
+            "uri": uri,
+            "sessionID": session_id,
+        });
+
+        let response = self
+            .client
+            .post(format!("{ZOTERO_CONNECTOR_BASE}saveItems"))
+            .json(&payload)
+            .send()
+            .await
+            .map_err(|_| ZoteroError::Unavailable)?;
+        map_status(response.status())?;
+
+        Ok(ZoteroCreateItemResponse {
+            key: None,
+            duplicate: false,
+        })
+    }
+
+    async fn find_item_by_doi(&self, doi: &str) -> Result<Option<String>, ZoteroError> {
+        let params = vec![
+            ("format", "json".to_owned()),
+            ("q", doi.to_owned()),
+            ("qmode", "everything".to_owned()),
+            ("limit", "10".to_owned()),
+        ];
+        let values = self.get_json("users/0/items", &params).await?;
+        let Some(items) = values.as_array() else {
+            return Ok(None);
+        };
+        for item in items {
+            let Some(data) = item.get("data") else { continue };
+            let Some(existing) = optional_string(data, "DOI") else {
+                continue;
+            };
+            if normalize_doi(&existing) == doi {
+                return Ok(string_field(item, "key"));
+            }
+        }
+        Ok(None)
     }
 
     pub async fn collections(&self) -> Result<Vec<ZoteroCollectionResponse>, ZoteroError> {
@@ -356,6 +434,101 @@ impl ZoteroService {
         // Bounded by DISK_CACHE_PAGES, so this stays a small, fast write.
         let _ = std::fs::write(&self.cache_path, bytes);
     }
+}
+
+fn normalize_doi(value: &str) -> String {
+    value
+        .trim()
+        .trim_start_matches("https://doi.org/")
+        .trim_start_matches("http://doi.org/")
+        .trim_start_matches("doi:")
+        .trim()
+        .to_ascii_lowercase()
+}
+
+const ALLOWED_CREATE_ITEM_TYPES: &[&str] = &[
+    "journalArticle",
+    "conferencePaper",
+    "book",
+    "bookSection",
+    "preprint",
+    "report",
+    "thesis",
+    "manuscript",
+    "document",
+    "webpage",
+];
+
+fn build_creators(creators: &[ZoteroCreateCreator]) -> Vec<Value> {
+    creators
+        .iter()
+        .filter_map(|creator| {
+            let name = creator.name.as_deref().map(str::trim).filter(|value| !value.is_empty());
+            if let Some(name) = name {
+                return Some(serde_json::json!({
+                    "name": name,
+                    "creatorType": "author",
+                }));
+            }
+            let first = creator
+                .first_name
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty());
+            let last = creator
+                .last_name
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty());
+            if first.is_none() && last.is_none() {
+                return None;
+            }
+            Some(serde_json::json!({
+                "firstName": first.unwrap_or_default(),
+                "lastName": last.unwrap_or_default(),
+                "creatorType": "author",
+            }))
+        })
+        .collect()
+}
+
+fn build_create_item(request: &ZoteroCreateItemRequest) -> Value {
+    let item_type = request
+        .item_type
+        .as_deref()
+        .filter(|value| ALLOWED_CREATE_ITEM_TYPES.contains(value))
+        .unwrap_or("journalArticle");
+    let mut item = serde_json::json!({
+        "itemType": item_type,
+        "title": request.title.trim(),
+        "creators": build_creators(&request.creators),
+    });
+    if let Some(date) = request.date.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
+        item["date"] = serde_json::json!(date);
+    }
+    if let Some(title) = request
+        .publication_title
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        item["publicationTitle"] = serde_json::json!(title);
+    }
+    if let Some(doi) = request.doi.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
+        item["DOI"] = serde_json::json!(doi);
+    }
+    if let Some(url) = request.url.as_deref().map(str::trim).filter(|value| !value.is_empty()) {
+        item["url"] = serde_json::json!(url);
+    }
+    if let Some(abstract_note) = request
+        .abstract_note
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        item["abstractNote"] = serde_json::json!(abstract_note);
+    }
+    item
 }
 
 fn map_status(status: StatusCode) -> Result<(), ZoteroError> {
@@ -624,5 +797,61 @@ mod cache_tests {
         ));
         std::fs::create_dir_all(&dir).unwrap();
         dir
+    }
+}
+
+#[cfg(test)]
+mod create_item_tests {
+    use super::*;
+
+    fn request() -> ZoteroCreateItemRequest {
+        ZoteroCreateItemRequest {
+            item_type: Some("journalArticle".into()),
+            title: "  A useful paper  ".into(),
+            creators: vec![
+                ZoteroCreateCreator {
+                    first_name: Some("Jane".into()),
+                    last_name: Some("Smith".into()),
+                    name: None,
+                },
+                ZoteroCreateCreator {
+                    first_name: None,
+                    last_name: None,
+                    name: Some("Consortium".into()),
+                },
+            ],
+            date: Some("2024".into()),
+            publication_title: Some("Journal of Tests".into()),
+            doi: Some("10.1000/ABC".into()),
+            url: Some("https://example.test/paper".into()),
+            abstract_note: Some("An abstract.".into()),
+        }
+    }
+
+    #[test]
+    fn normalizes_doi_prefixes_and_case() {
+        assert_eq!(normalize_doi("https://doi.org/10.1000/ABC"), "10.1000/abc");
+        assert_eq!(normalize_doi("doi:10.1000/ABC"), "10.1000/abc");
+        assert_eq!(normalize_doi(" 10.1000/ABC "), "10.1000/abc");
+    }
+
+    #[test]
+    fn builds_a_connector_item_with_structured_creators() {
+        let item = build_create_item(&request());
+        assert_eq!(item["itemType"], "journalArticle");
+        assert_eq!(item["title"], "A useful paper");
+        assert_eq!(item["creators"][0]["firstName"], "Jane");
+        assert_eq!(item["creators"][0]["lastName"], "Smith");
+        assert_eq!(item["creators"][1]["name"], "Consortium");
+        assert_eq!(item["publicationTitle"], "Journal of Tests");
+        assert_eq!(item["DOI"], "10.1000/ABC");
+        assert_eq!(item["abstractNote"], "An abstract.");
+    }
+
+    #[test]
+    fn falls_back_to_journal_article_for_unknown_types() {
+        let mut request = request();
+        request.item_type = Some("not-a-zotero-type".into());
+        assert_eq!(build_create_item(&request)["itemType"], "journalArticle");
     }
 }

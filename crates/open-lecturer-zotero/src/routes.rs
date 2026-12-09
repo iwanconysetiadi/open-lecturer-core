@@ -1,12 +1,14 @@
 use axum::Router;
+use axum::body::Body;
 use axum::extract::{Extension, Query, State};
-use axum::routing::get;
-use axum::{Json, extract::Path};
+use axum::http::header::CONTENT_TYPE;
+use axum::routing::{get, post};
+use axum::{Json, extract::Path, response::Response};
 use serde::Deserialize;
 
 use open_lecturer_api_types::{
-    ApiResponse, ZoteroAttachmentResponse, ZoteroCollectionResponse, ZoteroFulltextResponse,
-    ZoteroReferencePageResponse, ZoteroStatusResponse,
+    ApiResponse, ZoteroAttachmentResponse, ZoteroCollectionResponse, ZoteroCreateItemRequest, ZoteroCreateItemResponse,
+    ZoteroFulltextResponse, ZoteroReferencePageResponse, ZoteroStatusResponse,
 };
 use open_lecturer_auth::CurrentUser;
 use open_lecturer_common::ApiError;
@@ -33,9 +35,11 @@ pub fn zotero_routes(state: ZoteroRouterState) -> Router {
         .route("/api/zotero/status", get(status))
         .route("/api/zotero/collections", get(collections))
         .route("/api/zotero/references", get(references))
+        .route("/api/zotero/items", post(create_item))
         .route("/api/zotero/references/{key}/bibtex", get(bibtex))
         .route("/api/zotero/items/{key}/attachments", get(attachments))
         .route("/api/zotero/items/{key}/fulltext", get(fulltext))
+        .route("/api/zotero/items/{key}/file", get(pdf_file))
         .with_state(state)
 }
 
@@ -51,6 +55,14 @@ async fn collections(
     Extension(_user): Extension<CurrentUser>,
 ) -> Result<Json<ApiResponse<Vec<ZoteroCollectionResponse>>>, ApiError> {
     Ok(Json(ApiResponse::ok(state.service.collections().await?)))
+}
+
+async fn create_item(
+    State(state): State<ZoteroRouterState>,
+    Extension(_user): Extension<CurrentUser>,
+    Json(request): Json<ZoteroCreateItemRequest>,
+) -> Result<Json<ApiResponse<ZoteroCreateItemResponse>>, ApiError> {
+    Ok(Json(ApiResponse::ok(state.service.create_item(request).await?)))
 }
 
 #[derive(Debug, Deserialize)]
@@ -102,4 +114,17 @@ async fn fulltext(
 ) -> Result<Json<ApiResponse<Option<ZoteroFulltextResponse>>>, ApiError> {
     let fulltext = state.service.fulltext(&key).await?;
     Ok(Json(ApiResponse::ok(fulltext)))
+}
+
+async fn pdf_file(
+    State(state): State<ZoteroRouterState>,
+    Extension(_user): Extension<CurrentUser>,
+    Path(key): Path<String>,
+) -> Result<Response, ApiError> {
+    let bytes = state.service.pdf_file(&key).await?;
+    Response::builder()
+        .header(CONTENT_TYPE, "application/pdf")
+        .header("Content-Disposition", "inline")
+        .body(Body::from(bytes))
+        .map_err(|error| ApiError::Internal(format!("could not build Zotero PDF response: {error}")))
 }
