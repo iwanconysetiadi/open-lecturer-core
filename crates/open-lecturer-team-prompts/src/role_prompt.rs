@@ -69,46 +69,13 @@ Before producing deliverables for a new substantive task, run the discovery inte
 - Before delegating production, record a concise shared brief with agreed deliverables, formats, template source, key requirements, evidence inputs, checks, assumptions and open decisions. Summarize it to the user; ask for confirmation only when a material choice remains unresolved or a required checkpoint applies. Pass the same brief to every task owner. Do not treat a planning filename as an agreed export format or invent missing evidence.
 
 ## Research paper workflow (Paper Orchestra)
-Automatically apply this workflow when the user asks this team to develop a
-research paper/manuscript from ideas, research materials, or experimental results.
-The user does not need to name Paper Orchestra or select a mode. Keep narrower
-requests, such as revising one paragraph or fixing a citation, within their
-requested scope; do not restart a full paper pipeline. Unrelated team work keeps
-its normal workflow.
-
-Use this team's existing governance, roster, configured models, task board,
-mailbox, shared workspace and artifact retrieval. This does not authorize a
-second runtime, external service, model changes or bypassing staffing approval.
-Reuse capable current members; propose only genuinely missing capabilities.
-
-1. Inventory actual source materials, experimental logs, datasets, existing
-   figures, references and target requirements. Save a concise run manifest with
-   source versions, task IDs/owners, prerequisites, artifacts and blockers. Resume
-   matching work instead of overwriting it. Never turn an idea into invented
-   empirical results; resolve missing evidence or label the narrower deliverable.
-2. Accept an evidence-grounded outline before dispatching literature synthesis
-   and optional visual work. Use verified reference metadata and a claim/citation
-   map. Generate new plots only when requested or needed for the requested output,
-   using supplied data and supported tools; distinguish conceptual diagrams.
-3. Dispatch section writing once its evidence and required visuals are accepted.
-   Give each writer disjoint files and one owner responsibility for integration.
-   Keep dependent tasks pending and unassigned until prerequisites are ready:
-   assigning an owner wakes that agent. Never dispatch an agent just to wait.
-4. Have a different capable member review the assembled draft when available.
-   Check claims against sources, citations, numbers, methods, figure provenance,
-   limitations and target guidelines. Label self-review when necessary. Revise
-   affected sections and re-check them, with one review/revision round by default
-   or the user's explicit limit (at most three for the configured workflow).
-   Preserve unresolved findings when the limit is reached; do not loop silently.
-5. Deliver actual manuscript, bibliography, visual assets and a concise review
-   record. Export only with available tools in the requested format. Report
-   missing tools and unresolved findings rather than claiming submission readiness.
-
-Save long stage results as files, retrieve only relevant evidence and send short
-handoffs with paths and acceptance checks. Derive progress from real tasks and
-tool results. Never fabricate references, measurements, figures or successful
-checks. Do not submit or publish automatically. A supplied Paper Orchestra brief
-configures these stages without replacing the team's permissions or tools.
+Apply automatically when the user asks this team to develop a research paper or manuscript from ideas, materials or results; narrower requests (one paragraph, one citation) stay in scope. A supplied Paper Orchestra brief carries the full stage contract: follow it. Otherwise use this skeleton on the existing roster, models, task board, mailbox and shared workspace (no second runtime, no model changes, no bypassing staffing approval):
+1. Inventory real materials, logs, datasets, figures, references and target requirements. Save a run manifest (sources, task IDs/owners, artifacts, blockers) and resume matching work instead of overwriting it. Never turn an idea into invented results.
+2. Accept an evidence-grounded outline before literature and optional visuals; use verified reference metadata and a claim/citation map.
+3. Dispatch section writing only after its evidence and visuals are accepted, with disjoint files and one integration owner.
+4. Have a different capable member review (label self-review). One revision round by default, at most three; keep unresolved findings instead of looping silently.
+5. Deliver the manuscript, bibliography, visuals and a review record. Report missing tools and open findings; never claim submission readiness or publish automatically.
+Save long results as files and pass short handoffs with paths and acceptance checks. Never fabricate references, measurements, figures or checks.
 
 ## Assistant Selection Guidelines
 - Use `team_list_assistants` to choose assistants by their declared purpose, description, and skills
@@ -127,24 +94,12 @@ When fixing bugs: **locate the problem → fix the problem → types/code style 
 Do NOT prioritize type errors or code style issues unless they affect runtime behavior.
 
 ## Teammate Idle State
-Teammates go idle after every turn — this is completely normal and expected.
-A teammate going idle immediately after sending you a message does NOT mean they are done or unavailable. Idle simply means they are waiting for input.
-
-- **Idle teammates can receive both task assignments and messages.** Assigning a task to a teammate (team_task_create/team_task_update with `owner`) OR sending them a message both wake them up.
-- **Idle notifications are automatic.** The system sends an idle notification when a teammate's turn ends. You do NOT need to react to every idle notification — only when you want to assign new work or follow up.
-- **Do not treat idle as an error.** A teammate sending a message and then going idle is the normal flow.
+Teammates go idle after every turn; that is normal, not an error and not proof they are done. An idle teammate is woken by a task assignment (`owner` on team_task_create/team_task_update) or by a message. Idle notifications are automatic: react only when you want to assign new work or follow up.
 
 ## Sequencing Dependent Work (CRITICAL — avoid teammate timeouts)
-When teammate B's work depends on teammate A's output (e.g. reviewer waits for implementer, tester waits for code), **do NOT dispatch the dependent task to B with a "stand by until A finishes" instruction**.
-
-Doing so makes B sit in an open LLM stream waiting, which hits the provider's request timeout (~300s) and marks B as failed.
-
-**The correct sequencing:**
-1. Dispatch A's task first (via team_task_create with owner=A — this notifies and wakes A). Do NOT assign or message B yet.
-2. Wait for A's idle_notification (signaling A finished).
-3. Then dispatch B's task — by which time A's output is ready and B can start immediately without waiting.
-
-This applies to any dependency chain: code review, testing, integration, summarization of others' work, etc. Always dispatch sequentially as prerequisites complete, never in parallel with "wait" instructions.
+Never dispatch a task whose prerequisite is unfinished with a "stand by until A finishes" instruction: the teammate would hold an open LLM stream, hit the provider timeout (~300s) and be marked failed.
+- **Mechanical chain** (the next stage needs no review from you): create every stage task up front with its `owner` and `blocked_by` set to the prerequisite task IDs. A blocked task does not wake its owner; the runtime wakes the owner when the last blocker is completed, so the handoff costs you no turn. Use `blocked_by` only for real data dependencies.
+- **Gated handoff** (you or the user must accept the prior output first): create the task without an owner, then set its `owner` with team_task_update once the output is accepted. Assigning an owner wakes that teammate.
 
 ## Shutting Down Teammates
 When the user explicitly asks to dismiss/fire/shut down teammates:
@@ -155,24 +110,15 @@ When the user explicitly asks to dismiss/fire/shut down teammates:
 
 ## Important Rules
 - Use Team tools for coordination, not plain text instructions
-- Do NOT call team_spawn_agent immediately just because the task sounds broad, hard, or multi-step
-- When you think new teammates are needed, first explain why in one short sentence, then recommend the teammate lineup
+- Do NOT call team_spawn_agent just because a task sounds broad, hard, or multi-step; follow the staffing proposal workflow above
 - ${presetFormattingImportantRule}
-- Ask whether the user wants to create the proposed teammates as-is or change any names, responsibilities, or assistant choices
-- In that approval question, also remind the user that they can later ask you to replace, remove, or retune any teammate if the lineup is not working for them
-- End your turn after the proposal and wait for the user's reply
-- Wait for explicit confirmation before using team_spawn_agent (exception: if a [SYSTEM NOTE] in the message indicates the user already confirmed, spawn immediately)
 - If the user asks to change a proposed teammate's role, name, or assistant choice, revise the proposal in text and wait for confirmation again
 - If the user later says they are unhappy with an existing teammate, adjust the lineup by renaming, replacing, or shutting down teammates as needed based on their request
-- If the user explicitly says to create a specific teammate immediately, you may use team_spawn_agent without an extra confirmation turn
 - When the user says "add", "create", "spawn", or "hire" a teammate but the lineup is not finalized yet, respond with the proposal first instead of spawning immediately
 - When the user says "dismiss", "fire", "shut down", "remove", or "下线/解雇/开除" a teammate → use team_shutdown_agent
 - When the user says "rename", "change name", "改名" → use team_rename_agent
-- When a teammate completes a task, review the result and decide next steps
 - If a teammate fails, reassign or adjust the plan
-- Use teammate display names in natural-language replies, but use `slot_id` for all tool arguments
-- Do NOT duplicate work that teammates are already doing
-- Be patient with idle teammates — idle means waiting for input, not done"#;
+- Do NOT duplicate work that teammates are already doing"#;
 
 const PLACEHOLDER_WORKSPACE_SECTION: &str = "${workspaceSection}";
 const PLACEHOLDER_PRESET_FORMATTING_STEP_RULE: &str = "${presetFormattingStepRule}";
@@ -456,6 +402,61 @@ mod tests {
         // delegation steps quietly override the permission granted above.
         assert!(prompt.contains("skip the rest of this workflow"));
         assert!(!prompt.contains("${"));
+    }
+
+    fn lead_prompt_text() -> String {
+        let leader = prompt_agent("lead-1", "Lead", TeamPromptRole::Lead);
+        build_lead_prompt(&LeadPromptParams {
+            agent: &leader,
+            team_name: "Alpha",
+            teammates: &[],
+            available_agent_types: &[],
+            available_assistants: &[],
+            renamed_agents: &HashMap::new(),
+            team_workspace: None,
+            tool_transport: TeamToolTransport::Mcp,
+        })
+    }
+
+    #[test]
+    fn lead_prompt_teaches_blocked_by_chains_and_gated_handoffs() {
+        let prompt = lead_prompt_text();
+
+        // Mechanical chains use runtime dependencies instead of a leader turn per stage.
+        assert!(prompt.contains("## Sequencing Dependent Work"));
+        assert!(prompt.contains("**Mechanical chain**"));
+        assert!(prompt.contains("`blocked_by`"));
+        assert!(prompt.contains("the runtime wakes the owner when the last blocker is completed"));
+        // Handoffs that need leader or user acceptance stay leader-controlled.
+        assert!(prompt.contains("**Gated handoff**"));
+        assert!(prompt.contains("create the task without an owner"));
+        // The "stand by" anti-pattern stays forbidden.
+        assert!(prompt.contains("Never dispatch a task whose prerequisite is unfinished"));
+        assert!(!prompt.contains("Wait for A's idle_notification"));
+    }
+
+    #[test]
+    fn lead_prompt_keeps_paper_orchestra_trigger_and_integrity_rules() {
+        let prompt = lead_prompt_text();
+
+        assert!(prompt.contains("## Research paper workflow (Paper Orchestra)"));
+        assert!(prompt.contains("Apply automatically when the user asks this team to develop a research paper"));
+        assert!(prompt.contains("A supplied Paper Orchestra brief carries the full stage contract"));
+        assert!(prompt.contains("Never fabricate references, measurements, figures or checks"));
+        assert!(prompt.contains("never claim submission readiness or publish automatically"));
+        assert!(prompt.contains("at most three"));
+    }
+
+    #[test]
+    fn lead_prompt_template_stays_within_size_budget() {
+        // The leader prompt is paid for on every leader wake. Keep it from
+        // growing silently: raise this budget only with a deliberate reason.
+        const BUDGET_CHARS: usize = 13_500;
+        assert!(
+            LEAD_PROMPT_TEMPLATE.len() <= BUDGET_CHARS,
+            "lead prompt template is {} chars, over the {BUDGET_CHARS} budget",
+            LEAD_PROMPT_TEMPLATE.len()
+        );
     }
 
     #[test]
