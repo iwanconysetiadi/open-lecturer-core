@@ -448,6 +448,19 @@ mod tests {
     }
 
     #[test]
+    fn lead_prompt_owns_the_discovery_interview_rules() {
+        // The activity brief and Nora's rule file only point here, so this section
+        // is the single source of truth and must not be dropped silently.
+        let prompt = lead_prompt_text();
+
+        assert!(prompt.contains("## Initial discovery interview"));
+        assert!(prompt.contains("up to three to five high-impact questions per round"));
+        assert!(prompt.contains("template file or named journal/institution/publisher standard"));
+        assert!(prompt.contains("Before delegating production, record a concise shared brief"));
+        assert!(prompt.contains("never require every field for every task"));
+    }
+
+    #[test]
     fn lead_prompt_keeps_paper_orchestra_trigger_and_integrity_rules() {
         let prompt = lead_prompt_text();
 
