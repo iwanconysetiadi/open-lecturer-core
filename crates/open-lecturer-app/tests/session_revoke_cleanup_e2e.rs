@@ -75,7 +75,7 @@ async fn http_revoke_runs_the_real_cleanup_hook_end_to_end() {
         .oneshot(bootstrap_json(
             "PUT",
             "/api/auth/internal/external-users/revoke-e2e",
-            r#"{"user_type":"aionpro","username":"Revoke E2E"}"#,
+            r#"{"user_type":"external","username":"Revoke E2E"}"#,
         ))
         .await
         .unwrap();
@@ -86,7 +86,7 @@ async fn http_revoke_runs_the_real_cleanup_hook_end_to_end() {
         .oneshot(bootstrap_json(
             "POST",
             "/api/auth/internal/external-sessions",
-            r#"{"user_type":"aionpro","external_user_id":"revoke-e2e"}"#,
+            r#"{"user_type":"external","external_user_id":"revoke-e2e"}"#,
         ))
         .await
         .unwrap();
@@ -161,7 +161,7 @@ async fn http_revoke_runs_the_real_cleanup_hook_end_to_end() {
         .oneshot(bootstrap_json(
             "POST",
             "/api/auth/internal/external-sessions/revoke",
-            r#"{"user_type":"aionpro","external_user_id":"revoke-e2e"}"#,
+            r#"{"user_type":"external","external_user_id":"revoke-e2e"}"#,
         ))
         .await
         .unwrap();

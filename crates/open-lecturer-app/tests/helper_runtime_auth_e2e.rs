@@ -31,7 +31,7 @@ async fn build_external_app() -> (axum::Router, open_lecturer_app::AppServices, 
                 .uri("/api/auth/internal/external-users/helper-pro-user")
                 .header("content-type", "application/json")
                 .header("x-open-lecturer-core-bootstrap-secret", "bootstrap-secret")
-                .body(Body::from(r#"{"user_type":"aionpro","username":"Helper Pro User"}"#))
+                .body(Body::from(r#"{"user_type":"external","username":"Helper Pro User"}"#))
                 .unwrap(),
         )
         .await

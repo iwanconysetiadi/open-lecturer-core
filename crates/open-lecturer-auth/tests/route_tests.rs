@@ -1031,7 +1031,7 @@ async fn external_user_provision_requires_bootstrap_secret() {
     let resp = app
         .oneshot(json_put_anonymous(
             "/api/auth/internal/external-users/pro-1",
-            r#"{"user_type":"aionpro","username":"Pro User"}"#,
+            r#"{"user_type":"external","username":"Pro User"}"#,
         ))
         .await
         .unwrap();
@@ -1048,7 +1048,7 @@ async fn external_user_provision_rejects_wrong_bootstrap_secret() {
     let resp = app
         .oneshot(json_put_with_bootstrap_secret(
             "/api/auth/internal/external-users/pro-1",
-            r#"{"user_type":"aionpro","username":"Pro User"}"#,
+            r#"{"user_type":"external","username":"Pro User"}"#,
             "wrong-secret",
         ))
         .await
@@ -1062,7 +1062,7 @@ async fn external_user_provision_rejects_wrong_bootstrap_secret() {
 #[tokio::test]
 async fn external_user_provision_is_idempotent() {
     let (app, _ctx) = test_app_with_options(false, Some("bootstrap-secret")).await;
-    let body = r#"{"user_type":"aionpro","username":"Pro User","email":"pro@example.com"}"#;
+    let body = r#"{"user_type":"external","username":"Pro User","email":"pro@example.com"}"#;
 
     let first = app
         .clone()
@@ -1076,13 +1076,13 @@ async fn external_user_provision_is_idempotent() {
     assert_eq!(first.status(), StatusCode::OK);
     let first_json = body_json(first).await;
     let user_id = first_json["data"]["user_id"].as_str().unwrap().to_owned();
-    assert_eq!(first_json["data"]["user_type"], "aionpro");
+    assert_eq!(first_json["data"]["user_type"], "external");
     assert_eq!(first_json["data"]["external_user_id"], "pro-1");
 
     let second = app
         .oneshot(json_put_with_bootstrap_secret(
             "/api/auth/internal/external-users/pro-1",
-            r#"{"user_type":"aionpro","username":"Ignored"}"#,
+            r#"{"user_type":"external","username":"Ignored"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1100,7 +1100,7 @@ async fn external_session_exchange_returns_cookie_without_json_token() {
         .clone()
         .oneshot(json_put_with_bootstrap_secret(
             "/api/auth/internal/external-users/pro-session",
-            r#"{"user_type":"aionpro","username":"Pro User"}"#,
+            r#"{"user_type":"external","username":"Pro User"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1111,7 +1111,7 @@ async fn external_session_exchange_returns_cookie_without_json_token() {
         .clone()
         .oneshot(json_post_with_bootstrap_secret(
             "/api/auth/internal/external-sessions",
-            r#"{"user_type":"aionpro","external_user_id":"pro-session"}"#,
+            r#"{"user_type":"external","external_user_id":"pro-session"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1136,7 +1136,7 @@ async fn external_session_exchange_rejects_unprovisioned_user() {
     let resp = app
         .oneshot(json_post_with_bootstrap_secret(
             "/api/auth/internal/external-sessions",
-            r#"{"user_type":"aionpro","external_user_id":"missing"}"#,
+            r#"{"user_type":"external","external_user_id":"missing"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1165,7 +1165,7 @@ async fn external_session_revoke_invalidates_existing_token() {
         .clone()
         .oneshot(json_put_with_bootstrap_secret(
             "/api/auth/internal/external-users/pro-revoke",
-            r#"{"user_type":"aionpro","username":"Pro User"}"#,
+            r#"{"user_type":"external","username":"Pro User"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1176,7 +1176,7 @@ async fn external_session_revoke_invalidates_existing_token() {
         .clone()
         .oneshot(json_post_with_bootstrap_secret(
             "/api/auth/internal/external-sessions",
-            r#"{"user_type":"aionpro","external_user_id":"pro-revoke"}"#,
+            r#"{"user_type":"external","external_user_id":"pro-revoke"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1191,7 +1191,7 @@ async fn external_session_revoke_invalidates_existing_token() {
         .clone()
         .oneshot(json_post_with_bootstrap_secret(
             "/api/auth/internal/external-sessions/revoke",
-            r#"{"user_type":"aionpro","external_user_id":"pro-revoke"}"#,
+            r#"{"user_type":"external","external_user_id":"pro-revoke"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1215,7 +1215,7 @@ async fn external_session_exchange_rejects_disabled_user() {
         .clone()
         .oneshot(json_put_with_bootstrap_secret(
             "/api/auth/internal/external-users/pro-disabled",
-            r#"{"user_type":"aionpro","username":"Disabled"}"#,
+            r#"{"user_type":"external","username":"Disabled"}"#,
             "bootstrap-secret",
         ))
         .await
@@ -1227,7 +1227,7 @@ async fn external_session_exchange_rejects_disabled_user() {
     let resp = app
         .oneshot(json_post_with_bootstrap_secret(
             "/api/auth/internal/external-sessions",
-            r#"{"user_type":"aionpro","external_user_id":"pro-disabled"}"#,
+            r#"{"user_type":"external","external_user_id":"pro-disabled"}"#,
             "bootstrap-secret",
         ))
         .await

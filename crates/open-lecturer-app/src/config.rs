@@ -16,7 +16,7 @@ impl IdentityMode {
         match self {
             Self::Local => "local",
             Self::WebUi => "webui",
-            Self::External => "aionpro",
+            Self::External => "external",
         }
     }
 

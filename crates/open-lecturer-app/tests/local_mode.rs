@@ -78,7 +78,7 @@ async fn test_local_mode_external_requires_session_and_allows_bootstrap_provisio
                 .uri("/api/auth/internal/external-users/pro-app")
                 .header("content-type", "application/json")
                 .header("x-open-lecturer-core-bootstrap-secret", "bootstrap-secret")
-                .body(Body::from(r#"{"user_type":"aionpro","username":"Pro App User"}"#))
+                .body(Body::from(r#"{"user_type":"external","username":"Pro App User"}"#))
                 .unwrap(),
         )
         .await
@@ -86,7 +86,7 @@ async fn test_local_mode_external_requires_session_and_allows_bootstrap_provisio
     assert_eq!(provision_response.status(), StatusCode::OK);
     let body = to_bytes(provision_response.into_body(), usize::MAX).await.unwrap();
     let json: Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(json["data"]["user_type"], "aionpro");
+    assert_eq!(json["data"]["user_type"], "external");
     assert_ne!(json["data"]["user_id"], "system_default_user");
 
     services.database.close().await;

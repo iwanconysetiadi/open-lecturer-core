@@ -79,7 +79,6 @@ pub(crate) enum ManagedResourcesModeArg {
 pub(crate) enum IdentityModeArg {
     Local,
     Webui,
-    #[value(alias = "aionpro")]
     External,
 }
 

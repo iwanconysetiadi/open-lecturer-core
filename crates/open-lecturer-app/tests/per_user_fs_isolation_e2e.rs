@@ -133,7 +133,7 @@ async fn provisioning_first_external_user_adopts_default_user_files_on_disk() {
                 .uri("/api/auth/internal/external-users/pro-1")
                 .header("content-type", "application/json")
                 .header("x-open-lecturer-core-bootstrap-secret", "bootstrap-secret")
-                .body(axum::body::Body::from(r#"{"user_type":"aionpro","username":"Pro"}"#))
+                .body(axum::body::Body::from(r#"{"user_type":"external","username":"Pro"}"#))
                 .unwrap(),
         )
         .await

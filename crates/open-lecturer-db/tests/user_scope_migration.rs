@@ -791,3 +791,77 @@ async fn migration_030_backfills_legacy_project_rows_to_default_user() {
         .unwrap();
     assert_eq!(row.get::<String, _>("owner_user_id"), "system_default_user");
 }
+
+#[tokio::test]
+async fn migration_050_renames_external_user_type_and_keeps_every_column() {
+    let pool = SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect("sqlite::memory:")
+        .await
+        .unwrap();
+    run_migrations_through(&pool, 49).await;
+
+    // A pre-050 external account (legacy label) with every later column set,
+    // plus the local default user that already exists after migrations.
+    sqlx::query(
+        "INSERT INTO users
+             (id, user_type, external_user_id, username, email, password_hash, avatar_path,
+              jwt_secret, status, session_generation, created_at, updated_at, last_login,
+              adopted_by, adopted_at, encryption_secret)
+         VALUES
+             ('ext-1', 'aionpro', 'ext-user-1', 'Ext', 'ext@example.com', NULL, '/a.png',
+              'jwt-s', 'active', 3, 10, 20, 30, 'adopter', 40, 'enc-root')",
+    )
+    .execute(&pool)
+    .await
+    .unwrap();
+    let before_local: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users WHERE user_type = 'local'")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+
+    run_migration(&pool, 50).await;
+
+    let row = sqlx::query("SELECT * FROM users WHERE id = 'ext-1'")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(row.get::<String, _>("user_type"), "external");
+    assert_eq!(row.get::<String, _>("external_user_id"), "ext-user-1");
+    assert_eq!(row.get::<String, _>("username"), "Ext");
+    assert_eq!(row.get::<String, _>("email"), "ext@example.com");
+    assert_eq!(row.get::<String, _>("avatar_path"), "/a.png");
+    assert_eq!(row.get::<String, _>("jwt_secret"), "jwt-s");
+    assert_eq!(row.get::<i64, _>("session_generation"), 3);
+    assert_eq!(row.get::<i64, _>("last_login"), 30);
+    assert_eq!(row.get::<String, _>("adopted_by"), "adopter");
+    assert_eq!(row.get::<i64, _>("adopted_at"), 40);
+    // The storage-encryption root must survive the rebuild.
+    assert_eq!(row.get::<String, _>("encryption_secret"), "enc-root");
+
+    let after_local: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users WHERE user_type = 'local'")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(after_local, before_local, "local users must be untouched");
+
+    // The legacy label is no longer a valid value.
+    let rejected = sqlx::query(
+        "INSERT INTO users (id, user_type, external_user_id, created_at, updated_at)
+         VALUES ('ext-2', 'aionpro', 'ext-user-2', 1, 1)",
+    )
+    .execute(&pool)
+    .await;
+    assert!(rejected.is_err(), "the legacy user_type label must be rejected");
+
+    let indexes = table_indexes(&pool, "users").await;
+    for index in [
+        "idx_users_local_username",
+        "idx_users_email",
+        "idx_users_external_user",
+        "idx_users_username",
+        "idx_users_status",
+    ] {
+        assert!(indexes.iter().any(|existing| existing == index), "missing {index}");
+    }
+}

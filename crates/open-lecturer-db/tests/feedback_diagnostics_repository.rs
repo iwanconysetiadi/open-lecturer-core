@@ -645,7 +645,7 @@ async fn insert_foreign_agent_metadata(db: &open_lecturer_db::Database) {
         "INSERT INTO users \
             (id, user_type, external_user_id, username, email, password_hash, avatar_path, jwt_secret, \
              status, session_generation, created_at, updated_at, last_login) \
-         VALUES (?, 'aionpro', ?, ?, ?, NULL, NULL, NULL, 'active', 0, ?, ?, NULL)",
+         VALUES (?, 'external', ?, ?, ?, NULL, NULL, NULL, 'active', 0, ?, ?, NULL)",
     )
     .bind("user-b")
     .bind("external-user-b")

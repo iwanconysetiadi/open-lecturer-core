@@ -6,9 +6,6 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "lowercase")]
 pub enum UserType {
     Local,
-    // The persisted identity predates the local product rename.
-    #[serde(rename = "aionpro")]
-    #[sqlx(rename = "aionpro")]
     External,
 }
 
@@ -16,7 +13,7 @@ impl UserType {
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Local => "local",
-            Self::External => "aionpro",
+            Self::External => "external",
         }
     }
 }

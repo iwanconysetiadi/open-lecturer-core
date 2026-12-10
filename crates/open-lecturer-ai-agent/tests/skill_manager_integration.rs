@@ -197,7 +197,7 @@ async fn discover_by_names_for_user_ignores_other_users_skills() {
         "INSERT INTO users \
             (id, user_type, external_user_id, username, email, password_hash, avatar_path, jwt_secret, \
              status, session_generation, created_at, updated_at, last_login) \
-         VALUES ('user-b', 'aionpro', 'external-user-b', 'User B', NULL, NULL, NULL, NULL, 'active', 0, 1, 1, NULL)",
+         VALUES ('user-b', 'external', 'external-user-b', 'User B', NULL, NULL, NULL, NULL, 'active', 0, 1, 1, NULL)",
     )
     .execute(db.pool())
     .await

@@ -108,7 +108,6 @@ pub struct EnsureExternalUserRequest {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum ExternalUserType {
-    #[serde(rename = "aionpro")]
     External,
 }
 
@@ -275,7 +274,7 @@ mod tests {
             avatar_path: None,
         };
         let json = serde_json::to_value(&req).unwrap();
-        assert_eq!(json["user_type"], "aionpro");
+        assert_eq!(json["user_type"], "external");
         assert_eq!(json["username"], "Pro User");
         assert_eq!(json["email"], "pro@example.com");
         assert_eq!(json["avatar_path"], serde_json::Value::Null);
@@ -288,7 +287,7 @@ mod tests {
         };
         let json = serde_json::to_value(&resp).unwrap();
         assert_eq!(json["user_id"], "user_123");
-        assert_eq!(json["user_type"], "aionpro");
+        assert_eq!(json["user_type"], "external");
         assert_eq!(json["external_user_id"], "external_123");
         assert_eq!(json["session_generation"], 2);
 
@@ -303,7 +302,7 @@ mod tests {
             external_user_id: "external_123".into(),
         };
         let json = serde_json::to_value(&req).unwrap();
-        assert_eq!(json["user_type"], "aionpro");
+        assert_eq!(json["user_type"], "external");
         assert_eq!(json["external_user_id"], "external_123");
 
         let resp = RevokeExternalSessionResponse {
