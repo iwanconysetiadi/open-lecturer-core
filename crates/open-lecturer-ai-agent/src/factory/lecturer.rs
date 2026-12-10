@@ -270,21 +270,8 @@ fn resolve_build_session(
 
     // Read pre-rename session stores without deleting or moving user data.
     // The manager saves resumed sessions into the canonical directory on use.
-    let mut legacy_dirs = vec![
-        Path::new(workspace).join(".lecturer/sessions"),
-        Path::new(workspace).join(".aionrs/sessions"),
-    ];
-    if let Some(data_dir) = session_directory.parent() {
-        legacy_dirs.insert(0, data_dir.join("aionrs-sessions"));
-    }
-    let legacy_managers: Vec<_> = legacy_dirs
-        .into_iter()
-        .map(|dir| SessionManager::new(dir, 100))
-        .collect();
-    if let Some(mut session) = legacy_managers
-        .iter()
-        .find_map(|manager| manager.load(conversation_id).ok())
-    {
+    let legacy_manager = SessionManager::new(Path::new(workspace).join(".lecturer/sessions"), 100);
+    if let Ok(mut session) = legacy_manager.load(conversation_id) {
         let dropped = sanitize_session_messages(&mut session.messages);
         info!(
             conversation_id = %conversation_id,
@@ -310,12 +297,7 @@ fn resolve_build_session(
     if let Some(fork) = fork {
         let parent = session_mgr
             .load(&fork.parent_session_id)
-            .or_else(|error| {
-                legacy_managers
-                    .iter()
-                    .find_map(|manager| manager.load(&fork.parent_session_id).ok())
-                    .ok_or(error)
-            })
+            .or_else(|_| legacy_manager.load(&fork.parent_session_id))
             .map_err(|error| {
                 warn!(
                     conversation_id = %conversation_id,
@@ -2191,11 +2173,12 @@ mod tests {
     #[test]
     fn resolve_build_session_reads_pre_rename_session_store() {
         let data = tempfile::tempdir().unwrap();
-        let legacy = data.path().join("aionrs-sessions");
+        let workspace = data.path().join("workspace");
+        let legacy = workspace.join(".lecturer/sessions");
         let original = seeded_parent_session(&legacy, "existing-conversation");
         let canonical = data.path().join("lecturer-sessions");
 
-        let resumed = resolve_build_session(&canonical, "/nonexistent-workspace", "existing-conversation", None)
+        let resumed = resolve_build_session(&canonical, workspace.to_str().unwrap(), "existing-conversation", None)
             .unwrap()
             .expect("pre-rename session remains resumable");
         assert_eq!(resumed.id, original.id);

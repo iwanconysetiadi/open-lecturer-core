@@ -11,7 +11,7 @@ pub enum AgentType {
     OpenclawGateway,
     Nanobot,
     Remote,
-    #[serde(rename = "open-lecturer", alias = "aionrs")]
+    #[serde(rename = "open-lecturer")]
     Lecturer,
     /// Google Antigravity, driven through the `agy` CLI. A direct-CLI backend
     /// (one process per turn, `-p --output-format stream-json`) — NOT an ACP
@@ -325,7 +325,7 @@ pub enum McpSource {
     CodeBuddy,
     #[serde(rename = "opencode")]
     OpenCode,
-    #[serde(rename = "open-lecturer", alias = "aionrs")]
+    #[serde(rename = "open-lecturer")]
     Lecturer,
     Nanobot,
     OpenLecturer,
