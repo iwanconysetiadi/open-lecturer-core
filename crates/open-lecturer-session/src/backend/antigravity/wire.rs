@@ -1,7 +1,7 @@
 //! Serde types for the `agy -p --output-format stream-json` NDJSON stream.
 //!
 //! Shapes verified against captured samples in
-//! `~/aion/protocols/samples/antigravity-cli/1.1.8/`.
+//! `~/open-lecturer/protocols/samples/antigravity-cli/1.1.8/`.
 //!
 //! Everything here is tolerant by design: every field is optional or guarded by
 //! `#[serde(other)]`. agy ships new step types and fields between releases (it

@@ -145,7 +145,7 @@ mod tests {
                 version: "2.0.0".into(),
                 name: Some("Version 2.0.0".into()),
                 body: Some("Major release".into()),
-                html_url: "https://github.com/iOfficeAI/AionUi/releases/tag/v2.0.0".into(),
+                html_url: "https://example.com/releases/tag/v2.0.0".into(),
                 published_at: Some("2026-04-01T00:00:00Z".into()),
                 prerelease: false,
                 draft: false,

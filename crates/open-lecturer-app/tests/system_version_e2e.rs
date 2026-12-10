@@ -44,7 +44,7 @@ fn make_github_release(tag: &str, draft: bool, prerelease: bool, assets: Vec<ser
         "tag_name": tag,
         "name": format!("Release {tag}"),
         "body": "Release notes",
-        "html_url": format!("https://github.com/iOfficeAI/AionUi/releases/tag/{tag}"),
+        "html_url": format!("https://example.com/releases/tag/{tag}"),
         "published_at": "2026-04-01T00:00:00Z",
         "prerelease": prerelease,
         "draft": draft,

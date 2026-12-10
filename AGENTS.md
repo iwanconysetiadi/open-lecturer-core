@@ -20,13 +20,13 @@ training knowledge, or how you _think_ it probably works. Every claim about an a
 MUST be backed by one of these approved sources, cited explicitly by path:
 
 1. **Captured real data** — actual sampled wire traffic under
-   `~/aion/protocols/samples/` (e.g. `codex-cli/<ver>/`, `claude-cli/<ver>/`, `codex-acp/`,
+   `~/open-lecturer/protocols/samples/` (e.g. `codex-cli/<ver>/`, `claude-cli/<ver>/`, `codex-acp/`,
    `opencode/`, `capture/`). This is ground truth for what the CLI actually emitted.
 2. **The ACP library source** — `agent-client-protocol` (main crate + `agent-client-protocol-schema`),
    vendored at `~/.cargo/registry/src/*/agent-client-protocol-*` — for the canonical ACP wire types
    and semantics we translate to.
 3. **An official adapter's code** — the codex `app-server` machine-generated JSON schema under
-   `~/aion/protocols/samples/codex-cli/<ver>/schema-full/` (ground truth from the codex binary
+   `~/open-lecturer/protocols/samples/codex-cli/<ver>/schema-full/` (ground truth from the codex binary
    itself), the official claude-code / claude-code-acp adapter source, or an equivalent
    first-party adapter — for inferring a CLI's contract from the reference implementation.
 
