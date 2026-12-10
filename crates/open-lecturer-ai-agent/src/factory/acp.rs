@@ -18,6 +18,8 @@ use open_lecturer_db::IMcpServerRepository;
 use open_lecturer_db::models::McpServerRow;
 use open_lecturer_mcp::{AcpMcpCapabilities, parse_acp_mcp_capabilities};
 use open_lecturer_runtime::{ensure_runtime_command, ensure_runtime_command_with_reporter};
+use open_lecturer_sdk_memory::paths::{auto_memory_dir, ensure_memory_dir};
+use open_lecturer_sdk_memory::prompt::build_memory_prompt_minimal;
 use tracing::{info, warn};
 
 use crate::runtime_status::conversation_runtime_reporter;
@@ -59,12 +61,38 @@ pub(crate) fn route_for_backend(backend: Option<&str>) -> BackendRoute {
         .unwrap_or(BackendRoute::AcpManager)
 }
 
+fn append_learning_memory_context(config: &mut open_lecturer_api_types::AcpBuildExtra, workspace: &str) {
+    let Some(memory_dir) = auto_memory_dir(std::path::Path::new(workspace)) else {
+        return;
+    };
+    if let Err(error) = ensure_memory_dir(&memory_dir) {
+        tracing::warn!(path = %memory_dir.display(), error = %error, "failed to initialize assistant memory directory");
+        return;
+    }
+    let mut memory_context = build_memory_prompt_minimal(&memory_dir);
+    if let Some(assistant_id) = config.preset_assistant_id.as_deref().filter(|id| !id.trim().is_empty()) {
+        memory_context.push_str(
+            &[
+                "\n\nThe active Open Lecturer assistant id is ",
+                assistant_id,
+                ". Include this assistant's name in memories specific to its behavior; keep reusable project guidance available to all assistants.",
+            ]
+            .concat(),
+        );
+    }
+    config.preset_context = Some(match config.preset_context.take() {
+        Some(existing) if !existing.trim().is_empty() => format!("{existing}\n\n{memory_context}"),
+        _ => memory_context,
+    });
+}
+
 pub(super) async fn build(
     deps: Arc<AgentFactoryDeps>,
     build_context: AcpSessionBuildContext,
     ctx: FactoryContext,
 ) -> Result<AgentInstance, AgentError> {
     let mut config = build_context.config;
+    append_learning_memory_context(&mut config, &ctx.workspace);
 
     // Resolve the catalog row — prefer explicit agent_id, fall
     // back to a vendor-label match for legacy payloads.

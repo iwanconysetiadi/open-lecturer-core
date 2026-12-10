@@ -18,12 +18,12 @@ use open_lecturer_ai_agent::{
 };
 use open_lecturer_api_types::{ErrorResponse, WebSocketMessage};
 use open_lecturer_assets::{AssetRouterState, asset_routes};
-use open_lecturer_authoring::authoring_routes;
 use open_lecturer_assistant::assistant_routes;
 use open_lecturer_auth::{
     AuthIdentityMode, AuthRouterState, AuthState, IRuntimeTokenVerifier, RefreshCoalescer,
     SystemDefaultFilesystemAdopter, auth_middleware, auth_routes, csrf_middleware, security_headers_middleware,
 };
+use open_lecturer_authoring::authoring_routes;
 use open_lecturer_channel::channel_routes;
 #[cfg(feature = "weixin")]
 use open_lecturer_channel::weixin_login_route;

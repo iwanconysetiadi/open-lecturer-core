@@ -78,7 +78,8 @@ pub(crate) fn data() -> Value {
             "scoped_to_conversation_snapshot": true
         },
         "fallback": "If you cannot execute commands at all (plan mode, read-only, scheduled \
-             runs), output `[LOAD_SKILL: <name>]` in your reply instead; the harness loads the \
-             body and feeds it back on the next turn."
+             runs), or a native `skill` tool returns `Unable to load skill`, output \
+             `[LOAD_SKILL: <name>]` in your reply instead; the harness loads the body and feeds \
+             it back on the next turn. Do not proceed with a skill-dependent task without the body."
     })
 }

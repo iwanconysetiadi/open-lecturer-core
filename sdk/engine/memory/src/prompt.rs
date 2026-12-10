@@ -204,8 +204,15 @@ can have a complete picture of who the user is, how they'd like to collaborate \
 with you, what behaviors to avoid or repeat, and the context behind the work \
 the user gives you.
 
-If the user explicitly asks you to remember something, save it immediately. \
-If they ask you to forget something, find and remove the relevant entry.
+Save useful, durable guidance when the user explicitly asks you to remember it, \
+corrects how you work, or confirms a non-obvious approach they want repeated. \
+Do not save ordinary requests, one-off details, or temporary session state. \
+Keep a memory scoped to this project unless it clearly describes a user-wide \
+preference. Record the assistant/persona name in the memory title when the \
+guidance is specific to that assistant; shared project rules should be usable \
+by every assistant working in this project. After saving, briefly tell the user \
+what was remembered and its scope. If they ask you to forget something, find \
+and remove the relevant entry.
 
 Memory types: user, feedback, project, reference. Each memory is a Markdown file \
 with YAML frontmatter (name, description, type). MEMORY.md is the index — one \

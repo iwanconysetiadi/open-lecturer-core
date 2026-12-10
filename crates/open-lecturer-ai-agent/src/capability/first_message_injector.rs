@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use open_lecturer_api_types::SkillDeliveryMode;
 
-use crate::capability::skill_manager::{AcpSkillManager, prepare_first_message_with_skills_index};
+use crate::capability::skill_manager::{AcpSkillManager, SKILL_LOAD_FALLBACK, prepare_first_message_with_skills_index};
 
 /// Configuration for the first-message injector.
 pub struct InjectionConfig<'a> {
@@ -32,9 +32,11 @@ pub struct InjectionConfig<'a> {
 /// Produce the content string to send as the first prompt.
 ///
 /// Two states, from three modes:
-///  * `Argv` / `Protocol` — LIGHT: only `preset_context`. The CLI owns skill
-///    discovery, and injecting an index would duplicate the name+description
-///    that a plugin-registering CLI already adds always-on.
+///  * `Argv` / `Protocol` — LIGHT: `preset_context` plus the universal
+///    `[LOAD_SKILL]` fallback when skills exist. The CLI owns native discovery,
+///    so the full name+description index would be a duplicate; the fallback is
+///    not a duplicate because it covers a native tool that cannot see the
+///    conversation-scoped skills.
 ///  * `Injected` — the skills index plus the dual-channel instructions.
 pub async fn inject_first_message_prefix(
     content: &str,
@@ -42,12 +44,24 @@ pub async fn inject_first_message_prefix(
     config: InjectionConfig<'_>,
 ) -> String {
     if is_light_mode(&config.delivery_mode) {
-        return match config.preset_context {
-            Some(ctx) if !ctx.is_empty() => {
-                format!("[Assistant Rules]\n{ctx}\n[/Assistant Rules]\n\n{content}")
-            }
-            _ => content.to_string(),
-        };
+        // LIGHT mode deliberately skips the full skills index: argv/protocol
+        // backends discover skills natively. The fallback instruction still
+        // ships, because a native skill tool may only see its own directory and
+        // every model needs the app-level `[LOAD_SKILL]` escape hatch.
+        let mut parts = Vec::new();
+        if let Some(ctx) = config.preset_context.filter(|ctx| !ctx.is_empty()) {
+            parts.push(ctx.to_string());
+        }
+        if !config.skills.is_empty() {
+            parts.push(SKILL_LOAD_FALLBACK.to_string());
+        }
+        if parts.is_empty() {
+            return content.to_string();
+        }
+        return format!(
+            "[Assistant Rules]\n{}\n[/Assistant Rules]\n\n{content}",
+            parts.join("\n\n")
+        );
     }
 
     let skills = manager.discover_by_names_for_user(config.user_id, config.skills).await;
@@ -150,6 +164,58 @@ mod tests {
             !out.contains("Available Skills"),
             "protocol delivery must not also inject an index: {out}"
         );
+        assert!(
+            out.contains("[LOAD_SKILL: <name>]"),
+            "light mode still needs the app-level fallback: {out}"
+        );
+        assert!(
+            out.contains("Unable to load skill"),
+            "light mode must explain the native-tool failure mode: {out}"
+        );
+    }
+
+    #[tokio::test]
+    async fn light_mode_with_skills_and_no_context_still_ships_the_fallback() {
+        let tmp = TempDir::new().unwrap();
+        skill_corpus(tmp.path());
+        let _guard = EmptyBuiltinGuard::new(tmp.path());
+        let mgr = test_mgr(tmp.path());
+
+        let out = inject_first_message_prefix(
+            "Do stuff",
+            &mgr,
+            InjectionConfig {
+                user_id: "system_default_user",
+                preset_context: None,
+                skills: &["cron".to_owned()],
+                delivery_mode: SkillDeliveryMode::Argv,
+            },
+        )
+        .await;
+
+        assert!(out.contains("[LOAD_SKILL: <name>]"));
+        assert!(!out.contains("Available Skills"));
+    }
+
+    #[tokio::test]
+    async fn light_mode_without_skills_or_context_leaves_content_untouched() {
+        let tmp = TempDir::new().unwrap();
+        let _guard = EmptyBuiltinGuard::new(tmp.path());
+        let mgr = test_mgr(tmp.path());
+
+        let out = inject_first_message_prefix(
+            "Do stuff",
+            &mgr,
+            InjectionConfig {
+                user_id: "system_default_user",
+                preset_context: None,
+                skills: &[],
+                delivery_mode: SkillDeliveryMode::Protocol,
+            },
+        )
+        .await;
+
+        assert_eq!(out, "Do stuff");
     }
 
     /// The `injected` block must advertise both channels — this is the wiring

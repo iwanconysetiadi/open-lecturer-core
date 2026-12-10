@@ -24,6 +24,15 @@ fn truncate_description(description: &str) -> String {
     out
 }
 
+/// Mandatory fallback that works for every backend and model. `[LOAD_SKILL]`
+/// is handled by the conversation response middleware, which injects the body
+/// on the next turn; a native `skill` tool is backend-specific and may only see
+/// skills installed in that CLI's own directory.
+pub const SKILL_LOAD_FALLBACK: &str = "A native `skill` tool may only load skills installed in that tool's own directory. If it returns \
+     `Unable to load skill ...`, do not retry it; use the helper's `skills show` command when you can \
+     execute commands, or output `[LOAD_SKILL: <name>]` and continue after the content is provided on the \
+     next turn. Do not proceed with a skill-dependent task without the skill body.";
+
 /// Build the skills index block injected for `injected`-mode agents.
 ///
 /// Two channels are offered and the AGENT chooses. We deliberately do not try to
@@ -64,20 +73,16 @@ pub fn build_skills_index_text(skills: &[SkillIndex]) -> String {
     // `skills_cli_commands_in_the_index_are_parseable` in `open-lecturer-app` pins the two
     // sides together so they cannot drift apart again.
     lines.push(
-        "To get a skill's full content, prefer running \
-         `printf '%s' '{\"name\":\"<name>\"}' | \"$OPEN_LECTURER_HELPER_BIN\" skills show` — it also \
-         returns the skill's absolute directory, and \
-         `printf '%s' '{\"path\":\"<name>/<relative-path>\"}' | \"$OPEN_LECTURER_HELPER_BIN\" skills cat` \
-         reads its supplementary files. Both read their arguments as a JSON object on stdin and \
-         take no positional arguments; run `\"$OPEN_LECTURER_HELPER_BIN\" skills capabilities` for the \
-         full contract."
+        "To get a skill's full content, run the helper with a JSON object on stdin:\n\
+         `echo '{\"name\":\"<name>\"}' | \"$OPEN_LECTURER_HELPER_BIN\" skills show`\n\
+         It returns the body and the skill's absolute directory. Read supplementary files with\n\
+         `echo '{\"path\":\"<name>/<relative-path>\"}' | \"$OPEN_LECTURER_HELPER_BIN\" skills cat`\n\
+         Run `\"$OPEN_LECTURER_HELPER_BIN\" skills capabilities` for the full contract.\n\
+         On PowerShell, invoke the helper as `& $env:OPEN_LECTURER_HELPER_BIN` (for example, \
+         `echo '{\"name\":\"<name>\"}' | & $env:OPEN_LECTURER_HELPER_BIN skills show`)."
             .to_string(),
     );
-    lines.push(
-        "If you cannot execute commands, output `[LOAD_SKILL: <name>]` in your response instead \
-         and the content will be provided on the next turn."
-            .to_string(),
-    );
+    lines.push(SKILL_LOAD_FALLBACK.to_string());
 
     lines.join("\n")
 }
@@ -258,6 +263,25 @@ mod tests {
         assert!(command_at < protocol_at, "channel A is the preferred path");
         assert!(text.contains("$OPEN_LECTURER_HELPER_BIN"));
         assert!(text.contains("skills cat"), "supplementary files need their own hint");
+    }
+
+    /// ACP backends can expose a native `skill` tool that only sees their own
+    /// installed directory. The index must name that failure mode and force the
+    /// app-level fallback, otherwise the model retries the native tool and then
+    /// proceeds without the skill body (observed with OpenCode).
+    #[test]
+    fn the_index_recovers_from_a_native_skill_tool_that_cannot_load_app_skills() {
+        let text = build_skills_index_text(&[SkillIndex {
+            name: "academic-writing".into(),
+            description: "d".into(),
+        }]);
+        assert!(text.contains("echo '{\"name\":"));
+        assert!(text.contains("Unable to load skill"));
+        assert!(text.contains("[LOAD_SKILL: <name>]"));
+        assert!(
+            text.contains("Do not proceed with a skill-dependent task without the skill body."),
+            "the fallback must be mandatory, not advisory"
+        );
     }
 
     /// Discovery upstream returns from a HashMap, so an unsorted block would vary
