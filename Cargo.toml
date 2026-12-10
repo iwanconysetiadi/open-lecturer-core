@@ -76,6 +76,7 @@ open-lecturer-types = { package = "open-lecturer-sdk-types", path = "sdk/support
 open-lecturer-protocol = { package = "open-lecturer-sdk-protocol", path = "sdk/support/protocol" }
 open-lecturer-config = { package = "open-lecturer-sdk-config", path = "sdk/support/config" }
 open-lecturer-sdk-mcp = { package = "open-lecturer-sdk-mcp", path = "sdk/engine/mcp" }
+open-lecturer-sdk-memory = { package = "open-lecturer-sdk-memory", path = "sdk/engine/memory" }
 
 # Core framework
 tokio = { version = "1", features = ["full"] }

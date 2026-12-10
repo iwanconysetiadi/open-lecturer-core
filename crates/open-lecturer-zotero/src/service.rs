@@ -76,9 +76,7 @@ impl ZoteroService {
                 )
             })
             .collect();
-        let collections = persisted
-            .collections
-            .map(|entry| (entry.items, entry.built_at));
+        let collections = persisted.collections.map(|entry| (entry.items, entry.built_at));
         Self {
             client,
             pages: Mutex::new(pages),
@@ -295,6 +293,10 @@ impl ZoteroService {
         };
         let mut params = vec![
             ("format", "json".to_owned()),
+            // Collection item endpoints also include child PDFs. Keep the
+            // reference list focused on bibliographic items; PDFs are shown
+            // through the parent item's Source action instead.
+            ("itemType", "-attachment".to_owned()),
             ("start", start.to_string()),
             ("limit", limit.to_string()),
         ];
@@ -306,19 +308,89 @@ impl ZoteroService {
         }
 
         let response = self.get_response(&path, &params).await?;
-        let total = parse_total_header(
-            response
-                .headers()
-                .get("Total-Results")
-                .and_then(|value| value.to_str().ok()),
-        );
+        let total = response
+            .headers()
+            .get("Total-Results")
+            .and_then(|value| value.to_str().ok())
+            .and_then(|value| parse_total_header(Some(value)));
+        let last_page_start = response
+            .headers()
+            .get("Link")
+            .and_then(|value| value.to_str().ok())
+            .and_then(parse_last_page_start);
         let values: Value = response.json().await.map_err(|_| ZoteroError::InvalidResponse)?;
         let Some(items) = values.as_array() else {
             return Err(ZoteroError::InvalidResponse);
         };
+        let mut mapped_items: Vec<_> = items.iter().filter_map(map_reference).collect();
+        let mut used_complete_fallback = false;
+        let total = match (total, last_page_start) {
+            (Some(total), _) => Some(total),
+            (None, Some(last_start)) if last_start == start => {
+                Some(last_start.saturating_add(mapped_items.len() as u32))
+            }
+            (None, Some(last_start)) => {
+                let mut last_page_params = params.clone();
+                if let Some((_, value)) = last_page_params.iter_mut().find(|(key, _)| *key == "start") {
+                    *value = last_start.to_string();
+                }
+                match self.get_response(&path, &last_page_params).await {
+                    Ok(response) => match response
+                        .json::<Value>()
+                        .await
+                        .ok()
+                        .and_then(|value| value.as_array().cloned())
+                    {
+                        Some(last_items) => {
+                            Some(last_start.saturating_add(last_items.iter().filter_map(map_reference).count() as u32))
+                        }
+                        None => None,
+                    },
+                    Err(_) => None,
+                }
+            }
+            (None, None) => {
+                // Some Zotero Local API builds omit pagination headers. The
+                // Local API returns every matching item when `start` and
+                // `limit` are omitted, so use that behavior as a bounded
+                // correctness fallback and paginate the complete local result
+                // here instead of treating a short response as the end.
+                let complete_params = params
+                    .iter()
+                    .filter(|(key, _)| *key != "start" && *key != "limit")
+                    .cloned()
+                    .collect::<Vec<_>>();
+                match self.get_response(&path, &complete_params).await {
+                    Ok(response) => match response
+                        .json::<Value>()
+                        .await
+                        .ok()
+                        .and_then(|value| value.as_array().cloned())
+                    {
+                        Some(all_items) => {
+                            used_complete_fallback = true;
+                            mapped_items = all_items.iter().filter_map(map_reference).collect();
+                            Some(mapped_items.len().min(u32::MAX as usize) as u32)
+                        }
+                        None => None,
+                    },
+                    Err(_) => None,
+                }
+            }
+        };
+
+        let page_items = if used_complete_fallback {
+            mapped_items
+                .into_iter()
+                .skip(start as usize)
+                .take(limit as usize)
+                .collect()
+        } else {
+            mapped_items
+        };
 
         Ok(ZoteroReferencePageResponse {
-            items: items.iter().filter_map(map_reference).collect(),
+            items: page_items,
             total,
             start,
             limit,
@@ -384,6 +456,43 @@ impl ZoteroService {
         }
     }
 
+    /// Read a Zotero-local PDF through the attachment-key endpoint. The local
+    /// Zotero API resolves the key to its stored file; callers never supply a
+    /// filesystem path.
+    pub async fn pdf_file(&self, attachment_key: &str) -> Result<Vec<u8>, ZoteroError> {
+        const MAX_PDF_BYTES: u64 = 100 * 1024 * 1024;
+        if !is_zotero_key(attachment_key) {
+            return Err(ZoteroError::BadRequest("Invalid Zotero attachment key".into()));
+        }
+
+        let response = self
+            .get_response(
+                &format!("users/0/items/{attachment_key}/file/view/url"),
+                &[("format", "json".into())],
+            )
+            .await?;
+        let file_url = response.text().await.map_err(|_| ZoteroError::InvalidResponse)?;
+        let parsed_url = url::Url::parse(file_url.trim()).map_err(|_| ZoteroError::InvalidResponse)?;
+        if parsed_url.scheme() != "file" {
+            return Err(ZoteroError::InvalidResponse);
+        }
+        let path = parsed_url.to_file_path().map_err(|_| ZoteroError::InvalidResponse)?;
+        if path
+            .extension()
+            .and_then(|value| value.to_str())
+            .is_none_or(|value| !value.eq_ignore_ascii_case("pdf"))
+        {
+            return Err(ZoteroError::BadRequest(
+                "The selected Zotero attachment is not a PDF".into(),
+            ));
+        }
+        let metadata = tokio::fs::metadata(&path).await.map_err(|_| ZoteroError::NotFound)?;
+        if metadata.len() > MAX_PDF_BYTES {
+            return Err(ZoteroError::BadRequest("PDF preview is limited to 100 MiB".into()));
+        }
+        tokio::fs::read(path).await.map_err(|_| ZoteroError::RequestFailed)
+    }
+
     async fn get_response(&self, path: &str, params: &[(&str, String)]) -> Result<reqwest::Response, ZoteroError> {
         let response = self
             .client
@@ -427,7 +536,9 @@ impl ZoteroService {
         pages.truncate(DISK_CACHE_PAGES);
 
         let payload = PersistedCache { pages, collections };
-        let Ok(bytes) = serde_json::to_vec(&payload) else { return };
+        let Ok(bytes) = serde_json::to_vec(&payload) else {
+            return;
+        };
         if let Some(parent) = self.cache_path.parent() {
             let _ = std::fs::create_dir_all(parent);
         }
@@ -652,6 +763,22 @@ fn parse_total_header(value: Option<&str>) -> Option<u32> {
     raw.parse::<u32>().ok()
 }
 
+/// Fallback for Zotero local API versions that provide pagination links but
+/// omit `Total-Results`. This estimates the count from the last page range.
+fn parse_last_page_start(value: &str) -> Option<u32> {
+    value
+        .split(',')
+        .find(|part| part.contains("rel=\"last\"") || part.contains("rel=last"))
+        .and_then(|part| part.split_once('<').map(|(_, rest)| rest))
+        .and_then(|part| part.split_once('>').map(|(url, _)| url))
+        .and_then(|url| url::Url::parse(url).ok())
+        .and_then(|url| {
+            url.query_pairs()
+                .find(|(key, _)| key == "start")
+                .and_then(|(_, start)| start.parse::<u32>().ok())
+        })
+}
+
 #[cfg(test)]
 mod tests {
     use super::{map_attachment, map_fulltext, map_reference, parse_total_header};
@@ -735,7 +862,7 @@ mod tests {
 
 #[cfg(test)]
 mod cache_tests {
-    use super::{load_cache, PersistedCache, PersistedCollections, PersistedPage};
+    use super::{PersistedCache, PersistedCollections, PersistedPage, load_cache};
     use open_lecturer_api_types::ZoteroReferencePageResponse;
     use std::path::PathBuf;
 

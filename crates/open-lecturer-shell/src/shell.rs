@@ -214,6 +214,23 @@ fn linux_show_item_command(path: &Path, gdbus_available: bool) -> (String, Vec<S
 
 fn validate_url(url: &str) -> Result<(), ShellError> {
     let parsed = reqwest::Url::parse(url).map_err(|_| ShellError::InvalidUrl(url.to_owned()))?;
+    if parsed.scheme() == "zotero" {
+        let mut segments = parsed.path_segments().into_iter().flatten();
+        let valid_item_key = segments.next().is_some_and(|segment| segment == "library")
+            && segments.next().is_some_and(|segment| segment == "items")
+            && segments
+                .next()
+                .is_some_and(|key| key.len() == 8 && key.bytes().all(|byte| byte.is_ascii_alphanumeric()))
+            && segments.next().is_none();
+        if parsed.host_str() == Some("open-pdf")
+            && valid_item_key
+            && parsed.query().is_none()
+            && parsed.fragment().is_none()
+        {
+            return Ok(());
+        }
+        return Err(ShellError::InvalidUrl("invalid Zotero PDF link".to_owned()));
+    }
     if !ALLOWED_URL_SCHEMES.contains(&parsed.scheme()) {
         return Err(ShellError::InvalidUrl(format!(
             "scheme '{}' is not allowed",
