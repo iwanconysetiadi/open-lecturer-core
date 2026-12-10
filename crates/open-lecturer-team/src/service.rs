@@ -157,6 +157,7 @@ pub struct TeamSessionService {
     assistant_definition_repo: Arc<dyn IAssistantDefinitionRepository>,
     assistant_overlay_repo: Arc<dyn IAssistantOverlayRepository>,
     provider_repo: Arc<dyn IProviderRepository>,
+    embedding_encryption_key: RwLock<Option<[u8; 32]>>,
     conversation_port: Arc<dyn TeamConversationProvisioningPort>,
     projection_store: Arc<dyn TeamProjectionMessageStore>,
     broadcaster: Arc<dyn EventBroadcaster>,
@@ -294,6 +295,7 @@ impl TeamSessionService {
             assistant_definition_repo,
             assistant_overlay_repo,
             provider_repo,
+            embedding_encryption_key: RwLock::new(None),
             conversation_port,
             projection_store,
             broadcaster,
@@ -434,6 +436,22 @@ impl TeamSessionService {
         if let Ok(mut guard) = self.project_service.write() {
             *guard = Some(project_service);
         }
+    }
+
+    /// Configure the encryption key used to resolve a user's optional embedding provider.
+    pub fn with_embedding_encryption_key(&self, encryption_key: [u8; 32]) {
+        if let Ok(mut guard) = self.embedding_encryption_key.write() {
+            *guard = Some(encryption_key);
+        }
+    }
+
+    pub(crate) async fn team_embedding_config(
+        &self,
+        user_id: &str,
+    ) -> Option<crate::mcp::knowledge::embedding::EmbeddingConfig> {
+        let encryption_key = *self.embedding_encryption_key.read().ok()?.as_ref()?;
+        let providers = self.provider_repo.list(user_id).await.ok()?;
+        crate::mcp::knowledge::embedding::select_config(&providers, &encryption_key)
     }
 
     /// Inject the sidebar ordering store so `remove_team` cascade-deletes the

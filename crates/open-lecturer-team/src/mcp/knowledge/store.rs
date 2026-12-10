@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
+use super::embedding::{EmbeddingClient, encode_vector};
+
 pub(super) const MAX_FILE_BYTES: usize = 1_048_576;
 const MAX_DOCUMENTS: usize = 256;
 
@@ -13,6 +15,8 @@ pub(super) struct Chunk {
     pub start_line: usize,
     pub end_line: usize,
     pub text: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub embedding: Option<String>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -20,6 +24,8 @@ pub(super) struct Artifact {
     pub id: String,
     pub path: String,
     pub version: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub embedding_model: Option<String>,
     pub chunks: Vec<Chunk>,
 }
 
@@ -107,7 +113,7 @@ impl Store {
         Ok(resolved)
     }
 
-    pub fn ingest(&self, path: &str) -> Result<Artifact, String> {
+    pub fn ingest(&self, path: &str, embedder: Option<&EmbeddingClient>) -> Result<Artifact, String> {
         let source = self.source(path)?;
         let bytes = read_limited(&source, MAX_FILE_BYTES)?;
         let text = std::str::from_utf8(&bytes).map_err(|_| "Artifact must contain UTF-8 text")?;
@@ -124,7 +130,12 @@ impl Store {
         let index_path = self.directory.join(format!("{id}.json"));
         if index_path.exists() {
             let current = self.load(&id)?;
-            if current.version == version {
+            if current.version == version
+                && embedder.is_none_or(|client| {
+                    current.embedding_model.as_deref() == Some(client.model_key().as_str())
+                        && current.chunks.iter().all(|chunk| chunk.embedding.is_some())
+                })
+            {
                 return Ok(current);
             }
         } else if self.ids()?.len() >= MAX_DOCUMENTS {
@@ -136,10 +147,10 @@ impl Store {
         while start < text.len() {
             let cap = (start + 2048).min(text.len());
             let mut end = text.floor_char_boundary(cap);
-            if end < text.len() {
-                if let Some(offset) = text[start..end].rfind('\n').filter(|offset| *offset >= 1024) {
-                    end = start + offset + 1;
-                }
+            if end < text.len()
+                && let Some(offset) = text[start..end].rfind('\n').filter(|offset| *offset >= 1024)
+            {
+                end = start + offset + 1;
             }
             let part = &text[start..end];
             let newlines = part.bytes().filter(|byte| *byte == b'\n').count();
@@ -147,14 +158,30 @@ impl Store {
                 start_line,
                 end_line: start_line + newlines - usize::from(part.ends_with('\n')),
                 text: part.to_owned(),
+                embedding: None,
             });
             start_line += newlines;
             start = end;
+        }
+        let mut embedding_model = None;
+        if let Some(embedder) = embedder {
+            let texts: Vec<_> = chunks.iter().map(|chunk| chunk.text.clone()).collect();
+            match embedder.embed(&texts) {
+                Ok(vectors) if vectors.len() == chunks.len() => {
+                    for (chunk, vector) in chunks.iter_mut().zip(vectors) {
+                        chunk.embedding = Some(encode_vector(&vector));
+                    }
+                    embedding_model = Some(embedder.model_key());
+                }
+                Ok(_) => tracing::warn!(path = %relative, "embedding count mismatch; retaining keyword index"),
+                Err(error) => tracing::warn!(path = %relative, %error, "embedding failed; retaining keyword index"),
+            }
         }
         let artifact = Artifact {
             id,
             path: relative,
             version,
+            embedding_model,
             chunks,
         };
         let temporary = self
@@ -210,7 +237,7 @@ impl Store {
             .is_ok_and(|bytes| digest(&bytes) == artifact.version)
     }
 
-    pub fn archive(&self, text: &str) -> Result<Artifact, String> {
+    pub fn archive(&self, text: &str, embedder: Option<&EmbeddingClient>) -> Result<Artifact, String> {
         if text.len() > MAX_FILE_BYTES {
             return Err("Message archive exceeds its size limit".into());
         }
@@ -232,6 +259,6 @@ impl Store {
                 .map_err(|e| e.to_string())?;
             std::io::Write::write_all(&mut file, text.as_bytes()).map_err(|e| e.to_string())?;
         }
-        self.ingest(path.to_str().ok_or("Artifact path is not UTF-8")?)
+        self.ingest(path.to_str().ok_or("Artifact path is not UTF-8")?, embedder)
     }
 }

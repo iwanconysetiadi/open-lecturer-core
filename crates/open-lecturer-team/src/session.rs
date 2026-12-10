@@ -441,12 +441,18 @@ impl TeamSession {
                         .unwrap_or_default();
                     (command, false)
                 } else {
+                    let embedding_config = if let Some(service) = self.service.upgrade() {
+                        service.team_embedding_config(&self.user_id).await
+                    } else {
+                        None
+                    };
                     let prepared = crate::mcp::knowledge::prepare(
                         self.team.workspace.clone(),
                         self.team.id.clone(),
                         agent.clone(),
                         tasks.clone(),
                         claimed_unread.clone(),
+                        embedding_config,
                     )
                     .await;
                     let wake_body = match prepared {
