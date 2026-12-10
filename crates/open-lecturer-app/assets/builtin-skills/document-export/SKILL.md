@@ -1,6 +1,6 @@
 ---
 name: document-export
-description: Menyiapkan source LaTeX dan PDF akademik hasil compile dengan pemeriksaan visual.
+description: Menyiapkan source LaTeX dan PDF akademik hasil compile dengan pemeriksaan visual. Gunakan saat tugas melibatkan document export.
 ---
 
 ## Standar mutu lintas skill
@@ -22,7 +22,7 @@ Buat inventaris singkat untuk file sumber dan dependency lokal yang dirujuk (gam
 - **Markdown (`.md`):** pertahankan source yang sudah diberikan pengguna; jangan menimpanya saat membuat versi LaTeX.
 - **DOCX (`.docx`):** buat hanya bila diminta, terutama saat pengguna perlu mengedit melalui pengolah kata.
 
-Gunakan gaya contoh di `examples/export/main.tex` sebagai format awal: `article` A4 11 pt, Bahasa Indonesia, margin sekitar 2,5 cm, halaman judul berisi ringkasan dan metadata, daftar isi, header/footer, dan bagian bernomor. Cocokkan dengan struktur sumber; jangan memaksakan bagian yang tidak diperlukan. Isi metadata hanya dari sumber pengguna, dan pertahankan placeholder `[INFORMASI DIPERLUKAN]` bila datanya belum ada. Untuk buku yang memang memerlukan kelas khusus, ikuti template yang diberikan pengguna.
+Untuk naskah jurnal, mulai dari template bawaan `assets/templates/journal/` (satu folder per gaya venue: `umum` sebagai default, `ieee`, `elsevier`, `elsevier/cas`, `springer`, `acm`, `apa7`, `aps-aip`, `acs`). Baca `README.md` di folder itu untuk kelas, urutan kompilasi, dan paket yang dibutuhkan. Salin seluruh folder (bukan hanya `main.tex`), tulis isi di `isi.tex`, dan biarkan `pustaka.bib` sebagai bibliography. Jangan mengganti kelas venue dengan `article` hanya agar cepat kompilasi; `umum` hanya untuk naskah tanpa venue atau bila pengguna meminta format bebas. Untuk buku, laporan, atau dokumen yang memerlukan kelas khusus, ikuti template yang diberikan pengguna. Isi metadata hanya dari sumber pengguna, dan pertahankan placeholder `[INFORMASI DIPERLUKAN]` bila datanya belum ada.
 
 Periksa engine LaTeX dan paket yang tersedia sebelum compile. Format contoh memakai `inputenc`, `fontenc`, dan `lmodern`; gunakan `pdflatex` bila tersedia dan sesuai. Jika template atau isi dokumen memerlukan engine lain, pilih yang kompatibel. Jangan memasang dependency atau mengirim dokumen ke layanan eksternal tanpa diminta. Jika engine/paket tidak tersedia, siapkan `.tex` bila diminta dan berikan cara compile paling sederhana; jangan mengklaim PDF telah dibuat.
 

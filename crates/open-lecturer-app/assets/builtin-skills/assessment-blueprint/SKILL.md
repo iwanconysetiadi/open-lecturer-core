@@ -1,6 +1,6 @@
 ---
 name: assessment-blueprint
-description: Memetakan tujuan belajar ke bentuk, tuntutan, jumlah, bobot, dan tingkat kesulitan asesmen.
+description: Memetakan tujuan belajar ke bentuk, tuntutan, jumlah, bobot, dan tingkat kesulitan asesmen. Gunakan saat tugas melibatkan assessment blueprint.
 ---
 
 ## Standar mutu lintas skill
@@ -13,7 +13,7 @@ Buat tabel blueprint dengan kolom: **Tujuan belajar | Tuntutan berpikir | Format
 
 Pastikan setiap tujuan penting mendapat bukti yang sesuai dan tidak ada soal tanpa tujuan. Gunakan tingkat tuntutan berpikir secara deskriptif (mis. mengingat, menjelaskan, menerapkan, menganalisis) jika taksonomi tertentu tidak diminta. Tandai bobot/kesulitan sebagai usulan untuk dosen; total bobot harus konsisten bila digunakan.
 
-Periksa beban pengerjaan terhadap waktu dan format, jangan menyamakan tingkat kognitif dengan tingkat kesulitan, dan tandai tujuan yang belum dapat diukur dengan format yang dipilih. Jika bobot tidak diminta, gunakan â€œbelum ditetapkanâ€ alih-alih mengarang angka.
+Periksa beban pengerjaan terhadap waktu dan format, jangan menyamakan tingkat kognitif dengan tingkat kesulitan, dan tandai tujuan yang belum dapat diukur dengan format yang dipilih. Jika bobot tidak diminta, gunakan “belum ditetapkan” alih-alih mengarang angka.
 
 Minta dosen meninjau blueprint sebelum membuat paket soal besar atau asesmen berdampak tinggi.
 

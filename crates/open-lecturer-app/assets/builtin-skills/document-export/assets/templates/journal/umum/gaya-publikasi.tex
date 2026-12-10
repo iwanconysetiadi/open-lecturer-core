@@ -1,0 +1,20 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{mathpazo,microtype,amsmath,booktabs,xcolor,tikz,caption}
+\usepackage[scaled=.92]{helvet}
+\definecolor{aksen}{HTML}{0A4FD0}
+\definecolor{kartu}{HTML}{F5F5F7}
+\definecolor{redup}{HTML}{6E6E73}
+\captionsetup{font=small,labelfont={bf,color=aksen},labelsep=period}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\refname}{Daftar Pustaka}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-3.5ex plus -1ex}{1.5ex}{\sffamily\bfseries\large}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.5ex}{1ex}{\sffamily\bfseries\normalsize}}
+\makeatother
+\newsavebox{\isikartu}
+\newenvironment{kartuisi}{\par\medskip\noindent\begin{lrbox}{\isikartu}\begin{minipage}{\dimexpr\linewidth-10mm}}
+{\end{minipage}\end{lrbox}\begin{tikzpicture}\node[fill=kartu,rounded corners=3mm,inner sep=5mm]{\usebox{\isikartu}};\end{tikzpicture}\par\medskip}
+\newcommand{\penanda}[1]{{\sffamily\bfseries\footnotesize\color{aksen}#1}}

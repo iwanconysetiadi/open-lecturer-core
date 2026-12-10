@@ -1,6 +1,6 @@
 ---
 name: paper-reading
-description: Read and explain a supplied research paper with traceable evidence from its text, sections, equations, tables, figures, and page locations.
+description: Read and explain a supplied research paper with traceable evidence from its text, sections, equations, tables, figures, and page locations. Gunakan saat tugas melibatkan paper reading.
 ---
 
 # Research paper reading
@@ -36,3 +36,7 @@ Use this skill when the user asks to understand, summarize, inspect, or critique
 ## Attribution
 
 This workflow is an original Open Lecturer skill. Its research-reader direction is informed by the feature concepts in [PDF Scholar](https://github.com/emilmsh/pdf-scholar), including evidence-linked assistance, annotations, search, and split-view reading. No PDF Scholar source code or text is bundled or copied. The existing Open Lecturer `pdf` skill remains responsible for PDF processing guidance; this skill adds a paper-reading method and evidence discipline.
+
+## Urutan setelah membaca paper
+
+Gunakan `pdf` untuk mengekstrak teks dan `paper-reading` untuk locators. Jika pertanyaan menyangkut mutu/venue, gunakan `q1-scopus-paper-review`; bias metode, `risk-of-bias-appraisal`; data kualitatif, `qualitative-analysis`. Cek klaim dengan `claim-evidence-alignment` dan `evidence-check`, lalu akhiri dengan `limitation-analysis`/`result-interpretation`.

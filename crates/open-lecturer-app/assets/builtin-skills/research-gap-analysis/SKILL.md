@@ -1,6 +1,6 @@
 ---
 name: research-gap-analysis
-description: Menguji kandidat research gap berdasarkan peta literatur, bukti pendukung dan tandingan, cakupan pencarian, serta relevansinya bagi pertanyaan riset.
+description: Menguji kandidat research gap berdasarkan peta literatur, bukti pendukung dan tandingan, cakupan pencarian, serta relevansinya bagi pertanyaan riset. Gunakan saat tugas melibatkan research gap analysis.
 ---
 
 ## Tujuan dan prasyarat
@@ -31,7 +31,7 @@ Gunakan kategori yang paling informatif; gap dapat bertumpang tindih, tetapi jel
 - **Implementasi:** kesenjangan antara intervensi/pengetahuan yang diteliti dan penerapan nyata.
 - **Validasi:** hasil, instrumen, model, atau mekanisme belum direplikasi/dites pada kondisi yang relevan.
 
-Kategori bukan bukti dengan sendirinya. â€œBelum pernah dilakukanâ€ bukan gap yang terbukti hanya karena paper dalam korpus tidak membahasnya.
+Kategori bukan bukti dengan sendirinya. “Belum pernah dilakukan” bukan gap yang terbukti hanya karena paper dalam korpus tidak membahasnya.
 
 ## Format keluaran
 
@@ -56,12 +56,12 @@ Jangan memberi probabilitas/score keyakinan numerik tanpa kerangka kalibrasi yan
 
 Gunakan contoh redaksi sesuai bukti:
 
-- Korpus kecil/terpilih: â€œDalam empat paper yang ditinjau, belum ditemukan evaluasi X pada konteks Y.â€
-- Pencarian terbatas yang didokumentasikan: â€œDalam pencarian pada basis data A dan B hingga tanggal T dengan kriteria C, bukti X pada Y masih terbatas.â€
-- Literatur luas yang ditinjau secara memadai: tetap nyatakan cakupan dan batas; hindari â€œpertamaâ€ kecuali ada dasar pencarian yang sangat kuat dan diverifikasi manusia.
+- Korpus kecil/terpilih: “Dalam empat paper yang ditinjau, belum ditemukan evaluasi X pada konteks Y.”
+- Pencarian terbatas yang didokumentasikan: “Dalam pencarian pada basis data A dan B hingga tanggal T dengan kriteria C, bukti X pada Y masih terbatas.”
+- Literatur luas yang ditinjau secara memadai: tetap nyatakan cakupan dan batas; hindari “pertama” kecuali ada dasar pencarian yang sangat kuat dan diverifikasi manusia.
 
-Jangan mengubah â€œbelum ditemukanâ€ menjadi â€œbelum adaâ€, dan jangan menyatakan kebaruan bidang hanya dari file/link yang dipilih pengguna. Peneliti memutuskan pentingnya gap dan menyetujui klaim novelty sebelum digunakan dalam proposal atau manuskrip.
+Jangan mengubah “belum ditemukan” menjadi “belum ada”, dan jangan menyatakan kebaruan bidang hanya dari file/link yang dipilih pengguna. Peneliti memutuskan pentingnya gap dan menyetujui klaim novelty sebelum digunakan dalam proposal atau manuskrip.
 
 ## Artifact
 
-Buat `research-gap.md` bila diminta atau menjadi langkah lanjut yang berguna. Sertakan cakupan, kandidat, tipe, bukti/locator, tandingan, batas, status dukungan, dan verifikasi yang masih perlu. Jika bukti belum cukup, artifact harus menyatakan kebutuhan pencarianâ€”bukan mengisi gap yang belum terbukti.
+Buat `research-gap.md` bila diminta atau menjadi langkah lanjut yang berguna. Sertakan cakupan, kandidat, tipe, bukti/locator, tandingan, batas, status dukungan, dan verifikasi yang masih perlu. Jika bukti belum cukup, artifact harus menyatakan kebutuhan pencarian—bukan mengisi gap yang belum terbukti.

@@ -1,18 +1,18 @@
 ---
 name: morph-ppt
-description: "Use this skill when the user wants a .pptx with smooth cross-slide animation â€” PowerPoint Morph transitions, Keynote-style continuous motion, shapes that grow / move / rotate as the slide advances. Trigger on: 'morph', 'morph transition', 'smooth transition', 'continuous animation across slides', 'Keynote-style transition', 'animated slide sequence', 'shape continuity across slides'. Output is a single .pptx. This skill is a scene layer on top of officecli-pptx â€” inherits every pptx v2 rule (visual floor, grid, palettes, connector canon, Delivery Gate 1â€“5a). DO NOT invoke for a generic deck, pitch deck, or board review without cross-slide motion â€” route those to officecli-pptx base or officecli-pitch-deck."
+description: "Use this skill when the user wants a .pptx with smooth cross-slide animation — PowerPoint Morph transitions, Keynote-style continuous motion, shapes that grow / move / rotate as the slide advances. Trigger on: 'morph', 'morph transition', 'smooth transition', 'continuous animation across slides', 'Keynote-style transition', 'animated slide sequence', 'shape continuity across slides'. Output is a single .pptx. This skill is a scene layer on top of officecli-pptx — inherits every pptx v2 rule (visual floor, grid, palettes, connector canon, Delivery Gate 1–5a). DO NOT invoke for a generic deck, pitch deck, or board review without cross-slide motion — route those to officecli-pptx base or officecli-pitch-deck." Gunakan saat tugas melibatkan morph ppt.
 ---
 
-> **âš ï¸ Platform note â€” read before running any command.** The shell snippets in this skill are written for **macOS / Linux** (bash/zsh). Always check which OS you are on first. On **Windows** do **not** run them verbatim â€” the underlying tool/CLI commands are usually cross-platform, but the surrounding shell syntax is not. Translate it to PowerShell before running:
+> **⚠️ Platform note — read before running any command.** The shell snippets in this skill are written for **macOS / Linux** (bash/zsh). Always check which OS you are on first. On **Windows** do **not** run them verbatim — the underlying tool/CLI commands are usually cross-platform, but the surrounding shell syntax is not. Translate it to PowerShell before running:
 >
 > | bash (macOS / Linux)                | PowerShell (Windows)                                                                |
 > | ----------------------------------- | ----------------------------------------------------------------------------------- |
 > | `a && b`                            | run as two steps, or `a; if ($?) { b }`                                             |
-> | `cat <<'EOF' \| tool â€¦` (heredoc) | write the text to a temp file, then pipe/pass that file to the tool                 |
-> | `VAR=$(cmd)` â€¦ `$VAR`             | `$VAR = cmd` â€¦ `$VAR`                                                             |
+> | `cat <<'EOF' \| tool …` (heredoc) | write the text to a temp file, then pipe/pass that file to the tool                 |
+> | `VAR=$(cmd)` … `$VAR`             | `$VAR = cmd` … `$VAR`                                                             |
 > | `cmd > /dev/null`                   | `cmd > $null`                                                                       |
-> | `â€¦ \| grep PAT`                   | `â€¦ \| Select-String PAT`                                                          |
-> | `â€¦ \| jq â€¦`                     | `â€¦ \| ConvertFrom-Json`, then read the fields                                     |
+> | `… \| grep PAT`                   | `… \| Select-String PAT`                                                          |
+> | `… \| jq …`                     | `… \| ConvertFrom-Json`, then read the fields                                     |
 > | `python3 x.py`                      | `python x.py` (or `py x.py`)                                                        |
 > | `~/dir`, `/tmp`                     | `$env:USERPROFILE\dir`, `$env:TEMP`                                                 |
 > | `cp` / `mkdir -p` / `rm -rf`        | `Copy-Item` / `New-Item -ItemType Directory -Force` / `Remove-Item -Recurse -Force` |
@@ -21,9 +21,9 @@ description: "Use this skill when the user wants a .pptx with smooth cross-slide
 
 # OfficeCLI Morph-PPT Skill
 
-**This skill is a scene layer on top of `officecli-pptx`.** Every pptx hard rule â€” visual delivery floor (title â‰¥ 36pt / body â‰¥ 18pt / title â‰¥ 2Ã— body), 12-column grid on 33.87Ã—19.05cm, canonical palettes, chart-choice decision table, connector canon, shell escape, resident + batch, Delivery Gate 1â€“5a â€” is inherited, not re-taught. This file adds only what **Morph** needs on top: cross-slide shape-name binding, Scene Actors vs content prefixing, ghost discipline, `transition=morph` CLI quirks, 52-style visual library lookup, and a morph-specific fresh-eyes Gate 5b extension.
+**This skill is a scene layer on top of `officecli-pptx`.** Every pptx hard rule — visual delivery floor (title ≥ 36pt / body ≥ 18pt / title ≥ 2× body), 12-column grid on 33.87×19.05cm, canonical palettes, chart-choice decision table, connector canon, shell escape, resident + batch, Delivery Gate 1–5a — is inherited, not re-taught. This file adds only what **Morph** needs on top: cross-slide shape-name binding, Scene Actors vs content prefixing, ghost discipline, `transition=morph` CLI quirks, 52-style visual library lookup, and a morph-specific fresh-eyes Gate 5b extension.
 
-When the pptx base rules cover it, the text here says `â†’ see pptx v2 Â§X`. Read `skills/officecli-pptx/SKILL.md` first if you have not.
+When the pptx base rules cover it, the text here says `→ see pptx v2 §X`. Read `skills/officecli-pptx/SKILL.md` first if you have not.
 
 ## Setup
 
@@ -34,9 +34,9 @@ If `officecli` is missing:
 
 Verify with `officecli --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/iOfficeAI/OfficeCLI/releases.
 
-## âš ï¸ Help-First Rule
+## ⚠️ Help-First Rule
 
-**This skill teaches the Morph workflow â€” when shape names must match, when to ghost, when the CLI auto-prefixes â€” not every command flag.** When a prop name, enum, or preset is uncertain, consult help BEFORE guessing.
+**This skill teaches the Morph workflow — when shape names must match, when to ghost, when the CLI auto-prefixes — not every command flag.** When a prop name, enum, or preset is uncertain, consult help BEFORE guessing.
 
 ```bash
 officecli help pptx slide           # authoritative for: transition, advanceTime, advanceClick, background
@@ -46,60 +46,60 @@ officecli help pptx animation       # preset + trigger + duration values
 officecli help pptx <element> --json  # machine-readable schema
 ```
 
-Help reflects the installed CLI version. When skill and help disagree, **help wins.** Every `--prop X=` in this file is grep-verified against `officecli help pptx <element>`. Specific confirmations: `transition=morph` is a listed value on `slide`; `advanceTime` / `advanceClick` are valid. `transition` is a real element (`officecli help pptx transition`, Parent: slide, set/get) â€” it exposes `transition`, `transitionDuration`, and `transitionSpeed`. Set the transition with the high-level path `set <slide> --prop transition=morph`; tune speed/duration with the combined shorthand `transition=morph-slow` (or `-fast`, or `transition=morph-<DUR_MS>`). Speed/duration are set only via that shorthand on the `transition` prop, not as independent sub-props. Both round-trip on readback: `transition=morph-slow`/`-fast` reads back as `transitionSpeed=slow`/`fast`, and `transition=morph-<DUR_MS>` (e.g. `morph-1500`) reads back as `transitionDuration=1500`.
+Help reflects the installed CLI version. When skill and help disagree, **help wins.** Every `--prop X=` in this file is grep-verified against `officecli help pptx <element>`. Specific confirmations: `transition=morph` is a listed value on `slide`; `advanceTime` / `advanceClick` are valid. `transition` is a real element (`officecli help pptx transition`, Parent: slide, set/get) — it exposes `transition`, `transitionDuration`, and `transitionSpeed`. Set the transition with the high-level path `set <slide> --prop transition=morph`; tune speed/duration with the combined shorthand `transition=morph-slow` (or `-fast`, or `transition=morph-<DUR_MS>`). Speed/duration are set only via that shorthand on the `transition` prop, not as independent sub-props. Both round-trip on readback: `transition=morph-slow`/`-fast` reads back as `transitionSpeed=slow`/`fast`, and `transition=morph-<DUR_MS>` (e.g. `morph-1500`) reads back as `transitionDuration=1500`.
 
 ## Mental Model & Inheritance
 
-**Inherits pptx v2.** You should have read `skills/officecli-pptx/SKILL.md` first. This skill assumes you know how to: add slides + shapes + charts + connectors; address by `@name=` / `@id=`; quote paths; use `batch` heredocs; use `tailEnd=triangle` on flow connectors; run the Delivery Gate 1â€“5a; attribute `[AGENT-ERROR]` vs `[RENDERER-BUG]` vs `[SKILL gap]`. If any of those are unfamiliar, read pptx v2 first.
+**Inherits pptx v2.** You should have read `skills/officecli-pptx/SKILL.md` first. This skill assumes you know how to: add slides + shapes + charts + connectors; address by `@name=` / `@id=`; quote paths; use `batch` heredocs; use `tailEnd=triangle` on flow connectors; run the Delivery Gate 1–5a; attribute `[AGENT-ERROR]` vs `[RENDERER-BUG]` vs `[SKILL gap]`. If any of those are unfamiliar, read pptx v2 first.
 
 **Inherited from pptx v2 (do NOT re-teach):**
 
-- Visual delivery floor â€” title â‰¥ 36pt / body â‰¥ 18pt / title â‰¥ 2Ã— body, cover-richness, contrast floor, no `\$\t\n` literals, â‰¤ 1 animation per slide / â‰¤ 600ms.
-- Grid math â€” 33.87 Ã— 19.05cm, edge margin â‰¥ 1.27cm, inter-block gap â‰¥ 0.76cm, â‰¥ 20% negative space. For N-card grids: `col = (33.87 âˆ’ 2Â·margin âˆ’ (Nâˆ’1)Â·gap) / N`.
-- Four canonical palettes (Executive navy / Forest & moss / Warm terracotta / Charcoal minimal) â€” morph decks may pick a different mood from `references/styles/`, but contrast rules still apply.
-- Chart-choice table â€” column vs bar vs line vs pie vs scatter vs large-text KPI; `> 3 series + > 8 categories` = split.
-- Connector canon â€” `shape=straight|elbow|curve`, `@id=` for from/to (C-P-6), `tailEnd=triangle` on every flow.
-- Shell escape 3-layer â€” `$` single-quoted, heredocs for batch, `<a:br/>` for real newlines.
-- Resident mode + batch â‰¤ 12 ops, `<<'EOF'` single-quoted delimiter.
-- Delivery Gate 1-5a (schema, token grep, hyperlink rPr, slide-order, dark-on-dark) â€” every gate prints OK before declaring done.
+- Visual delivery floor — title ≥ 36pt / body ≥ 18pt / title ≥ 2× body, cover-richness, contrast floor, no `\$\t\n` literals, ≤ 1 animation per slide / ≤ 600ms.
+- Grid math — 33.87 × 19.05cm, edge margin ≥ 1.27cm, inter-block gap ≥ 0.76cm, ≥ 20% negative space. For N-card grids: `col = (33.87 − 2·margin − (N−1)·gap) / N`.
+- Four canonical palettes (Executive navy / Forest & moss / Warm terracotta / Charcoal minimal) — morph decks may pick a different mood from `references/styles/`, but contrast rules still apply.
+- Chart-choice table — column vs bar vs line vs pie vs scatter vs large-text KPI; `> 3 series + > 8 categories` = split.
+- Connector canon — `shape=straight|elbow|curve`, `@id=` for from/to (C-P-6), `tailEnd=triangle` on every flow.
+- Shell escape 3-layer — `$` single-quoted, heredocs for batch, `<a:br/>` for real newlines.
+- Resident mode + batch ≤ 12 ops, `<<'EOF'` single-quoted delimiter.
+- Delivery Gate 1-5a (schema, token grep, hyperlink rPr, slide-order, dark-on-dark) — every gate prints OK before declaring done.
 - Known Issues C-P-1..7 (hyperlink rPr, chart spPr warning, animation duration readback, animation remove, connector enum, connector `@name=`, chart color renderer normalization).
-- Attribution triage â€” `[AGENT-ERROR]` vs `[RENDERER-BUG]` vs `[SKILL gap]`.
+- Attribution triage — `[AGENT-ERROR]` vs `[RENDERER-BUG]` vs `[SKILL gap]`.
 
-**Morph identity â€” what this skill owns (delta on top of pptx v2):**
+**Morph identity — what this skill owns (delta on top of pptx v2):**
 
-- **Cross-slide shape-name binding.** PowerPoint's Morph engine pairs shapes by **identical `name=`** across adjacent slides and interpolates their position / size / rotation / fill / opacity. No matching name â‡’ no animation, silent fade. This is a workflow discipline, not a CLI feature.
+- **Cross-slide shape-name binding.** PowerPoint's Morph engine pairs shapes by **identical `name=`** across adjacent slides and interpolates their position / size / rotation / fill / opacity. No matching name ⇒ no animation, silent fade. This is a workflow discipline, not a CLI feature.
 - **Namespace prefixes:** `!!scene-*` (persistent decoration, never ghosted) / `!!actor-*` (content that evolves then exits) / `#sN-*` (per-slide content, ghosted on slide N+1). Plan the names BEFORE you `add`.
-- **Ghost position `x=36cm`** (off the right edge of the 33.87cm canvas). Never delete a `!!`-prefixed shape â€” move it off-canvas so the morph exit animation still plays.
-- **`transition=morph` auto-prefix quirk.** The CLI auto-prepends `!!` to every shape on a morph slide (`#s1-title` is stored as `!!#s1-title`). `@name=` path selectors **still resolve** â€” `get .../shape[@name=#s1-title]` returns the shape (matching is suffix/prefix-tolerant). The name you read back is the prefixed form. See Â§Known Issues.
-- **Adjacent-slide spatial variety.** Displacement â‰¥ 5cm or rotation â‰¥ 15Â° between pairs â€” otherwise morph interpolates nothing visible.
-- **Renderer reality.** Morph renders in PowerPoint 365 / Keynote / WPS. LibreOffice and many web viewers render as plain fade (runtime feature). Not a skill defect â€” `[RENDERER-BUG]`.
+- **Ghost position `x=36cm`** (off the right edge of the 33.87cm canvas). Never delete a `!!`-prefixed shape — move it off-canvas so the morph exit animation still plays.
+- **`transition=morph` auto-prefix quirk.** The CLI auto-prepends `!!` to every shape on a morph slide (`#s1-title` is stored as `!!#s1-title`). `@name=` path selectors **still resolve** — `get .../shape[@name=#s1-title]` returns the shape (matching is suffix/prefix-tolerant). The name you read back is the prefixed form. See §Known Issues.
+- **Adjacent-slide spatial variety.** Displacement ≥ 5cm or rotation ≥ 15° between pairs — otherwise morph interpolates nothing visible.
+- **Renderer reality.** Morph renders in PowerPoint 365 / Keynote / WPS. LibreOffice and many web viewers render as plain fade (runtime feature). Not a skill defect — `[RENDERER-BUG]`.
 
-### Reverse handoff â€” when to go BACK to pptx base (or sibling skills)
+### Reverse handoff — when to go BACK to pptx base (or sibling skills)
 
-Stay in **pptx v2 base** for any deck without cross-slide motion (board reviews, sales decks, all-hands, training). Stay in **officecli-pitch-deck** for fundraising narrative arcs without morph. Use this skill only when the user explicitly asks for "morph" / "smooth transitions" / "continuous animation" AND â‰¥ 2 consecutive slides share a visual element that transforms. "Animated deck" meaning one-off entrance animations â†’ pptx v2 Â§Animations, not morph.
+Stay in **pptx v2 base** for any deck without cross-slide motion (board reviews, sales decks, all-hands, training). Stay in **officecli-pitch-deck** for fundraising narrative arcs without morph. Use this skill only when the user explicitly asks for "morph" / "smooth transitions" / "continuous animation" AND ≥ 2 consecutive slides share a visual element that transforms. "Animated deck" meaning one-off entrance animations → pptx v2 §Animations, not morph.
 
 ## Shell & Execution Discipline
 
-**Shell quoting, incremental execution, `$FILE` convention** â†’ see pptx v2 Â§Shell & Execution Discipline. Same rules verbatim.
+**Shell quoting, incremental execution, `$FILE` convention** → see pptx v2 §Shell & Execution Discipline. Same rules verbatim.
 
 **Morph-specific additions:**
 
-- **`!!` in shell values â€” single-quote.** Bash / zsh history expansion eats unquoted `!!foo`. Always use `--prop 'name=!!scene-ring'` (single quotes). In Python `subprocess.run([...])` lists, no quoting needed â€” pass `"name=!!scene-ring"` as a plain string.
-- **`$` in prop text â€” single-quote (price tokens).** `--prop text='$9/mo'` and `--prop text='$199/yr'` â€” NEVER `--prop text="$9/mo"` (zsh/bash eat `$9` as empty var â†’ text rendered as `.` / stray period). Same for `${VAR}`, `$USER`, `\n`, `\r`, `\t` inside a double-quoted prop. Gate 2 morph addendum below greps for the leak signature.
-- **`#` in shell values â€” safe, but quote anyway.** `#` is a comment leader only at the start of a shell word. `--prop name=#s1-title` works, but `--prop 'name=#s1-title'` is the habit that stops you guessing.
-- **Batch heredoc is the cleanest path for multi-shape slides.** `<<'EOF' | officecli batch $FILE` disables all shell expansion â€” safe for `$`, `!!`, `#`, `'` inside the JSON body.
-- **`--json` responses wrap the payload in `.data.results[]`.** Both `query` and `get` return a `.data.results[]` array. A single node's `format` sits at `.data.results[0].format.X`; that node's children sit at `.data.results[0].children[]` (each child's format at `.data.results[0].children[].format.X`). Always go through `.data.results[0]` â€” bare `.data.children[]` or `.data.format` returns null silently.
+- **`!!` in shell values — single-quote.** Bash / zsh history expansion eats unquoted `!!foo`. Always use `--prop 'name=!!scene-ring'` (single quotes). In Python `subprocess.run([...])` lists, no quoting needed — pass `"name=!!scene-ring"` as a plain string.
+- **`$` in prop text — single-quote (price tokens).** `--prop text='$9/mo'` and `--prop text='$199/yr'` — NEVER `--prop text="$9/mo"` (zsh/bash eat `$9` as empty var → text rendered as `.` / stray period). Same for `${VAR}`, `$USER`, `\n`, `\r`, `\t` inside a double-quoted prop. Gate 2 morph addendum below greps for the leak signature.
+- **`#` in shell values — safe, but quote anyway.** `#` is a comment leader only at the start of a shell word. `--prop name=#s1-title` works, but `--prop 'name=#s1-title'` is the habit that stops you guessing.
+- **Batch heredoc is the cleanest path for multi-shape slides.** `<<'EOF' | officecli batch $FILE` disables all shell expansion — safe for `$`, `!!`, `#`, `'` inside the JSON body.
+- **`--json` responses wrap the payload in `.data.results[]`.** Both `query` and `get` return a `.data.results[]` array. A single node's `format` sits at `.data.results[0].format.X`; that node's children sit at `.data.results[0].children[]` (each child's format at `.data.results[0].children[].format.X`). Always go through `.data.results[0]` — bare `.data.children[]` or `.data.format` returns null silently.
 - **Variable:** `FILE="deck.pptx"` at the top of every build script; every example below uses `$FILE`.
-- **Gate shell pattern â€” COUNT, then if/else.** Never write `grep â€¦ && echo LEAK || echo OK` â€” when grep exits 1 (0 matches), the `||` branch fires with empty stdout and prints "OK" confusingly (or prints "LEAK" from prior pipes). Canonical form: `COUNT=$(cmd | wc -l); if [ "$COUNT" -gt 0 ]; then echo "LEAK: â€¦"; else echo "OK"; fi`.
+- **Gate shell pattern — COUNT, then if/else.** Never write `grep … && echo LEAK || echo OK` — when grep exits 1 (0 matches), the `||` branch fires with empty stdout and prints "OK" confusingly (or prints "LEAK" from prior pipes). Canonical form: `COUNT=$(cmd | wc -l); if [ "$COUNT" -gt 0 ]; then echo "LEAK: …"; else echo "OK"; fi`.
 
 ## Two primitives this skill owns
 
 - **Scene Actors** = persistent `!!`-named shapes (decoration or content) **paired by identical name** across adjacent slides so Morph can interpolate them. Every `!!scene-*` / `!!actor-*` shape is a scene actor.
-- **Choreography** = the plan for how actors evolve â€” who moves where, who enters, who exits, on which slide pair. Written BEFORE code in the Â§Morph Pair Planning table.
+- **Choreography** = the plan for how actors evolve — who moves where, who enters, who exits, on which slide pair. Written BEFORE code in the §Morph Pair Planning table.
 
-Use this skill when the user asks for morph motion AND â‰¥ 2 consecutive slides share a visual element that transforms. Target-viewer caveat: morph needs PowerPoint 365 / Keynote / WPS â€” if the user is LibreOffice-only, warn first (see Â§Renderer honesty).
+Use this skill when the user asks for morph motion AND ≥ 2 consecutive slides share a visual element that transforms. Target-viewer caveat: morph needs PowerPoint 365 / Keynote / WPS — if the user is LibreOffice-only, warn first (see §Renderer honesty).
 
-**Speaker notes rule.** Every content slide (non-cover, non-closing) MUST carry speaker notes via `officecli add "$FILE" /slide[N] --type notes --prop text='â€¦'`. Missing notes = not shippable â€” inherits pptx v2 Â§Hard rules (H7). Morph decks tend to be visually minimal, so notes carry the narration.
+**Speaker notes rule.** Every content slide (non-cover, non-closing) MUST carry speaker notes via `officecli add "$FILE" /slide[N] --type notes --prop text='…'`. Missing notes = not shippable — inherits pptx v2 §Hard rules (H7). Morph decks tend to be visually minimal, so notes carry the narration.
 
 ## What is Morph? (core mechanics)
 
@@ -108,86 +108,86 @@ PowerPoint's Morph transition creates smooth motion by interpolating shape prope
 ```
 Slide 1: shape name="!!scene-ring" x=5cm  width=8cm   fill=E94560 opacity=0.3
 Slide 2: shape name="!!scene-ring" x=20cm width=12cm fill=E94560 opacity=0.6
-         â†“  transition=morph on slide 2
+         ↓  transition=morph on slide 2
 Result:  Ring smoothly moves, grows, and fades darker over ~1 second
 ```
 
-Morph only runs if slide N+1 carries `transition=morph`. Apply it via `officecli add / --type slide --prop transition=morph` on creation, or `officecli set "/slide[N]" --prop transition=morph` after the fact. Slides 2+ that omit this prop fall back to whatever the master defines (usually no transition) â€” motion dies silently.
+Morph only runs if slide N+1 carries `transition=morph`. Apply it via `officecli add / --type slide --prop transition=morph` on creation, or `officecli set "/slide[N]" --prop transition=morph` after the fact. Slides 2+ that omit this prop fall back to whatever the master defines (usually no transition) — motion dies silently.
 
 **Three-prefix naming system (non-negotiable):**
 
 | Prefix      | Role                                                        | Lifecycle                                                                                       | Example                                                     |
 | ----------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `!!scene-*` | Background / decoration â€” persists across the entire deck | Set once, adjust position/size to create motion; **rarely ghosted**                             | `!!scene-ring`, `!!scene-bg-band`, `!!scene-grid`           |
-| `!!actor-*` | Content / foreground â€” evolves across a section           | Introduced on slide N, modified on slide N+1, N+2â€¦, **ghosted to `x=36cm`** on its exit slide | `!!actor-feature-box`, `!!actor-metric`, `!!actor-headline` |
+| `!!scene-*` | Background / decoration — persists across the entire deck | Set once, adjust position/size to create motion; **rarely ghosted**                             | `!!scene-ring`, `!!scene-bg-band`, `!!scene-grid`           |
+| `!!actor-*` | Content / foreground — evolves across a section           | Introduced on slide N, modified on slide N+1, N+2…, **ghosted to `x=36cm`** on its exit slide | `!!actor-feature-box`, `!!actor-metric`, `!!actor-headline` |
 | `#sN-*`     | Per-slide content (titles, bullets, captions)               | Added fresh on slide N, **ghosted to `x=36cm`** on slide N+1                                    | `#s1-title`, `#s2-kpi`, `#s3-caption`                       |
 
-**Hard rule:** `!!scene-*` and `!!actor-*` names must NEVER collide (e.g., `!!scene-card` + `!!actor-card` in the same deck â€” morph engine confuses them). Disambiguate: `!!scene-card-bg` vs `!!actor-card-content`.
+**Hard rule:** `!!scene-*` and `!!actor-*` names must NEVER collide (e.g., `!!scene-card` + `!!actor-card` in the same deck — morph engine confuses them). Disambiguate: `!!scene-card-bg` vs `!!actor-card-content`.
 
-**Charts can be morph-paired.** `officecli add â€¦ --type chart` accepts `--prop name=!!â€¦` (the name reads back), so a chart with an identical `!!`-name on adjacent slides participates in shape-name morph pairing â€” the chart frame interpolates position / size. Note morph cannot interpolate the _plotted data_ inside the chart frame. For bar-grow / line-grow narratives where the bars themselves must animate: (a) accept plain fade-in of the chart as-is, OR (b) build N `!!actor-bar-K` rectangles manually sized to the values and morph those â€” each rect carries the same `!!actor-bar-K` name across adjacent slides while width / height / fill evolves.
+**Charts can be morph-paired.** `officecli add … --type chart` accepts `--prop name=!!…` (the name reads back), so a chart with an identical `!!`-name on adjacent slides participates in shape-name morph pairing — the chart frame interpolates position / size. Note morph cannot interpolate the _plotted data_ inside the chart frame. For bar-grow / line-grow narratives where the bars themselves must animate: (a) accept plain fade-in of the chart as-is, OR (b) build N `!!actor-bar-K` rectangles manually sized to the values and morph those — each rect carries the same `!!actor-bar-K` name across adjacent slides while width / height / fill evolves.
 
-**Ghost accumulation is silent.** Once a `!!`-prefixed shape appears on any slide, it stays visible on every subsequent morph slide unless explicitly moved to `x=36cm`. `final-check` helper does NOT detect `!!` shapes lingering in the visible area â€” **only Gate 5b screenshot audit does.** Plan every actor's exit slide in the pair table BEFORE coding.
+**Ghost accumulation is silent.** Once a `!!`-prefixed shape appears on any slide, it stays visible on every subsequent morph slide unless explicitly moved to `x=36cm`. `final-check` helper does NOT detect `!!` shapes lingering in the visible area — **only Gate 5b screenshot audit does.** Plan every actor's exit slide in the pair table BEFORE coding.
 
-**Spatial variety rule.** Adjacent slides must have **noticeably different** compositions â€” displacement â‰¥ 5cm OR rotation â‰¥ 15Â° OR size delta â‰¥ 30% on at least 3 morph-paired shapes. Without this, morph interpolates nothing visible and the transition collapses to a fade (silent-fail).
+**Spatial variety rule.** Adjacent slides must have **noticeably different** compositions — displacement ≥ 5cm OR rotation ≥ 15° OR size delta ≥ 30% on at least 3 morph-paired shapes. Without this, morph interpolates nothing visible and the transition collapses to a fade (silent-fail).
 
-**Simultaneous-timing constraint.** All `!!` shapes in one morph pair animate simultaneously. To stagger shape A before shape B, insert an intermediate keyframe slide â€” there is no per-shape delay knob.
+**Simultaneous-timing constraint.** All `!!` shapes in one morph pair animate simultaneously. To stagger shape A before shape B, insert an intermediate keyframe slide — there is no per-shape delay knob.
 
-**Paired vs enter vs exit â€” three behaviors, one rule.** Same mechanism (shape-name match) produces three outcomes:
+**Paired vs enter vs exit — three behaviors, one rule.** Same mechanism (shape-name match) produces three outcomes:
 
 | Behavior                       | Source slide A             | Target slide B          | Who carries `!!`?                   |
 | ------------------------------ | -------------------------- | ----------------------- | ----------------------------------- |
 | **Paired morph** (interpolate) | has `!!foo`                | has `!!foo`             | both slides, identical name         |
-| **Enter** (fade / morph-in)    | â€” (no counterpart)       | has `!!foo`             | target only â€” new shape           |
-| **Exit via ghost** (slide off) | has `!!foo` at visible `x` | has `!!foo` at `x=36cm` | both â€” same name, B is off-canvas |
+| **Enter** (fade / morph-in)    | — (no counterpart)       | has `!!foo`             | target only — new shape           |
+| **Exit via ghost** (slide off) | has `!!foo` at visible `x` | has `!!foo` at `x=36cm` | both — same name, B is off-canvas |
 
-**Outgoing content (not incoming) is what gets `!!`-prefixed + ghosted.** `!!actor-*` shapes silently "disappear" when you forget them â€” their name going missing on slide B reads as an unpaired exit (plain fade). Always explicit-ghost to `x=36cm` so the exit animation slides off the right edge visibly. One runnable example:
+**Outgoing content (not incoming) is what gets `!!`-prefixed + ghosted.** `!!actor-*` shapes silently "disappear" when you forget them — their name going missing on slide B reads as an unpaired exit (plain fade). Always explicit-ghost to `x=36cm` so the exit animation slides off the right edge visibly. One runnable example:
 
 ```bash
-# Slide 2: actor is visible at x=5cm â€” Slide 3: same name, ghosted off-canvas â†’ visible slide-off motion
+# Slide 2: actor is visible at x=5cm — Slide 3: same name, ghosted off-canvas → visible slide-off motion
 officecli add "$FILE" "/slide[3]" --type shape --prop 'name=!!actor-metric' \
   --prop text="42%" --prop x=36cm --prop y=8cm --prop width=6cm --prop height=3cm
 ```
 
-**Content (`#sN-*`) is added fresh per slide.** Because text changes every slide, Morph has no meaningful pairing to do on titles / body â€” it cross-fades them. This is why `#sN-*` get different names per slide (they are intentionally unpaired) and must be ghosted on slide N+1. Scene actors (`!!`) carry the continuity; content (`#`) carries the message.
+**Content (`#sN-*`) is added fresh per slide.** Because text changes every slide, Morph has no meaningful pairing to do on titles / body — it cross-fades them. This is why `#sN-*` get different names per slide (they are intentionally unpaired) and must be ghosted on slide N+1. Scene actors (`!!`) carry the continuity; content (`#`) carries the message.
 
 ## Morph Pair Planning (pre-code, REQUIRED)
 
-Before planning morph pairs, if the deck's audience / purpose / narrative is underspecified, run the planning prompt in `references/decision-rules.md` to emit a `brief.md` first â€” a morph arc without a narrative spine collapses into "slide with motion", not "story with motion".
+Before planning morph pairs, if the deck's audience / purpose / narrative is underspecified, run the planning prompt in `references/decision-rules.md` to emit a `brief.md` first — a morph arc without a narrative spine collapses into "slide with motion", not "story with motion".
 
 Plan every transition in a table inside `brief.md` **before** writing any `officecli add`. Renaming shapes mid-build is the #1 cause of ghost accumulation bugs.
 
 | Pair  | Slide A (start)                                  | Slide B (end)                                                  | Actors in play                                          | Ghost on Slide B                                                                       |
 | ----- | ------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 1â†’2 | `!!scene-ring` centered 5cm, `#s1-title` visible | Ring shifts to x=20cm, grows 8â†’12cm; `#s2-subtitle` revealed | `!!scene-ring` evolves                                  | `#s1-title` â†’ x=36cm                                                                 |
-| 2â†’3 | `!!actor-feature-box` large (14cm wide)          | Feature box small (6cm), `!!actor-metric` enters               | `!!scene-ring`, `!!actor-feature-box`, `!!actor-metric` | `#s2-subtitle` â†’ x=36cm                                                              |
-| 3â†’4 | Content section A                                | Section B divider                                              | â€”                                                     | `!!actor-feature-box` + `!!actor-metric` â†’ x=36cm (section-exit); `#s3-*` â†’ x=36cm |
+| 1→2 | `!!scene-ring` centered 5cm, `#s1-title` visible | Ring shifts to x=20cm, grows 8→12cm; `#s2-subtitle` revealed | `!!scene-ring` evolves                                  | `#s1-title` → x=36cm                                                                 |
+| 2→3 | `!!actor-feature-box` large (14cm wide)          | Feature box small (6cm), `!!actor-metric` enters               | `!!scene-ring`, `!!actor-feature-box`, `!!actor-metric` | `#s2-subtitle` → x=36cm                                                              |
+| 3→4 | Content section A                                | Section B divider                                              | —                                                     | `!!actor-feature-box` + `!!actor-metric` → x=36cm (section-exit); `#s3-*` → x=36cm |
 
 **Planning rules:**
 
-1. Decide ALL `!!` names up front â€” each morph-paired shape must use the **exact same name** on both slides.
+1. Decide ALL `!!` names up front — each morph-paired shape must use the **exact same name** on both slides.
 2. Classify every `!!` shape as `!!scene-*` or `!!actor-*`. Scene shapes persist; actors must have a planned exit slide.
 3. **Section-transition boundary:** when moving into a new topic section, ghost ALL previous-section `!!actor-*` on the first slide of the new section. Only `!!scene-*` (whole-deck decoration) remains.
 4. Do NOT start building until the table is complete. If the plan changes mid-build, redraw the table and re-verify affected slides.
 
 ## Morph Recipes (4 patterns)
 
-Four patterns cover ~95% of morph decks. `$FILE="deck.pptx"` throughout. Each block is self-contained and â‰¤ 20 lines.
+Four patterns cover ~95% of morph decks. `$FILE="deck.pptx"` throughout. Each block is self-contained and ≤ 20 lines.
 
-### (a) Single-element morph â€” size / position
+### (a) Single-element morph — size / position
 
-**Visual outcome.** A hero title centered on slide 1 (size 48pt at y=8cm), then slide 2 shrinks it to 32pt and shifts it to the top-left corner (x=1.5cm, y=1cm) â€” letting fresh slide-2 content take center stage. One shape, clean motion, no actors.
+**Visual outcome.** A hero title centered on slide 1 (size 48pt at y=8cm), then slide 2 shrinks it to 32pt and shifts it to the top-left corner (x=1.5cm, y=1cm) — letting fresh slide-2 content take center stage. One shape, clean motion, no actors.
 
 ```bash
 FILE="deck.pptx"
 officecli create "$FILE"; officecli open "$FILE"
 
-# Slide 1 â€” hero
+# Slide 1 — hero
 officecli add "$FILE" / --type slide --prop layout=blank --prop background=1E2761
 officecli add "$FILE" /slide[1] --type shape --prop 'name=!!actor-headline' \
   --prop text="The one idea" --prop x=4cm --prop y=8cm --prop width=26cm --prop height=3cm \
   --prop font=Georgia --prop size=48 --prop bold=true --prop color=FFFFFF --prop align=center --prop fill=none
 
-# Slide 2 â€” headline shrinks + moves; new body takes stage
+# Slide 2 — headline shrinks + moves; new body takes stage
 officecli add "$FILE" / --type slide --prop layout=blank --prop background=1E2761 --prop transition=morph
 officecli add "$FILE" /slide[2] --type shape --prop 'name=!!actor-headline' \
   --prop text="The one idea" --prop x=1.5cm --prop y=1cm --prop width=12cm --prop height=1.5cm \
@@ -199,36 +199,36 @@ officecli add "$FILE" /slide[2] --type shape --prop 'name=#s2-body' \
 officecli close "$FILE"; officecli validate "$FILE"
 ```
 
-### (b) Multi-element coordinated morph â€” Actors / Choreography
+### (b) Multi-element coordinated morph — Actors / Choreography
 
 **Visual outcome.** Three scene actors (`!!scene-ring`, `!!scene-dot`, `!!scene-band`) repositioned across 3 slides to feel like a camera pan. Fresh per-slide titles fade in / out via the `#sN-*` ghost pattern. Use this when the narrative has a continuous visual backdrop.
 
 ```bash
-# Slide 1 â€” anchor composition (already built via recipe a; here we add actors)
+# Slide 1 — anchor composition (already built via recipe a; here we add actors)
 officecli add "$FILE" /slide[1] --type shape --prop 'name=!!scene-ring' --prop preset=ellipse \
   --prop fill=E94560 --prop opacity=0.3 --prop x=5cm --prop y=3cm --prop width=8cm --prop height=8cm
 officecli add "$FILE" /slide[1] --type shape --prop 'name=!!scene-dot' --prop preset=ellipse \
   --prop fill=0F3460 --prop x=28cm --prop y=15cm --prop width=1cm --prop height=1cm
 
-# Slide 2 â€” morph: ring moves + grows, dot slides left (spatial variety â‰¥ 5cm on both)
+# Slide 2 — morph: ring moves + grows, dot slides left (spatial variety ≥ 5cm on both)
 officecli set "$FILE" "/slide[2]" --prop transition=morph
 officecli add "$FILE" /slide[2] --type shape --prop 'name=!!scene-ring' --prop preset=ellipse \
   --prop fill=E94560 --prop opacity=0.6 --prop x=20cm --prop y=2cm --prop width=12cm --prop height=12cm
 officecli add "$FILE" /slide[2] --type shape --prop 'name=!!scene-dot' --prop preset=ellipse \
   --prop fill=0F3460 --prop x=3cm --prop y=16cm --prop width=1.5cm --prop height=1.5cm
-# Ghost slide-1 content (name path still resolves after morph â€” see Known Issues)
+# Ghost slide-1 content (name path still resolves after morph — see Known Issues)
 officecli set "$FILE" "/slide[2]/shape[@name=#s1-title]" --prop x=36cm 2>/dev/null || true
 
 # Verify morph pair: identical names on slides 1 & 2
 officecli get "$FILE" /slide[1] --depth 1 --json | jq -r '.data.results[0].children[]?.format.name // empty'
 officecli get "$FILE" /slide[2] --depth 1 --json | jq -r '.data.results[0].children[]?.format.name // empty'
-# Compare â€” `!!scene-ring` and `!!scene-dot` MUST appear on both, byte-identical.
+# Compare — `!!scene-ring` and `!!scene-dot` MUST appear on both, byte-identical.
 # Note: morph stores names with a `!!` prefix; compare the prefixed forms.
 ```
 
-### (c) Continuous multi-slide morph (story arc) â€” use helpers
+### (c) Continuous multi-slide morph (story arc) — use helpers
 
-**Visual outcome.** A 5-slide arc telling one continuous story: same 2 scene actors drift across the canvas as the narrative progresses; content (`#sN-*`) refreshes per slide and is ghosted on the next. Building this by hand is ~60 commands â€” use `scripts/morph-helpers.py` to keep the build script short and auto-verified.
+**Visual outcome.** A 5-slide arc telling one continuous story: same 2 scene actors drift across the canvas as the narrative progresses; content (`#sN-*`) refreshes per slide and is ghosted on the next. Building this by hand is ~60 commands — use `scripts/morph-helpers.py` to keep the build script short and auto-verified.
 
 ```python
 #!/usr/bin/env python3
@@ -242,21 +242,21 @@ def helper(*args):
     subprocess.run([sys.executable, HELPERS, *[str(a) for a in args]], check=True)
 
 # ... assume slide 1 is built with 2 scene actors (!!scene-ring, !!scene-dot) + #s1-title
-# Helper builds slide 2â€“5 with: clone from previous + apply transition=morph + ghost previous #sN- content
-# `clone` prints the cloned slide's shape list â€” read it to pick which shape indices carry the
+# Helper builds slide 2–5 with: clone from previous + apply transition=morph + ghost previous #sN- content
+# `clone` prints the cloned slide's shape list — read it to pick which shape indices carry the
 # previous slide's #s(n-1)- content, then pass those explicit indices to `ghost`.
 for n in range(2, 6):
     helper("clone", FILE, n - 1, n)          # clone + set transition=morph + list shapes (note the #s(n-1)- indices)
     helper("ghost", FILE, n, 1, 2)           # ghost the #s(n-1)- content shapes by index (here shapes 1 & 2)
-    # â€¦then add THIS slide's #sN- content via officecli add as normalâ€¦
+    # …then add THIS slide's #sN- content via officecli add as normal…
 helper("final-check", FILE)                   # structural pass; DOES NOT catch !! lingering in visible area
 ```
 
-Helper signatures and source: `scripts/morph-helpers.py` (`clone`, `ghost`, `verify`, `final-check`). The shell equivalent is `scripts/morph-helpers.sh` â€” pick one per platform; do not mix.
+Helper signatures and source: `scripts/morph-helpers.py` (`clone`, `ghost`, `verify`, `final-check`). The shell equivalent is `scripts/morph-helpers.sh` — pick one per platform; do not mix.
 
 **When to use helpers vs raw `officecli`.** For 2-3 slide decks, raw commands (recipes a, b) are clearer. For 5+ slides with repeating clone/ghost/verify cadence, helpers save ~40% of commands and provide built-in verification. Every slide is still closed by `officecli validate` before delivery.
 
-### (d) Morph + fade hybrid â€” entrance on morph slide
+### (d) Morph + fade hybrid — entrance on morph slide
 
 **Visual outcome.** A morph pair where `!!scene-ring` moves continuously while a NEW per-slide card fades in simultaneously. Used when a morph-paired backdrop carries the eye and fresh foreground content needs a softer entrance than a raw appearance.
 
@@ -268,38 +268,38 @@ officecli add "$FILE" /slide[2] --type shape --prop 'name=#s2-card' --prop prese
 # Apply simultaneous-with-morph fade entrance to the new card.
 # 'fade-entrance-300-with' = fade in, 300ms, trigger=withPrevious (plays with the morph transition).
 officecli set "$FILE" "/slide[2]/shape[@name=#s2-card]" --prop animation=fade-entrance-300-with
-officecli get "$FILE" "/slide[2]/shape[@name=#s2-card]" --json | jq '.data.results[0].format.animation'  # readback sanity â€” drops the trigger suffix, reads back as "fade-entrance-300"
+officecli get "$FILE" "/slide[2]/shape[@name=#s2-card]" --json | jq '.data.results[0].format.animation'  # readback sanity — drops the trigger suffix, reads back as "fade-entrance-300"
 ```
 
-**Why this works.** Morph animates the `!!scene-*` shapes only (they have a pair on slide 1); the new `#s2-card` has no slide-1 counterpart, so morph would default-fade it â€” `fade-entrance-300-with` makes that fade explicit and timed. Keep the animation per pptx v2 floor: â‰¤ 600ms, no bounce / swivel / fly-from-edge (`officecli help pptx animation` for the canonical preset list).
+**Why this works.** Morph animates the `!!scene-*` shapes only (they have a pair on slide 1); the new `#s2-card` has no slide-1 counterpart, so morph would default-fade it — `fade-entrance-300-with` makes that fade explicit and timed. Keep the animation per pptx v2 floor: ≤ 600ms, no bounce / swivel / fly-from-edge (`officecli help pptx animation` for the canonical preset list).
 
-## Choreography â€” animation types + staggered timing
+## Choreography — animation types + staggered timing
 
 How morph animates multiple shapes determines what the audience sees. Pick the right mechanism for each pair:
 
 | Animation type        | How to achieve it (between Slide A and Slide B)                                                                                                                                                                                                                                                                                                     |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Simple move           | Same `!!` name on both slides, same size, different `x`/`y` â€” morph interpolates position                                                                                                                                                                                                                                                         |
-| Scale transform       | Same name, different `width`/`height` â€” morph interpolates size (and re-positions the center)                                                                                                                                                                                                                                                     |
-| Move + scale          | Different `x`, `y`, `width`, `height` simultaneously â€” morph handles all dimensions at once                                                                                                                                                                                                                                                       |
-| Color / opacity shift | Same name, different `fill` or `opacity` â€” morph cross-fades the fill                                                                                                                                                                                                                                                                             |
-| Rotation              | Same name, different `rotation` (degrees) â€” morph rotates along the shortest arc                                                                                                                                                                                                                                                                  |
-| Font size change      | Same name, different `size` (pt) on text shape â€” interpolates in PowerPoint 365; less reliable on Keynote / WPS / LibreOffice (may degrade to crossfade). For portable motion, pair `size` change with a matching `width`/`height` delta or an `x`/`y` displacement â€” the spatial change keeps motion visible when size interpolation drops out |
-| Enter (fade in)       | Shape exists only on Slide B (no counterpart on A) â€” morph fades it in                                                                                                                                                                                                                                                                            |
-| Exit (fade out)       | Shape exists only on Slide A (no counterpart on B) â€” morph fades it out                                                                                                                                                                                                                                                                           |
+| Simple move           | Same `!!` name on both slides, same size, different `x`/`y` — morph interpolates position                                                                                                                                                                                                                                                         |
+| Scale transform       | Same name, different `width`/`height` — morph interpolates size (and re-positions the center)                                                                                                                                                                                                                                                     |
+| Move + scale          | Different `x`, `y`, `width`, `height` simultaneously — morph handles all dimensions at once                                                                                                                                                                                                                                                       |
+| Color / opacity shift | Same name, different `fill` or `opacity` — morph cross-fades the fill                                                                                                                                                                                                                                                                             |
+| Rotation              | Same name, different `rotation` (degrees) — morph rotates along the shortest arc                                                                                                                                                                                                                                                                  |
+| Font size change      | Same name, different `size` (pt) on text shape — interpolates in PowerPoint 365; less reliable on Keynote / WPS / LibreOffice (may degrade to crossfade). For portable motion, pair `size` change with a matching `width`/`height` delta or an `x`/`y` displacement — the spatial change keeps motion visible when size interpolation drops out |
+| Enter (fade in)       | Shape exists only on Slide B (no counterpart on A) — morph fades it in                                                                                                                                                                                                                                                                            |
+| Exit (fade out)       | Shape exists only on Slide A (no counterpart on B) — morph fades it out                                                                                                                                                                                                                                                                           |
 
-**Multi-shape timing constraint.** All `!!` shapes in one morph pair animate **simultaneously** â€” there is no per-shape delay / duration knob in the CLI (help confirms: no `morph.duration` / `morph.delay` on slide). To stagger shape A before shape B, **split the transition into two pairs** with an intermediate slide:
+**Multi-shape timing constraint.** All `!!` shapes in one morph pair animate **simultaneously** — there is no per-shape delay / duration knob in the CLI (help confirms: no `morph.duration` / `morph.delay` on slide). To stagger shape A before shape B, **split the transition into two pairs** with an intermediate slide:
 
 ```
-Slide 2 â†’ Slide 3:  !!actor-A moves (!!actor-B stays put)
-Slide 3 â†’ Slide 4:  !!actor-B moves (!!actor-A stays put or ghosts)
+Slide 2 → Slide 3:  !!actor-A moves (!!actor-B stays put)
+Slide 3 → Slide 4:  !!actor-B moves (!!actor-A stays put or ghosts)
 ```
 
-Slide 3 is an explicit intermediate keyframe. Do NOT attempt to fake staggering via timing props on the shape's `animation=` prop â€” Morph runs before per-shape animations.
+Slide 3 is an explicit intermediate keyframe. Do NOT attempt to fake staggering via timing props on the shape's `animation=` prop — Morph runs before per-shape animations.
 
-**Good-enough variety heuristic (Best Practice â€” creative flexibility).** For a morph to read as "motion", change at least 3 of {x, y, width, height, rotation, fill, opacity} on the dominant paired shape, with displacement â‰¥ 5cm OR rotation â‰¥ 15Â° OR size delta â‰¥ 30%. One shape Ã— 3 props is a valid creative pattern (focus on one hero element).
+**Good-enough variety heuristic (Best Practice — creative flexibility).** For a morph to read as "motion", change at least 3 of {x, y, width, height, rotation, fill, opacity} on the dominant paired shape, with displacement ≥ 5cm OR rotation ≥ 15° OR size delta ≥ 30%. One shape × 3 props is a valid creative pattern (focus on one hero element).
 
-**Delivery Gate 5b-morph-2 is stricter.** The gate hard-asserts â‰¥ 3 DIFFERENT `!!`-prefixed shapes each vary by â‰¥ 1 of {x, y, width, height, rotation, font-size} across the pair â€” integrity check for "is this really a morph or a pretend-morph". Heuristic informs creative intent; Gate decides delivery. **Brand-constant scenery (pinned header strip, footer bar, logo badge) does NOT count toward the 3-shape quota** â€” these are supposed to stay put; motion must come from 3 other named shapes. When in doubt, satisfy the stricter Gate.
+**Delivery Gate 5b-morph-2 is stricter.** The gate hard-asserts ≥ 3 DIFFERENT `!!`-prefixed shapes each vary by ≥ 1 of {x, y, width, height, rotation, font-size} across the pair — integrity check for "is this really a morph or a pretend-morph". Heuristic informs creative intent; Gate decides delivery. **Brand-constant scenery (pinned header strip, footer bar, logo badge) does NOT count toward the 3-shape quota** — these are supposed to stay put; motion must come from 3 other named shapes. When in doubt, satisfy the stricter Gate.
 
 **Deck-length rhythm.** Filling every transition with morph reads as anxious, not cinematic. Pace morph moments to deck length:
 
@@ -309,15 +309,15 @@ Slide 3 is an explicit intermediate keyframe. Do NOT attempt to fake staggering 
 
 ## Scene-actor spatial rule
 
-Scene actors and actors moving across the canvas MUST stay in predictable zones during morph â€” otherwise they cross over content and read as clutter.
+Scene actors and actors moving across the canvas MUST stay in predictable zones during morph — otherwise they cross over content and read as clutter.
 
 **Safe zones (prefer for scene actor rest positions and morph paths):**
 
 ```
-Top-right corner:   x â‰¥ 24cm, y â‰¤ 6cm
-Bottom-right:       x â‰¥ 24cm, y â‰¥ 12cm
-Bottom-left:        x â‰¤ 2cm,  y â‰¥ 12cm
-Off-canvas (ghost): x â‰¥ 33.87cm  (canvas right edge; use x=36cm for explicit ghost)
+Top-right corner:   x ≥ 24cm, y ≤ 6cm
+Bottom-right:       x ≥ 24cm, y ≥ 12cm
+Bottom-left:        x ≤ 2cm,  y ≥ 12cm
+Off-canvas (ghost): x ≥ 33.87cm  (canvas right edge; use x=36cm for explicit ghost)
 ```
 
 **Avoid resting actors in the content core:** `x = 2~28cm, y = 3~16cm`. Actors may **pass through** the core during morph (that's the motion), but they should not end a slide parked there with high opacity unless they are content themselves (`!!actor-*` carrying the slide's message).
@@ -329,33 +329,33 @@ officecli get "$FILE" "/slide[$N]" --depth 1 --json | \
   jq -r '.data.results[0].children[]? | "\(.format.name // .path)  x=\(.format.x) y=\(.format.y) w=\(.format.width) h=\(.format.height)"'
 ```
 
-Confirm the actor's target position does not overlap any `#sN-*` content shape's bounding box (`x` to `x + width`, `y` to `y + height`). If it would overlap, lower actor `opacity` â‰¤ 0.15 OR move it to a safe zone.
+Confirm the actor's target position does not overlap any `#sN-*` content shape's bounding box (`x` to `x + width`, `y` to `y + height`). If it would overlap, lower actor `opacity` ≤ 0.15 OR move it to a safe zone.
 
 ## Style library lookup workflow
 
-`references/styles/` holds 52 visual style directories (dark / light / warm / vivid / bw / mixed moods) â€” design inspiration, not templates. Use the library as **on-demand reference**, not as a content dump.
+`references/styles/` holds 52 visual style directories (dark / light / warm / vivid / bw / mixed moods) — design inspiration, not templates. Use the library as **on-demand reference**, not as a content dump.
 
-**Why lookup, not copy.** Each of the 52 `build.sh` files is a complete style demo â€” but the coordinates were hand-tuned for that specific demo's content length. Copying them verbatim into a deck with different content produces overlaps and misalignment (flagged in `INDEX.md` L5-11). The library's value is the **design logic**: palette choice for a mood, signature shape, choreography pattern. Apply that logic to your own grid math.
+**Why lookup, not copy.** Each of the 52 `build.sh` files is a complete style demo — but the coordinates were hand-tuned for that specific demo's content length. Copying them verbatim into a deck with different content produces overlaps and misalignment (flagged in `INDEX.md` L5-11). The library's value is the **design logic**: palette choice for a mood, signature shape, choreography pattern. Apply that logic to your own grid math.
 
 **Four-step lookup:**
 
-1. **Browse INDEX.** `references/styles/INDEX.md` groups all 52 styles by palette category and mood (e.g. `dark--premium-navy` = authoritative / refined; `warm--earth-organic` = organic / grounded). The Quick Lookup table also shows each style's **primary hex trio** (bg / fg / accent) â€” if the user specified a brand color, scan the hex column to find the nearest match without opening every `style.md`. Pick 1 style that matches the topic mood OR aligns with the user-specified hex.
-2. **Read philosophy.** Open `references/styles/<style-id>/style.md` for design intent â€” type pairing, color logic, signature elements.
-3. **Glance technique.** Open `references/styles/<style-id>/build.sh` ONLY for technique reference (signature shapes, palette hex codes, choreography ideas) â€” **coordinates are known-buggy per `INDEX.md` L5-11**; do not copy them.
+1. **Browse INDEX.** `references/styles/INDEX.md` groups all 52 styles by palette category and mood (e.g. `dark--premium-navy` = authoritative / refined; `warm--earth-organic` = organic / grounded). The Quick Lookup table also shows each style's **primary hex trio** (bg / fg / accent) — if the user specified a brand color, scan the hex column to find the nearest match without opening every `style.md`. Pick 1 style that matches the topic mood OR aligns with the user-specified hex.
+2. **Read philosophy.** Open `references/styles/<style-id>/style.md` for design intent — type pairing, color logic, signature elements.
+3. **Glance technique.** Open `references/styles/<style-id>/build.sh` ONLY for technique reference (signature shapes, palette hex codes, choreography ideas) — **coordinates are known-buggy per `INDEX.md` L5-11**; do not copy them.
 4. **Apply on your own canvas.** Build your deck using pptx v2 grid math + visual floor; borrow only the palette and the signature gesture.
 
-**Pointer:** `â†’ see references/styles/<style-id>/` â€” never inline-copy coordinates from a style build.sh.
+**Pointer:** `→ see references/styles/<style-id>/` — never inline-copy coordinates from a style build.sh.
 
 ## Delivery Gate (inherits pptx v2 + morph additions)
 
-**Gate 1â€“5a: full port from pptx v2.** â†’ see pptx v2 Â§Delivery Gate. Schema (whitelisting C-P-2 chart spPr), token grep (`$â€¦$` / `{{â€¦}}` / `\$\t\n` / `()` / `[]`), hyperlink rPr (C-P-1), slide-order sanity, dark-on-dark contrast (Gate 5a). **Refuse to declare done until every pptx Gate 1â€“5a prints its OK message.** Morph decks have the same token / schema / order risks as any pptx.
+**Gate 1–5a: full port from pptx v2.** → see pptx v2 §Delivery Gate. Schema (whitelisting C-P-2 chart spPr), token grep (`$…$` / `{{…}}` / `\$\t\n` / `()` / `[]`), hyperlink rPr (C-P-1), slide-order sanity, dark-on-dark contrast (Gate 5a). **Refuse to declare done until every pptx Gate 1–5a prints its OK message.** Morph decks have the same token / schema / order risks as any pptx.
 
-### Gate 2 morph addendum â€” price / metric tokens eaten by zsh
+### Gate 2 morph addendum — price / metric tokens eaten by zsh
 
-Pptx v2 Gate 2 covers `$â€¦$`, `{{â€¦}}`, `\$\t\n` literals, empty `()` / `[]`. Morph decks add a class of leaks: price / metric tokens (`$9/mo`, `$29/month`, `$199/yr`) written in double-quoted `--prop text="â€¦"` â€” the shell eats `$9` as an empty variable and the CLI stores `/mo` or a stray period. Run this in addition to pptx Gate 2:
+Pptx v2 Gate 2 covers `$…$`, `{{…}}`, `\$\t\n` literals, empty `()` / `[]`. Morph decks add a class of leaks: price / metric tokens (`$9/mo`, `$29/month`, `$199/yr`) written in double-quoted `--prop text="…"` — the shell eats `$9` as an empty variable and the CLI stores `/mo` or a stray period. Run this in addition to pptx Gate 2:
 
 ```bash
-# Gate 2 morph â€” price / metric token leaks + stray-period placeholders
+# Gate 2 morph — price / metric token leaks + stray-period placeholders
 # Pattern hits: bare prices ($9, $29, $9.99), /unit suffix ($9/mo, $199/yr), ${VAR}, \n/\r/\t, lone period
 LEAKS=$(officecli view "$FILE" text | grep -nE '\$[0-9]+(\.[0-9]+)?(/(mo|month|yr|year|day|wk|week|hr|hour))?|\$\{[A-Z_]+\}|\\[nrt]|^\.$' || true)
 if [ -z "$LEAKS" ]; then echo "Gate 2 morph OK"; else echo "LEAK: $LEAKS"; fi
@@ -363,13 +363,13 @@ if [ -z "$LEAKS" ]; then echo "Gate 2 morph OK"; else echo "LEAK: $LEAKS"; fi
 
 Covers: `$9` `$9.99` `$29/month` `$199/yr` `$1/day` `${VAR}` `\n`/`\r`/`\t` literals + stray `.` placeholders. Fix: single-quote the prop (`--prop text='$9/mo'`).
 
-### Gate 5b â€” Visual audit via HTML preview (MANDATORY) â€” extended for morph
+### Gate 5b — Visual audit via HTML preview (MANDATORY) — extended for morph
 
 Run `officecli view "$FILE" html` and Read the returned HTML path. For every slide, answer the pptx v2 Gate 5b questions (overlap / dark-on-dark / divider overlap / order sanity / missing arrowheads) PLUS these four morph-specific checks:
 
-**Important: selectors with prefix match.** `officecli query` only supports operators `=`, `!=`, `~=`, `>=`, `<=`, `>`, `<` â€” there is NO `^=` prefix operator. A selector like `shape[name^=!!actor-]` returns an `invalid_selector` error. For "starts-with" filtering, use a `get --depth 1` loop + `jq startswith()` as shown below.
+**Important: selectors with prefix match.** `officecli query` only supports operators `=`, `!=`, `~=`, `>=`, `<=`, `>`, `<` — there is NO `^=` prefix operator. A selector like `shape[name^=!!actor-]` returns an `invalid_selector` error. For "starts-with" filtering, use a `get --depth 1` loop + `jq startswith()` as shown below.
 
-- **5b-morph-1 â€” `!!actor-*` leak into visible area after its section ends.** For every `!!actor-*` that should have exited, confirm `x â‰¥ 33.87cm` (canvas right edge). Loop + filter (selector-safe):
+- **5b-morph-1 — `!!actor-*` leak into visible area after its section ends.** For every `!!actor-*` that should have exited, confirm `x ≥ 33.87cm` (canvas right edge). Loop + filter (selector-safe):
 
   ```bash
   NSLIDES=$(officecli query "$FILE" slide --json | jq '.data.results | length')
@@ -382,9 +382,9 @@ Run `officecli view "$FILE" html` and Read the returned HTML path. For every sli
   done
   ```
 
-  Any line printed = actor stuck visible. `final-check` misses this â€” only the loop + Read HTML do.
+  Any line printed = actor stuck visible. `final-check` misses this — only the loop + Read HTML do.
 
-- **5b-morph-2 â€” Adjacent slides have identical spatial composition (no motion).** Hard rule: between every morph pair, â‰¥ 3 DIFFERENT `!!`-prefixed shapes must each differ by â‰¥ 1 of {x, y, width, height, rotation, font-size}. Proof loop (dump both slides, diff same-name shapes, count differing shapes):
+- **5b-morph-2 — Adjacent slides have identical spatial composition (no motion).** Hard rule: between every morph pair, ≥ 3 DIFFERENT `!!`-prefixed shapes must each differ by ≥ 1 of {x, y, width, height, rotation, font-size}. Proof loop (dump both slides, diff same-name shapes, count differing shapes):
 
   ```bash
   for K in 1 2 3 4; do
@@ -395,11 +395,11 @@ Run `officecli view "$FILE" html` and Read the returned HTML path. For every sli
       jq -r '.data.results[0].children[]? | select(.format.name? // "" | startswith("!!")) |
         "\(.format.name)|\(.format.x)|\(.format.y)|\(.format.width)|\(.format.height)|\(.format.rotation // 0)"')
     VARIES=$(diff <(echo "$A") <(echo "$B") | grep -c '^[<>]')
-    if [ "$VARIES" -lt 6 ]; then echo "pair $Kâ†’$((K+1)) FLAT: only $VARIES diff-lines (need â‰¥ 6 = 3 shapes Ã— 2 sides)"; fi
+    if [ "$VARIES" -lt 6 ]; then echo "pair $K→$((K+1)) FLAT: only $VARIES diff-lines (need ≥ 6 = 3 shapes × 2 sides)"; fi
   done
   ```
 
-- **5b-morph-3 â€” Morph-pair name mismatches.** Adjacent slides must share at least 2 `!!`-prefixed names exactly. Proof (note: children live at `.data.results[0].children[]` â€” bare `.data.children[]` returns null):
+- **5b-morph-3 — Morph-pair name mismatches.** Adjacent slides must share at least 2 `!!`-prefixed names exactly. Proof (note: children live at `.data.results[0].children[]` — bare `.data.children[]` returns null):
 
   ```bash
   for N in 1 2 3 4 5; do
@@ -409,9 +409,9 @@ Run `officecli view "$FILE" html` and Read the returned HTML path. For every sli
   done
   ```
 
-  Visually compare sequential blocks â€” shared `!!` names between N and N+1 are the morph pairs. Zero overlap = the pair is a plain fade.
+  Visually compare sequential blocks — shared `!!` names between N and N+1 are the morph pairs. Zero overlap = the pair is a plain fade.
 
-- **5b-morph-4 â€” `#sN-*` lingering on slide N+1 (ghost leak).** Per-slide content MUST be ghosted (`x=36cm`) on the NEXT slide. Loop + filter per Nâ‰¥2:
+- **5b-morph-4 — `#sN-*` lingering on slide N+1 (ghost leak).** Per-slide content MUST be ghosted (`x=36cm`) on the NEXT slide. Loop + filter per N≥2:
   ```bash
   NSLIDES=$(officecli query "$FILE" slide --json | jq '.data.results | length')
   for N in $(seq 2 $NSLIDES); do
@@ -431,7 +431,7 @@ Run `officecli view "$FILE" html` and Read the returned HTML path. For every sli
 
 **Morph renders in:** PowerPoint 365 (Windows/Mac), Keynote, WPS, PowerPoint Online.
 
-**Morph does NOT render in:** LibreOffice Impress (renders static, sometimes as fade), Google Slides web viewer (loses interpolation), most HTML / SVG viewers, `officecli view html` (structural only â€” morph is runtime). This is `[RENDERER-BUG]`, not a skill defect. Tell the user explicitly: "Open in PowerPoint 365 / Keynote / WPS to see the morph motion; other viewers will show static or plain fade."
+**Morph does NOT render in:** LibreOffice Impress (renders static, sometimes as fade), Google Slides web viewer (loses interpolation), most HTML / SVG viewers, `officecli view html` (structural only — morph is runtime). This is `[RENDERER-BUG]`, not a skill defect. Tell the user explicitly: "Open in PowerPoint 365 / Keynote / WPS to see the morph motion; other viewers will show static or plain fade."
 
 Static screenshots from any renderer **cannot verify morph motion** (the motion only exists at runtime). Use Gate 5b queries above to prove pair correctness; use a live viewer to prove motion quality.
 
@@ -445,10 +445,10 @@ When building a multi-slide morph deck:
 
 1. **Slide N: Introduce `!!actor-ring` (visible at x=0cm)**
 2. **Slide N+1: Add new content. Before finishing, ghost `!!actor-ring` to `x=36cm`.**
-3. **Slide N+2: Add more content. Re-ghost `!!actor-ring` to `x=36cm` again.** (Not optional â€” even though it was already off-screen, each slide is a fresh canvas.)
+3. **Slide N+2: Add more content. Re-ghost `!!actor-ring` to `x=36cm` again.** (Not optional — even though it was already off-screen, each slide is a fresh canvas.)
 4. **Slide N+3: If `!!actor-ring` should be visible again, move it back to x=0cm or its new position.**
 
-**Why:** Each slide's shape list is independent. Moving a shape off-canvas on slide N does NOT carry over to slide N+1 â€” if you forget to re-ghost it, it will re-appear at its original position on N+1.
+**Why:** Each slide's shape list is independent. Moving a shape off-canvas on slide N does NOT carry over to slide N+1 — if you forget to re-ghost it, it will re-appear at its original position on N+1.
 
 ### Workflow Pattern (Bash)
 
@@ -474,53 +474,53 @@ done
 
 ### Detection: Ghost Count Gate
 
-`morph-helpers.py final-check` counts all shapes at `x â‰¥ 34cm`. If count > 50, it prints:
+`morph-helpers.py final-check` counts all shapes at `x ≥ 34cm`. If count > 50, it prints:
 
 ```
-REJECT: Found 135 accumulated ghosts â€” likely M-2 ghost accumulation.
+REJECT: Found 135 accumulated ghosts — likely M-2 ghost accumulation.
 Run: officecli query deck.pptx 'shape[x>=34cm]' --json | jq '.data.results | length'
-Expected â‰¤ 50 (roughly 4â€“5 active actors Ã— 10â€“12 slides).
+Expected ≤ 50 (roughly 4–5 active actors × 10–12 slides).
 ```
 
 **Fix:** Review the build log, ensure every slide re-ghosts all actors that should not appear in it. Re-run final-check. If still > 50, use `morph-helpers.py clean-accumulation deck.pptx` (see reference section).
 
 ## Common Morph Pitfalls (design + workflow traps)
 
-Base pptx pitfalls (shell quoting, zsh `[N]` globbing, hex `#` prefix, `\n` in prop text) â†’ see pptx v2 Â§Common Pitfalls. These are the morph-specific traps:
+Base pptx pitfalls (shell quoting, zsh `[N]` globbing, hex `#` prefix, `\n` in prop text) → see pptx v2 §Common Pitfalls. These are the morph-specific traps:
 
 | Pitfall                                                                          | Correct approach                                                                                                                                                                                                                                                                                                                                                                                               |
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `!!scene-card` and `!!actor-card` in the same deck                               | Names must be unique across prefixes. Rename: `!!scene-card-bg` vs `!!actor-card-content`                                                                                                                                                                                                                                                                                                                      |
-| Renaming shapes mid-build after some slides are already done                     | Ghost accumulation bug waiting to happen. Stop, redraw the Â§Morph Pair Planning table, rerun affected slides                                                                                                                                                                                                                                                                                                  |
+| Renaming shapes mid-build after some slides are already done                     | Ghost accumulation bug waiting to happen. Stop, redraw the §Morph Pair Planning table, rerun affected slides                                                                                                                                                                                                                                                                                                  |
 | Placing `!!actor-*` into the content core without planning an exit               | Every `!!actor-*` needs a ghost slide. Plan it in the pair table BEFORE coding                                                                                                                                                                                                                                                                                                                                 |
-| **Ghost accumulation (M-2): forgetting to re-ghost `!!actor-*` on later slides** | **CRITICAL:** When you add new content to slide N+1, ALL `!!actor-*` from slide N that should not be visible must be moved to `x=36cm` again. Do NOT assume they stay off-screen once ghosted â€” each slide is independent. Build pattern: `for each new slide: add content shapes â†’ then loop: set each active !!actor-* to x=36cm`. `morph-helpers.py final-check` will REJECT if ghost count exceeds 50. |
+| **Ghost accumulation (M-2): forgetting to re-ghost `!!actor-*` on later slides** | **CRITICAL:** When you add new content to slide N+1, ALL `!!actor-*` from slide N that should not be visible must be moved to `x=36cm` again. Do NOT assume they stay off-screen once ghosted — each slide is independent. Build pattern: `for each new slide: add content shapes → then loop: set each active !!actor-* to x=36cm`. `morph-helpers.py final-check` will REJECT if ghost count exceeds 50. |
 | Forgetting `transition=morph` on a slide                                         | Silent fade. Gate 5b-morph-2 (no motion) catches it; fix via `set /slide[N] --prop transition=morph`                                                                                                                                                                                                                                                                                                           |
-| Assuming `@name=` paths break on a morph slide                                   | They do not â€” `@name=` still resolves after `transition=morph` (M-1); only the _readback_ name gains a `!!` prefix                                                                                                                                                                                                                                                                                           |
-| Adjacent slides visually identical                                               | Morph has nothing to interpolate â€” collapses to plain fade. Apply Â§Scene-actor spatial rule and move â‰¥ 3 shapes by â‰¥ 5cm / â‰¥ 15Â°                                                                                                                                                                                                                                                                     |
-| Trying to stagger 2 shapes via per-shape timing                                  | Not supported â€” split the pair into two transitions with an intermediate keyframe slide                                                                                                                                                                                                                                                                                                                      |
+| Assuming `@name=` paths break on a morph slide                                   | They do not — `@name=` still resolves after `transition=morph` (M-1); only the _readback_ name gains a `!!` prefix                                                                                                                                                                                                                                                                                           |
+| Adjacent slides visually identical                                               | Morph has nothing to interpolate — collapses to plain fade. Apply §Scene-actor spatial rule and move ≥ 3 shapes by ≥ 5cm / ≥ 15°                                                                                                                                                                                                                                                                     |
+| Trying to stagger 2 shapes via per-shape timing                                  | Not supported — split the pair into two transitions with an intermediate keyframe slide                                                                                                                                                                                                                                                                                                                      |
 | Testing morph motion in LibreOffice or a browser                                 | `[RENDERER-BUG]`, not skill defect. Test in PowerPoint 365 / Keynote / WPS                                                                                                                                                                                                                                                                                                                                     |
-| Deleting a `!!` shape on exit instead of ghosting it                             | Deletion breaks morph pairing â€” the shape vanishes without animation. Always ghost to `x=36cm`                                                                                                                                                                                                                                                                                                               |
-| Writing `--prop text="$9/mo"` with double quotes                                 | Shell eats `$9` as empty variable â†’ text stored as `/mo` or stray `.`. Use single quotes: `--prop text='$9/mo'`. Gate 2 morph addendum greps this leak.                                                                                                                                                                                                                                                      |
+| Deleting a `!!` shape on exit instead of ghosting it                             | Deletion breaks morph pairing — the shape vanishes without animation. Always ghost to `x=36cm`                                                                                                                                                                                                                                                                                                               |
+| Writing `--prop text="$9/mo"` with double quotes                                 | Shell eats `$9` as empty variable → text stored as `/mo` or stray `.`. Use single quotes: `--prop text='$9/mo'`. Gate 2 morph addendum greps this leak.                                                                                                                                                                                                                                                      |
 | Using `<a:br/>` literal inside `--prop text='line1<a:br/>line2'`                 | Stored as 7 literal characters, not a line break. Use `officecli add "/slide[N]/shape[@id=K]" --type paragraph` once per line (M-6).                                                                                                                                                                                                                                                                           |
-| Using `shape[name^=!!actor-]` selector                                           | `officecli query` has no `^=` operator â€” returns `invalid_selector`. Use `get /slide[N] --depth 1 --json \| jq '.data.results[0].children[]? \| select(.format.name \| startswith("!!actor-"))'`.                                                                                                                                                                                                            |
-| Running `validate` while resident mode is open                                   | Pptx v2 inherits this trap â€” `officecli close "$FILE"` BEFORE `validate`                                                                                                                                                                                                                                                                                                                                     |
+| Using `shape[name^=!!actor-]` selector                                           | `officecli query` has no `^=` operator — returns `invalid_selector`. Use `get /slide[N] --depth 1 --json \| jq '.data.results[0].children[]? \| select(.format.name \| startswith("!!actor-"))'`.                                                                                                                                                                                                            |
+| Running `validate` while resident mode is open                                   | Pptx v2 inherits this trap — `officecli close "$FILE"` BEFORE `validate`                                                                                                                                                                                                                                                                                                                                     |
 
 ## Known Issues & Pitfalls
 
-Base pptx bugs C-P-1..7 (hyperlink rPr, chart ChartShapeProperties warning, animation duration readback, animation remove, connector enum, connector `@name=`, chart-color renderer normalization) all apply. **â†’ see pptx v2 Â§Known Issues C-P-1..7 for workarounds.**
+Base pptx bugs C-P-1..7 (hyperlink rPr, chart ChartShapeProperties warning, animation duration readback, animation remove, connector enum, connector `@name=`, chart-color renderer normalization) all apply. **→ see pptx v2 §Known Issues C-P-1..7 for workarounds.**
 
 **Morph-specific (M-1..5):**
 
 | #            | Symptom                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Workaround                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **M-1**      | After `officecli set '/slide[N]' --prop transition=morph`, every shape on that slide has `!!` auto-prepended to its name (`#s1-title` â†’ `!!#s1-title`). The readback name is the prefixed form. **Selector filter caveat:** after auto-prefix, `!!#sN-caption` coexists alongside `!!actor-*` â€” filtering "scene actors" in `jq` with `startswith("!!")` produces false matches on auto-prefixed content. Always filter with `startswith("!!actor-")` or `startswith("!!scene-")`, never bare `startswith("!!")`. | `@name=` path selectors **still resolve** â€” `/slide[N]/shape[@name=#s1-title]` returns the shape (matching is suffix/prefix-tolerant), so no path rewrite is needed. When you need the prefixed name in a jq filter, account for the leading `!!`.                                                                                                                                                      |
-| **M-2 ðŸš¨** | **Ghost accumulation â€” `!!actor-*` introduced on slide 3 stays visible on slides 4, 5, 6 unless EXPLICITLY ghosted every page.** `final-check` helper detects this and rejects if ghost count > 50.                                                                                                                                                                                                                                                                                                                 | **MANDATORY per-slide rule:** After you add new content to a slide, immediately set ALL active `!!actor-*` from previous slides to `x=36cm` (or explicitly position them visible if they belong in the current context). Example: `officecli set /slide[4]/shape[@name=!!actor-ring] --prop x=36cm`. Run after EVERY slide addition, not just at the end. See Â§Ghost Discipline & Actor Lifecycle below. |
-| **M-3**      | Section-transition boundary â€” on the first slide of a new topic section, previous-section `!!actor-*` shapes visibly linger. No command errors; only visual clutter.                                                                                                                                                                                                                                                                                                                                                | On every section-start slide, explicitly ghost ALL `!!actor-*` from the previous section to `x=36cm`. Scene shapes (`!!scene-*`) stay.                                                                                                                                                                                                                                                                    |
-| **M-4**      | Agents sometimes invent `morph.duration=` / `transition.delay=` as independent props â€” they are rejected as UNSUPPORTED.                                                                                                                                                                                                                                                                                                                                                                                            | Use the combined shorthand on the `transition` prop: `transition=morph-slow` / `-fast`, or `transition=morph-<DUR_MS>` (e.g. `transition=morph-1500`). Both round-trip on readback (`transitionSpeed=slow`, `transitionDuration=1500`). Only beyond what the shorthand exposes (fine control of the raw XML), fall back to `raw-set` on `<p:transition>` â€” see M-4 example block below.                 |
-| **M-5**      | `[RENDERER-BUG]` LibreOffice / Google Slides web viewer render morph slides as plain fade (no interpolation).                                                                                                                                                                                                                                                                                                                                                                                                         | Test in PowerPoint 365 / Keynote / WPS. Not a skill defect â€” do not chase.                                                                                                                                                                                                                                                                                                                              |
-| **M-6**      | `<a:br/>` written inside `--prop text='line1<a:br/>line2'` is stored as the literal 7-character string, NOT interpreted as a line break. Audience sees `line1<a:br/>line2` rendered verbatim.                                                                                                                                                                                                                                                                                                                         | For multi-line bullets / captions, add one paragraph per line: `officecli add "/slide[N]/shape[@id=K]" --type paragraph --prop text='line1'` then repeat with `text='line2'`. See pptx v2 Â§Shell escape for the real-newline workflow.                                                                                                                                                                   |
+| **M-1**      | After `officecli set '/slide[N]' --prop transition=morph`, every shape on that slide has `!!` auto-prepended to its name (`#s1-title` → `!!#s1-title`). The readback name is the prefixed form. **Selector filter caveat:** after auto-prefix, `!!#sN-caption` coexists alongside `!!actor-*` — filtering "scene actors" in `jq` with `startswith("!!")` produces false matches on auto-prefixed content. Always filter with `startswith("!!actor-")` or `startswith("!!scene-")`, never bare `startswith("!!")`. | `@name=` path selectors **still resolve** — `/slide[N]/shape[@name=#s1-title]` returns the shape (matching is suffix/prefix-tolerant), so no path rewrite is needed. When you need the prefixed name in a jq filter, account for the leading `!!`.                                                                                                                                                      |
+| **M-2 🚨** | **Ghost accumulation — `!!actor-*` introduced on slide 3 stays visible on slides 4, 5, 6 unless EXPLICITLY ghosted every page.** `final-check` helper detects this and rejects if ghost count > 50.                                                                                                                                                                                                                                                                                                                 | **MANDATORY per-slide rule:** After you add new content to a slide, immediately set ALL active `!!actor-*` from previous slides to `x=36cm` (or explicitly position them visible if they belong in the current context). Example: `officecli set /slide[4]/shape[@name=!!actor-ring] --prop x=36cm`. Run after EVERY slide addition, not just at the end. See §Ghost Discipline & Actor Lifecycle below. |
+| **M-3**      | Section-transition boundary — on the first slide of a new topic section, previous-section `!!actor-*` shapes visibly linger. No command errors; only visual clutter.                                                                                                                                                                                                                                                                                                                                                | On every section-start slide, explicitly ghost ALL `!!actor-*` from the previous section to `x=36cm`. Scene shapes (`!!scene-*`) stay.                                                                                                                                                                                                                                                                    |
+| **M-4**      | Agents sometimes invent `morph.duration=` / `transition.delay=` as independent props — they are rejected as UNSUPPORTED.                                                                                                                                                                                                                                                                                                                                                                                            | Use the combined shorthand on the `transition` prop: `transition=morph-slow` / `-fast`, or `transition=morph-<DUR_MS>` (e.g. `transition=morph-1500`). Both round-trip on readback (`transitionSpeed=slow`, `transitionDuration=1500`). Only beyond what the shorthand exposes (fine control of the raw XML), fall back to `raw-set` on `<p:transition>` — see M-4 example block below.                 |
+| **M-5**      | `[RENDERER-BUG]` LibreOffice / Google Slides web viewer render morph slides as plain fade (no interpolation).                                                                                                                                                                                                                                                                                                                                                                                                         | Test in PowerPoint 365 / Keynote / WPS. Not a skill defect — do not chase.                                                                                                                                                                                                                                                                                                                              |
+| **M-6**      | `<a:br/>` written inside `--prop text='line1<a:br/>line2'` is stored as the literal 7-character string, NOT interpreted as a line break. Audience sees `line1<a:br/>line2` rendered verbatim.                                                                                                                                                                                                                                                                                                                         | For multi-line bullets / captions, add one paragraph per line: `officecli add "/slide[N]/shape[@id=K]" --type paragraph --prop text='line1'` then repeat with `text='line2'`. See pptx v2 §Shell escape for the real-newline workflow.                                                                                                                                                                   |
 
-**M-4 example â€” slow down all morph transitions, raw-set fallback** (prefer `transition=morph-slow`; use this only for control beyond the shorthand). Note `//p:transition` matches both `mc:Choice` and `mc:Fallback` on a morph slide, yielding `2 element(s) affected`:
+**M-4 example — slow down all morph transitions, raw-set fallback** (prefer `transition=morph-slow`; use this only for control beyond the shorthand). Note `//p:transition` matches both `mc:Choice` and `mc:Fallback` on a morph slide, yielding `2 element(s) affected`:
 
 ```bash
 # Per-slide: add spd="slow" to every transition element on slide N (2 XML hits per morph slide)
@@ -536,29 +536,29 @@ Readback: `officecli query "$FILE" slide --json | jq '.data.results[].format | s
 
 Every morph deck ships with three artifacts, each as a standalone file:
 
-1. `<topic>.pptx` â€” the deck, closed + `officecli validate` clean (Delivery Gate 1 OK).
-2. `build.sh` or `build.py` â€” the re-runnable script (bash for shell-native builds; Python for multi-slide arcs using `morph-helpers.py`). Must recreate the deck from a fresh `officecli create` call.
-3. `brief.md` â€” **standalone file, NOT embedded in anything else.** Contains:
+1. `<topic>.pptx` — the deck, closed + `officecli validate` clean (Delivery Gate 1 OK).
+2. `build.sh` or `build.py` — the re-runnable script (bash for shell-native builds; Python for multi-slide arcs using `morph-helpers.py`). Must recreate the deck from a fresh `officecli create` call.
+3. `brief.md` — **standalone file, NOT embedded in anything else.** Contains:
    - Section 1: topic / audience / purpose / narrative / style direction (1 named style from `references/styles/INDEX.md`)
    - Section 2: slide-by-slide outline (page type + one-sentence argument per slide)
-   - Section 3: Â§Morph Pair Planning table (Pair / Slide A / Slide B / Actors / Ghosts) â€” the design record the reviewer needs to audit choreography
+   - Section 3: §Morph Pair Planning table (Pair / Slide A / Slide B / Actors / Ghosts) — the design record the reviewer needs to audit choreography
 
 **Pre-deliver reminder to the user (verbatim-safe wording):**
 
-- "The deck is ready with morph transitions. Open it in PowerPoint 365 / Keynote / WPS to see the motion â€” LibreOffice and web viewers render static."
-- "While the build script is running, the `.pptx` may be rewritten several times. If you want to preview progress, use `officecli watch "$FILE"` and open the live preview in Open Lecturer â€” do NOT click 'Open with system app' during the build, or you'll hit a file lock."
+- "The deck is ready with morph transitions. Open it in PowerPoint 365 / Keynote / WPS to see the motion — LibreOffice and web viewers render static."
+- "While the build script is running, the `.pptx` may be rewritten several times. If you want to preview progress, use `officecli watch "$FILE"` and open the live preview in Open Lecturer — do NOT click 'Open with system app' during the build, or you'll hit a file lock."
 
 ## Adjustments after creation
 
-Standard adjustments table â†’ see pptx v2 Â§Common Pitfalls / `swap` / `move` / `remove` / `set`. Morph caveat: **after any `swap` or `move` that reorders morph-paired slides, re-verify the adjacency of shared `!!` names.** Run Gate 5b-morph-3 query above on the affected pairs â€” if the swap broke a pair, either rename shapes or re-choreograph the transition.
+Standard adjustments table → see pptx v2 §Common Pitfalls / `swap` / `move` / `remove` / `set`. Morph caveat: **after any `swap` or `move` that reorders morph-paired slides, re-verify the adjacency of shared `!!` names.** Run Gate 5b-morph-3 query above on the affected pairs — if the swap broke a pair, either rename shapes or re-choreograph the transition.
 
-**Final sanity check before delivery.** Run the full Delivery Gate (1 through 5b-morph-1..4), open the `.pptx` in PowerPoint 365 / Keynote / WPS, watch one full slide-to-slide morph to confirm motion is visible. If any Gate prints REJECT, fix and re-run â€” never deliver with a known-open gate.
+**Final sanity check before delivery.** Run the full Delivery Gate (1 through 5b-morph-1..4), open the `.pptx` in PowerPoint 365 / Keynote / WPS, watch one full slide-to-slide morph to confirm motion is visible. If any Gate prints REJECT, fix and re-run — never deliver with a known-open gate.
 
 ## References
 
-- `references/decision-rules.md` â€” Pyramid Principle, SCQA, page-type menu, `brief.md` schema. Read during Â§Morph Pair Planning to decide narrative arc before writing commands.
-- `references/pptx-design.md` â€” residual design notes (Scene Actors mechanics, page-type table, choreography patterns). Canvas / fonts / colors live in pptx v2 â€” this file covers only the morph-unique material.
-- `scripts/morph-helpers.py` â€” Cross-platform (Mac / Windows / Linux) Python helpers for clone + ghost + verify + final-check. Import as a library or call via CLI args. Preferred for 5+ slide arcs.
-- `scripts/morph-helpers.sh` â€” Bash equivalent. Pick one per project; do not mix.
-- `references/styles/INDEX.md` â€” 52-style visual library, grouped by palette (dark / light / warm / vivid / bw / mixed) and mood. Lookup workflow in Â§Style library lookup workflow above.
-- `skills/officecli-pptx/SKILL.md` â€” base pptx v2 rules (visual floor, grid, canonical palettes, chart-choice, connector canon, Delivery Gate 1â€“5a, Known Issues C-P-1..7, Shell escape 3-layer).
+- `references/decision-rules.md` — Pyramid Principle, SCQA, page-type menu, `brief.md` schema. Read during §Morph Pair Planning to decide narrative arc before writing commands.
+- `references/pptx-design.md` — residual design notes (Scene Actors mechanics, page-type table, choreography patterns). Canvas / fonts / colors live in pptx v2 — this file covers only the morph-unique material.
+- `scripts/morph-helpers.py` — Cross-platform (Mac / Windows / Linux) Python helpers for clone + ghost + verify + final-check. Import as a library or call via CLI args. Preferred for 5+ slide arcs.
+- `scripts/morph-helpers.sh` — Bash equivalent. Pick one per project; do not mix.
+- `references/styles/INDEX.md` — 52-style visual library, grouped by palette (dark / light / warm / vivid / bw / mixed) and mood. Lookup workflow in §Style library lookup workflow above.
+- `skills/officecli-pptx/SKILL.md` — base pptx v2 rules (visual floor, grid, canonical palettes, chart-choice, connector canon, Delivery Gate 1–5a, Known Issues C-P-1..7, Shell escape 3-layer).

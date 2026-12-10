@@ -1,6 +1,6 @@
 ---
 name: reference-management
-description: Mengaudit konsistensi citation dan bibliography serta provenance tanpa membuat referensi.
+description: Mengaudit konsistensi citation dan bibliography serta provenance tanpa membuat referensi. Gunakan saat tugas melibatkan reference management.
 ---
 
 ## Standar mutu lintas skill
@@ -9,7 +9,7 @@ Gunakan panduan khusus skill ini sebagai prosedur inti dan [standar mutu akademi
 
 ## Purpose
 
-Membantu audit citation-textâ†”reference-list dan metadata BibTeX yang diberikan.
+Membantu audit citation-text↔reference-list dan metadata BibTeX yang diberikan.
 
 ## When to use
 

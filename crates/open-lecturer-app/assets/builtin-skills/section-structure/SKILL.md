@@ -1,6 +1,6 @@
 ---
 name: section-structure
-description: Merancang urutan dan fungsi bagian tulisan akademik sesuai genre dan tujuan.
+description: Merancang urutan dan fungsi bagian tulisan akademik sesuai genre dan tujuan. Gunakan saat tugas melibatkan section structure.
 ---
 
 ## Standar mutu lintas skill

@@ -1,6 +1,6 @@
 ---
 name: evidence-synthesis
-description: Menautkan klaim laporan pada evidence yang tersedia dan menandai kekosongan tanpa mengarang.
+description: Menautkan klaim laporan pada evidence yang tersedia dan menandai kekosongan tanpa mengarang. Gunakan saat tugas melibatkan evidence synthesis.
 ---
 
 ## Standar mutu lintas skill
@@ -9,7 +9,7 @@ Gunakan panduan khusus skill ini sebagai prosedur inti dan [standar mutu akademi
 
 ## Purpose
 
-Membangun jejak claimâ†’evidence yang mudah diperiksa.
+Membangun jejak claim→evidence yang mudah diperiksa.
 
 ## When to use
 

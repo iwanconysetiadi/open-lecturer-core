@@ -1,6 +1,6 @@
 ---
 name: data-validation
-description: Menilai apakah struktur dan nilai data sesuai permintaan analisis serta memberi status validasi yang dapat ditelusuri.
+description: Menilai apakah struktur dan nilai data sesuai permintaan analisis serta memberi status validasi yang dapat ditelusuri. Gunakan saat tugas melibatkan data validation.
 ---
 
 ## Standar mutu lintas skill

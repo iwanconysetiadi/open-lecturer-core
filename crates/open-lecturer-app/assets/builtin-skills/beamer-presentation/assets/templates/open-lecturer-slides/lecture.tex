@@ -1,0 +1,28 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\definecolor{aksen}{HTML}{00796B}
+\definecolor{aksendua}{HTML}{0A4FD0}
+\input{gaya}\input{identitas}
+\begin{document}
+\halamanjudul{PERTEMUAN 5}{Pencarian\\biner.}{Menemukan data dengan membagi dua ruang pencarian.}
+\begin{frame}[plain]\begin{kanvas}
+  \kepala{CARA KERJA}{Setiap langkah, buang separuh.}
+  \foreach \i/\v in {0/3,1/8,2/12,3/19,4/27,5/31,6/44}{
+    \kotak{12+\i*19.8}{40}{29+\i*19.8}{58}
+    \node[anchor=center] at (20.5+\i*19.8,49) {\huruf{16}{18}\bfseries \v};}
+  \kotakwarna{91.2}{40}{108.2}{58}
+  \node[anchor=center,text=white] at (99.7,49) {\huruf{16}{18}\bfseries 27};
+  \node[text width=136mm] at (12,32) {\huruf{11}{16}Cari \textbf{27}. Nilai tengah 19 lebih kecil, jadi separuh kiri dibuang.\\Nilai tengah sisanya adalah 31, lebih besar dari 27. Tersisa satu data: \textbf{27}.};
+  \kaki{Contoh 5.1. Data harus sudah terurut.}
+\end{kanvas}\end{frame}
+\begin{frame}[plain]\begin{kanvas}
+  \kepala{EFISIENSI}{Seribu data. Sebelas langkah.}
+  \kotakwarna{12}{14}{66}{60}
+  \node[text=white] at (18,52) {\huruf{54}{56}\bfseries 11};
+  \node[text=white,text width=42mm] at (18,28) {\huruf{10}{13}pemeriksaan paling banyak untuk 1.024 data.};
+  \kotak{70}{14}{148}{60}
+  \node[text=aksen] at (76,53) {\huruf{9}{11}\bfseries Teorema 5.1};
+  \node[text width=66mm] at (76,45) {\huruf{10}{14}Untuk $n \ge 1$ data terurut, jumlah pemeriksaan terburuk adalah};
+  \node[anchor=center] at (109,24) {\huruf{18}{22}$\lfloor \log_2 n \rfloor + 1$};
+  \kaki{Algoritma dan Struktur Data}
+\end{kanvas}\end{frame}
+\end{document}

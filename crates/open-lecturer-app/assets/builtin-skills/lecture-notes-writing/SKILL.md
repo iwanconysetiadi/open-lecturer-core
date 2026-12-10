@@ -1,6 +1,6 @@
 ---
 name: lecture-notes-writing
-description: Menulis lecture notes yang ringkas dan praktis untuk dosen/peserta kuliah.
+description: Menulis lecture notes yang ringkas dan praktis untuk dosen/peserta kuliah. Gunakan saat tugas melibatkan lecture notes writing.
 ---
 
 ## Standar mutu lintas skill

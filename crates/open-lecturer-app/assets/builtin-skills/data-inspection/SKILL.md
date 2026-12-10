@@ -1,6 +1,6 @@
 ---
 name: data-inspection
-description: Memeriksa struktur dan pola data tanpa mengubah atau membersihkan data mentah.
+description: Memeriksa struktur dan pola data tanpa mengubah atau membersihkan data mentah. Gunakan saat tugas melibatkan data inspection.
 ---
 
 ## Standar mutu lintas skill

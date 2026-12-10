@@ -1,6 +1,6 @@
 ---
 name: result-interpretation
-description: Memisahkan observasi, hasil statistik/model, interpretasi, dan kesimpulan ilmiah.
+description: Memisahkan observasi, hasil statistik/model, interpretasi, dan kesimpulan ilmiah. Gunakan saat tugas melibatkan result interpretation.
 ---
 
 ## Standar mutu lintas skill

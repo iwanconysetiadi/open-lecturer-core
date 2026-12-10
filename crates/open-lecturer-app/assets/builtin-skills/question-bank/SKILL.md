@@ -1,6 +1,6 @@
 ---
 name: question-bank
-description: Membuat dan memelihara bank soal terstruktur tanpa database.
+description: Membuat dan memelihara bank soal terstruktur tanpa database. Gunakan saat tugas melibatkan question bank.
 ---
 
 ## Standar mutu lintas skill

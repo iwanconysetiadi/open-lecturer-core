@@ -1,6 +1,6 @@
 ---
 name: hypothesis-design
-description: Merumuskan hipotesis atau prediksi yang dapat diuji dan membedakannya dari asumsi serta pertanyaan eksploratif.
+description: Merumuskan hipotesis atau prediksi yang dapat diuji dan membedakannya dari asumsi serta pertanyaan eksploratif. Gunakan saat tugas melibatkan hypothesis design.
 ---
 
 ## Standar mutu lintas skill

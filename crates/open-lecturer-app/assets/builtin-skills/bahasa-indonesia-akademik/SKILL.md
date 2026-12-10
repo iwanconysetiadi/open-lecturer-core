@@ -1,6 +1,6 @@
 ---
 name: bahasa-indonesia-akademik
-description: Menulis dan menyunting bahasa Indonesia akademik yang lugas, jernih, dan setara profesor.
+description: Menulis dan menyunting bahasa Indonesia akademik yang lugas, jernih, dan setara profesor. Gunakan saat tugas melibatkan bahasa indonesia akademik.
 ---
 
 ## Tujuan

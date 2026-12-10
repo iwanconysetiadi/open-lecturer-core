@@ -1,0 +1,24 @@
+\section{Introduction}
+State the problem, the research gap, and your contributions. Cite sources like this \cite{contoh}.
+
+\section{Method}
+The error is measured with the root mean square error,
+\begin{equation}
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2},
+\end{equation}
+where $y_i$ is the observed value, $\hat{y}_i$ the prediction, and $n$ the test size.
+
+\section{Results and Discussion}
+Table~\ref{tab:error} compares both models. All numbers are illustrative.
+\begin{table}[pos=h]
+\caption{Error comparison (illustrative)}\label{tab:error}
+\centering
+\begin{tabular}{lcc}
+\toprule Model & RMSE & MAE\\ \midrule
+Baseline & 0.182 & 0.141\\
+Proposed & 0.097 & 0.076\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Answer the research aim, note limitations, and suggest future work.

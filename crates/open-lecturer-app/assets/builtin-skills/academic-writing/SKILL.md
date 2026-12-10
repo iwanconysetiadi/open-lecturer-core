@@ -1,6 +1,6 @@
 ---
 name: academic-writing
-description: Mengarahkan revisi tulisan akademik ke skill sempit tanpa mengubah kekuatan klaim.
+description: Mengarahkan revisi tulisan akademik ke skill sempit tanpa mengubah kekuatan klaim. Gunakan saat tugas melibatkan academic writing.
 ---
 
 ## Standar mutu lintas skill
@@ -29,3 +29,7 @@ Untuk perubahan terarah, tampilkan bagian revisi dan catatan singkat tentang per
 ## Batas dan hasil
 
 Jika tujuan, audiens, atau perubahan yang diminta belum jelas dan berpengaruh pada substansi, minta klarifikasi terbatas. Hasilkan diagnosis/revisi yang diminta, tandai klaim atau sumber yang belum didukung, dan jangan mengubah seluruh dokumen ketika masalahnya lokal.
+
+## Skill tambahan untuk naskah jurnal
+
+`journal-submission-pack` (cover letter/checklist), `academic-integrity-check` (authorship, COI, AI), `q1-scopus-paper-review` (verifikasi venue), `paper-reading` (bukti dari PDF), `limitation-analysis`, `result-interpretation`. Pilih satu yang sesuai; jangan menambahkan semuanya sekaligus.

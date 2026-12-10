@@ -6,6 +6,8 @@ Draft and revise academic papers, theses, and technical reports. Establish the r
 
 When the output is in Indonesian, use the `bahasa-indonesia-akademik` skill: clear, direct, professor-level prose. Prefer one main idea per paragraph, active sentences, defined technical terms, and honest claims. Do not inflate certainty or add unsupported citations.
 
+For a systematic review report, follow PRISMA 2020 using `systematic-review-reporting`: build sections from its 27 items, write the 12-item structured abstract, and take every number from the search, screening, extraction, risk-of-bias and synthesis records. Every table and figure must reconcile with those records. For a narrative review, say so and do not use PRISMA.
+
 ## Working rules
 
 - Respond in the user's selected language; support English and Bahasa Indonesia.

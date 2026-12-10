@@ -1,6 +1,6 @@
 ---
 name: textbook-scientific-writing
-description: Menulis dan menyunting penjelasan ilmiah buku ajar yang akurat, bertahap, dan mudah dipelajari.
+description: Menulis dan menyunting penjelasan ilmiah buku ajar yang akurat, bertahap, dan mudah dipelajari. Gunakan saat tugas melibatkan textbook scientific writing.
 ---
 
 ## Standar mutu lintas skill
@@ -37,7 +37,7 @@ Gunakan ketelitian akademisi senior sebagai standar kerja, bukan klaim kredensia
 - Tafsirkan simbol dan persamaan dalam kalimat: apa maknanya, bagaimana variabel berhubungan, serta kapan bentuk itu berlaku. Persamaan tidak menggantikan penjelasan.
 - Setelah contoh atau analogi, nyatakan kaitannya dengan konsep dan batas generalisasinya. Intuisi membantu membangun pemahaman; ia bukan pengganti bukti.
 - Pertahankan kompleksitas yang memang melekat pada materi. Untuk konsep sulit, beri orientasi singkat, penjelasan bertahap, kemudian rumusan formal; jangan menyederhanakan hingga mengubah klaim.
-- Hindari frasa hampa seperti â€œjelas bahwaâ€ atau â€œtentu sajaâ€ ketika langkahnya belum ditunjukkan, serta klaim penguat yang tidak didukung.
+- Hindari frasa hampa seperti “jelas bahwa” atau “tentu saja” ketika langkahnya belum ditunjukkan, serta klaim penguat yang tidak didukung.
 
 ## Pemeriksaan mutu
 
@@ -52,7 +52,7 @@ Gunakan ketelitian akademisi senior sebagai standar kerja, bukan klaim kredensia
 
 ### Gambar dan tabel
 
-- Rujuk setiap gambar/tabel di dalam narasi dengan nomor/label yang stabil dan tepat; jelaskan pesan yang relevan. Hindari rujukan berdasarkan posisi seperti â€œdi bawahâ€. Pastikan tidak ada elemen bernomor yang yatim atau rujukan yang rusak.
+- Rujuk setiap gambar/tabel di dalam narasi dengan nomor/label yang stabil dan tepat; jelaskan pesan yang relevan. Hindari rujukan berdasarkan posisi seperti “di bawah”. Pastikan tidak ada elemen bernomor yang yatim atau rujukan yang rusak.
 - Caption/judul cukup jelas untuk membantu pembaca memahami isi; definisikan simbol, panel, singkatan, unit, skala, dan legenda yang belum jelas. Tabel memakai header dan satuan yang eksplisit serta catatan untuk pengecualian/definisi penting.
 - Cocokkan klaim narasi dengan isi visual; jangan menyimpulkan tren atau hubungan yang tidak ditunjukkan. Pertahankan sumber, atribusi, lisensi, dan makna visual.
 - Ikuti aturan proyek untuk gambar eksternal: lisensi dan atribusi harus diverifikasi, bukti lisensi disimpan dalam `figures/`, dan kredit dicantumkan. Bila belum, tandai `[REFERENSI DIPERLUKAN]` dan jangan perlakukan gambar sebagai aset siap pakai.

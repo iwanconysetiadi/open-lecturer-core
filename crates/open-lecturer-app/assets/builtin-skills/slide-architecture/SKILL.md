@@ -1,6 +1,6 @@
 ---
 name: slide-architecture
-description: Merancang alur pedagogis, peta slide, dan rencana visual untuk presentasi akademik sebelum deck dibuat.
+description: Merancang alur pedagogis, peta slide, dan rencana visual untuk presentasi akademik sebelum deck dibuat. Gunakan saat tugas melibatkan slide architecture.
 ---
 
 ## Standar mutu lintas skill

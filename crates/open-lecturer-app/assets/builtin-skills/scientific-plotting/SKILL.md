@@ -1,6 +1,6 @@
 ---
 name: scientific-plotting
-description: Plan, analyze, and produce reproducible scientific plots from supplied data, with appropriate statistics, uncertainty, and publication-ready export guidance.
+description: Plan, analyze, and produce reproducible scientific plots from supplied data, with appropriate statistics, uncertainty, and publication-ready export guidance. Gunakan saat tugas melibatkan scientific plotting.
 ---
 
 # Scientific plotting

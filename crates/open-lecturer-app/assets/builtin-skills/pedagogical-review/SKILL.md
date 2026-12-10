@@ -1,6 +1,6 @@
 ---
 name: pedagogical-review
-description: Meninjau bahan ajar dari sisi alignment, urutan, beban kognitif, dan audiens.
+description: Meninjau bahan ajar dari sisi alignment, urutan, beban kognitif, dan audiens. Gunakan saat tugas melibatkan pedagogical review.
 ---
 
 ## Standar mutu lintas skill

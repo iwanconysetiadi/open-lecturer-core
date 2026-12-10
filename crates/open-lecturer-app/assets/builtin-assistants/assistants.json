@@ -35,7 +35,8 @@
         "revision",
         "reference-management",
         "scientific-validation",
-        "textbook-scientific-writing"
+        "textbook-scientific-writing",
+        "systematic-review-reporting"
       ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
@@ -75,6 +76,10 @@
         "research-framing",
         "scientific-argumentation",
         "evidence-check",
+        "systematic-review-protocol",
+        "search-strategy",
+        "screening",
+        "data-extraction",
         "project-retrospective"
       ],
       "custom_skill_names": [],
@@ -141,7 +146,12 @@
       },
       "avatar": "avatars/zotero-references.webp",
       "agent_ref": "open-lecturer",
-      "enabled_skills": ["reference-management", "literature-mapping", "project-retrospective"],
+      "enabled_skills": [
+        "reference-management",
+        "literature-mapping",
+        "project-retrospective",
+        "citation-source-discovery"
+      ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
       "rule_file": "rules/research/zotero-references/{locale}.md",
@@ -268,6 +278,8 @@
         "curve-fitting",
         "scientific-validation",
         "results-to-findings",
+        "meta-analysis",
+        "grade-certainty",
         "project-retrospective"
       ],
       "custom_skill_names": [],
@@ -328,6 +340,8 @@
         "work-package-design",
         "timeline-design",
         "budget-rationale",
+        "systematic-review-protocol",
+        "risk-of-bias-appraisal",
         "project-retrospective"
       ],
       "custom_skill_names": [],
@@ -843,7 +857,12 @@
       },
       "avatar": "avatars/open-lecturer-assistant.webp",
       "agent_ref": "open-lecturer",
-      "enabled_skills": ["open-lecturer-config", "open-lecturer-troubleshooting", "project-retrospective"],
+      "enabled_skills": [
+        "open-lecturer-config",
+        "open-lecturer-troubleshooting",
+        "systematic-review-protocol",
+        "project-retrospective"
+      ],
       "custom_skill_names": [],
       "disabled_builtin_skills": [],
       "rule_file": "rules/workspace/open-lecturer-assistant/{locale}.md",

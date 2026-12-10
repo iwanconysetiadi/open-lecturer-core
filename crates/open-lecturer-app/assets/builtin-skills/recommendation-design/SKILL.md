@@ -1,6 +1,6 @@
 ---
 name: recommendation-design
-description: Menyusun rekomendasi laporan yang actionable, proporsional, dan tertaut ke evidence.
+description: Menyusun rekomendasi laporan yang actionable, proporsional, dan tertaut ke evidence. Gunakan saat tugas melibatkan recommendation design.
 ---
 
 ## Standar mutu lintas skill

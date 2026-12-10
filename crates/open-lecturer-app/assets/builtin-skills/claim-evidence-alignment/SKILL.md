@@ -1,6 +1,6 @@
 ---
 name: claim-evidence-alignment
-description: Menguji kesesuaian cakupan, kepastian, dan bahasa klaim dengan evidence pendukung.
+description: Menguji kesesuaian cakupan, kepastian, dan bahasa klaim dengan evidence pendukung. Gunakan saat tugas melibatkan claim evidence alignment.
 ---
 
 ## Standar mutu lintas skill

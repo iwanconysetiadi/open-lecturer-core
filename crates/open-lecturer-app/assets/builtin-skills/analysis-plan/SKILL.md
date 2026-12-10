@@ -1,6 +1,6 @@
 ---
 name: analysis-plan
-description: Menetapkan rencana analisis sebelum hasil tersedia dan membedakan pendekatan kuantitatif, kualitatif, pemodelan, dan simulasi.
+description: Menetapkan rencana analisis sebelum hasil tersedia dan membedakan pendekatan kuantitatif, kualitatif, pemodelan, dan simulasi. Gunakan saat tugas melibatkan analysis plan.
 ---
 
 ## Standar mutu lintas skill
@@ -40,7 +40,7 @@ Jika desain, ukuran, atau sifat data belum jelas, nyatakan pilihan bersyarat dan
 
 ## Output contract
 
-`analysis-plan.md`: pertanyaanâ†’dataâ†’langkah analisisâ†’asumsiâ†’diagnostikâ†’outputâ†’batas.
+`analysis-plan.md`: pertanyaan→data→langkah analisis→asumsi→diagnostik→output→batas.
 
 ## Human checkpoint
 

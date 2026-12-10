@@ -1,6 +1,6 @@
 ---
 name: analysis-diagnostics
-description: Memeriksa residual, influential observations, convergence, sensitivity, uncertainty, instability, dan overfit.
+description: Memeriksa residual, influential observations, convergence, sensitivity, uncertainty, instability, dan overfit. Gunakan saat tugas melibatkan analysis diagnostics.
 ---
 
 ## Standar mutu lintas skill

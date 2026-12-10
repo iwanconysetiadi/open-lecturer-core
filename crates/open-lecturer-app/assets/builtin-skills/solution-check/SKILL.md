@@ -1,6 +1,6 @@
 ---
 name: solution-check
-description: Memeriksa draft kunci/pembahasan, satuan, ambiguitas, dan jawaban alternatif.
+description: Memeriksa draft kunci/pembahasan, satuan, ambiguitas, dan jawaban alternatif. Gunakan saat tugas melibatkan solution check.
 ---
 
 ## Standar mutu lintas skill

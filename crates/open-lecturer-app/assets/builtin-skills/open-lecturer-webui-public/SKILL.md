@@ -4,16 +4,16 @@ description: >-
   Expose the user's local Open Lecturer WebUI to the public internet with a near-zero-effort flow. Detects whether the WebUI is running, guides the user to switch it on if needed (the only manual step), self-installs cloudflared cross-platform, opens a Cloudflare quick tunnel, verifies the public URL actually works, then explains the limitations honestly (temporary/random URL, must stay running, password is the only protection, traffic transits Cloudflare). Use whenever the user wants to reach their Open Lecturer from outside the LAN, over the internet, or share a public link. Distinct from open-lecturer-webui-setup (which covers manual LAN / Tailscale / server config through the settings UI): this skill produces a one-click public link via an automatic tunnel.
 ---
 
-> **âš ï¸ Platform note â€” read before running any command.** The shell snippets in this skill are written for **macOS / Linux** (bash/zsh). Always check which OS you are on first. On **Windows** do **not** run them verbatim â€” the underlying tool/CLI commands are usually cross-platform, but the surrounding shell syntax is not. Translate it to PowerShell before running:
+> **⚠️ Platform note — read before running any command.** The shell snippets in this skill are written for **macOS / Linux** (bash/zsh). Always check which OS you are on first. On **Windows** do **not** run them verbatim — the underlying tool/CLI commands are usually cross-platform, but the surrounding shell syntax is not. Translate it to PowerShell before running:
 >
 > | bash (macOS / Linux)                | PowerShell (Windows)                                                                |
 > | ----------------------------------- | ----------------------------------------------------------------------------------- |
 > | `a && b`                            | run as two steps, or `a; if ($?) { b }`                                             |
-> | `cat <<'EOF' \| tool â€¦` (heredoc) | write the text to a temp file, then pipe/pass that file to the tool                 |
-> | `VAR=$(cmd)` â€¦ `$VAR`             | `$VAR = cmd` â€¦ `$VAR`                                                             |
+> | `cat <<'EOF' \| tool …` (heredoc) | write the text to a temp file, then pipe/pass that file to the tool                 |
+> | `VAR=$(cmd)` … `$VAR`             | `$VAR = cmd` … `$VAR`                                                             |
 > | `cmd > /dev/null`                   | `cmd > $null`                                                                       |
-> | `â€¦ \| grep PAT`                   | `â€¦ \| Select-String PAT`                                                          |
-> | `â€¦ \| jq â€¦`                     | `â€¦ \| ConvertFrom-Json`, then read the fields                                     |
+> | `… \| grep PAT`                   | `… \| Select-String PAT`                                                          |
+> | `… \| jq …`                     | `… \| ConvertFrom-Json`, then read the fields                                     |
 > | `python3 x.py`                      | `python x.py` (or `py x.py`)                                                        |
 > | `~/dir`, `/tmp`                     | `$env:USERPROFILE\dir`, `$env:TEMP`                                                 |
 > | `cp` / `mkdir -p` / `rm -rf`        | `Copy-Item` / `New-Item -ItemType Directory -Force` / `Remove-Item -Recurse -Force` |
@@ -26,7 +26,7 @@ You help a user turn their local Open Lecturer WebUI (LAN-only at best) into a p
 
 ## Core facts (verified, do not re-derive)
 
-- Open Lecturer WebUI is a local HTTP server on port 25808 (the open-lecturer-core default; override with the `--port` CLI flag â€” so don't hardcode it, confirm with the curl probe below). It has built-in user+password / JWT auth, which is the _only_ thing protecting it once it's on the public internet â€” so the password is load-bearing, not a formality (see Step 6 risks).
+- Open Lecturer WebUI is a local HTTP server on port 25808 (the open-lecturer-core default; override with the `--port` CLI flag — so don't hardcode it, confirm with the curl probe below). It has built-in user+password / JWT auth, which is the _only_ thing protecting it once it's on the public internet — so the password is load-bearing, not a formality (see Step 6 risks).
 - There is NO HTTP/CLI way to start the desktop WebUI. Starting it is Electron-IPC only, so you cannot turn it on; you must guide the user to the toggle. You CAN detect its state, install the tunnel, run the tunnel, and verify, all yourself.
 - The tunnel tool is cloudflared (Cloudflare quick tunnel, no account needed). It must be forced to --protocol http2 (see Gotcha).
 - Password changes DO have HTTP routes you can call for the user (see "Optional: change credentials").
@@ -108,7 +108,7 @@ curl -s --max-time 20 "<public-url>/" | grep -i "<title>Open Lecturer</title>"
 
 The moment this URL is public, the WebUI password is the only thing standing
 between the open internet and the user's Open Lecturer. **Before** you give them the
-link, proactively ask whether their WebUI password is set and strong â€” if it's
+link, proactively ask whether their WebUI password is set and strong — if it's
 still the default, blank, or something weak, offer to change it right now via the
 API (see "Optional - change credentials" below). Don't hand over a public URL
 guarding a weak password.
@@ -126,20 +126,20 @@ their language. Don't bury these or save them for after something breaks.
   generate a fresh one.
 - Keep it running. The tunnel is a process on this machine; if you close it (or
   the computer sleeps / shuts down), the public URL stops working.
-- This is a Cloudflare _quick tunnel_ â€” meant for quick sharing and testing, not
+- This is a Cloudflare _quick tunnel_ — meant for quick sharing and testing, not
   a production hosting setup. It can be rate-limited or dropped; don't rely on it
   for anything long-lived or critical.
 
 **Security (you're publishing to the whole internet):**
 
-- Anyone who has the URL can reach the login page from anywhere â€” the password is
+- Anyone who has the URL can reach the login page from anywhere — the password is
   the only protection. Use a strong, unique one (offered in Step 6).
 - A random URL is _obscurity, not security_. It can leak through browser history,
-  chat logs, link previews, or the `Referer` header â€” treat it as discoverable,
+  chat logs, link previews, or the `Referer` header — treat it as discoverable,
   not secret.
 - Your traffic passes through Cloudflare's edge, where TLS is terminated. That's
   normal for a tunnel, but it means a third party sits in the path and can in
-  principle see the traffic â€” fine for casual use, worth knowing for anything
+  principle see the traffic — fine for casual use, worth knowing for anything
   sensitive.
 - Turn it off when you're done. The safest public link is one that isn't running:
   stop the tunnel (and toggle the WebUI off) once you no longer need remote access.
@@ -158,7 +158,7 @@ curl -s -X POST http://127.0.0.1:25808/api/webui/change-username -H "Content-Typ
 > These `/api/webui/*` credential endpoints only work when open-lecturer-core runs in
 > **local mode** (the normal desktop/Electron case, which is exactly the scenario
 > this skill targets). If open-lecturer-core is deployed as a standalone server, they
-> return **403 Forbidden** â€” change the password through that deployment's own
+> return **403 Forbidden** — change the password through that deployment's own
 > mechanism instead.
 
 ### Optional - a permanent / fixed address (mention only, do not push)

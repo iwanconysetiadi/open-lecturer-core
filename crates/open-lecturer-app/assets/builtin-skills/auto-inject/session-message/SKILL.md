@@ -1,6 +1,6 @@
 ---
 name: session-message
-description: Cross-session messaging - deliver a message to another one of this user's conversations, and reply to one you received.
+description: Cross-session messaging - deliver a message to another one of this user's conversations, and reply to one you received. Gunakan saat tugas melibatkan session message.
 ---
 
 # Cross-Session Message Skill

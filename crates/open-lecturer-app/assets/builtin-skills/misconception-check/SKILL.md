@@ -1,6 +1,6 @@
 ---
 name: misconception-check
-description: Mengantisipasi miskonsepsi untuk membantu dosen merancang intervensi pengajaran.
+description: Mengantisipasi miskonsepsi untuk membantu dosen merancang intervensi pengajaran. Gunakan saat tugas melibatkan misconception check.
 ---
 
 ## Standar mutu lintas skill

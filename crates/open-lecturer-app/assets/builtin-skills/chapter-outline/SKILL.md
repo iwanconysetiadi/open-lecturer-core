@@ -1,6 +1,6 @@
 ---
 name: chapter-outline
-description: Menyusun outline bab yang siap ditulis bertahap dan sesuai tujuan pembaca.
+description: Menyusun outline bab yang siap ditulis bertahap dan sesuai tujuan pembaca. Gunakan saat tugas melibatkan chapter outline.
 ---
 
 ## Standar mutu lintas skill

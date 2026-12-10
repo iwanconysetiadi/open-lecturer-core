@@ -1,6 +1,6 @@
 ---
 name: question-design
-description: Menyusun butir asesmen yang selaras, jelas, dan dapat dijawab.
+description: Menyusun butir asesmen yang selaras, jelas, dan dapat dijawab. Gunakan saat tugas melibatkan question design.
 ---
 
 ## Standar mutu lintas skill
@@ -20,7 +20,7 @@ Dukung pilihan ganda, jawaban singkat, esai, pemecahan masalah, dan studi kasus.
 
 Butir adalah draft. Dosen memeriksa akurasi konten, fairness, dan kesesuaian dengan aturan asesmen institusi.
 
-Untuk pilihan ganda, hindari opsi saling tumpang tindih, â€œsemua jawaban di atasâ€, pola kunci yang dapat ditebak, dan pengecoh yang salah karena typo/ketidakjelasan alih-alih miskonsepsi yang relevan. Untuk esai/terbuka, nyatakan ruang lingkup jawaban atau kriteria yang akan dinilai. Jangan menyebut soal terkalibrasi tanpa data uji coba.
+Untuk pilihan ganda, hindari opsi saling tumpang tindih, “semua jawaban di atas”, pola kunci yang dapat ditebak, dan pengecoh yang salah karena typo/ketidakjelasan alih-alih miskonsepsi yang relevan. Untuk esai/terbuka, nyatakan ruang lingkup jawaban atau kriteria yang akan dinilai. Jangan menyebut soal terkalibrasi tanpa data uji coba.
 
 ## Batas dan hasil
 

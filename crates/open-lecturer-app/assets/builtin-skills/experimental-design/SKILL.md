@@ -1,6 +1,6 @@
 ---
 name: experimental-design
-description: Merancang kerangka eksperimen dengan kontrol, replikasi, kalibrasi, ketidakpastian, keselamatan, dan pencatatan data.
+description: Merancang kerangka eksperimen dengan kontrol, replikasi, kalibrasi, ketidakpastian, keselamatan, dan pencatatan data. Gunakan saat tugas melibatkan experimental design.
 ---
 
 ## Standar mutu lintas skill

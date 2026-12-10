@@ -1,6 +1,6 @@
 ---
 name: measurement-uncertainty
-description: Menghitung dan membedakan uncertainty pengukuran serta propagasinya dengan asumsi eksplisit.
+description: Menghitung dan membedakan uncertainty pengukuran serta propagasinya dengan asumsi eksplisit. Gunakan saat tugas melibatkan measurement uncertainty.
 ---
 
 ## Standar mutu lintas skill

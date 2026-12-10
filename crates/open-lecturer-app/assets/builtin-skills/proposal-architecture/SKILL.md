@@ -1,6 +1,6 @@
 ---
 name: proposal-architecture
-description: Menyusun arsitektur proposal generik dan memisahkannya dari format institusi/pendanaan tertentu.
+description: Menyusun arsitektur proposal generik dan memisahkannya dari format institusi/pendanaan tertentu. Gunakan saat tugas melibatkan proposal architecture.
 ---
 
 ## Standar mutu lintas skill
@@ -21,7 +21,7 @@ Gunakan tujuan, call/funding context, audiens/reviewer, batas panjang, komponen 
 
 ## Decision logic
 
-Pisahkan generic proposal logicâ€”masalah, evidence, tujuan, kontribusi, metode, work packages, timeline, sumber daya, outputs, risikoâ€”dari urutan/label template lokal. Jangan menebak syarat call.
+Pisahkan generic proposal logic—masalah, evidence, tujuan, kontribusi, metode, work packages, timeline, sumber daya, outputs, risiko—dari urutan/label template lokal. Jangan menebak syarat call.
 
 ## Workflow
 
@@ -32,7 +32,7 @@ Pisahkan generic proposal logicâ€”masalah, evidence, tujuan, kontribusi, me
 
 ## Quality checks
 
-Semua kriteria call terpetakan; tidak ada aturan institusi yang diasumsikan; logika masalahâ†’tujuanâ†’metode koheren.
+Semua kriteria call terpetakan; tidak ada aturan institusi yang diasumsikan; logika masalah→tujuan→metode koheren.
 
 ## Failure / stop conditions
 

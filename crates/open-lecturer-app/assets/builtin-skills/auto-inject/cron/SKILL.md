@@ -1,6 +1,6 @@
 ---
 name: cron
-description: Scheduled task management - create, query, update scheduled tasks to automatically execute operations at specified times.
+description: Scheduled task management - create, query, update scheduled tasks to automatically execute operations at specified times. Gunakan saat tugas melibatkan cron.
 ---
 
 # Scheduled Task Skill

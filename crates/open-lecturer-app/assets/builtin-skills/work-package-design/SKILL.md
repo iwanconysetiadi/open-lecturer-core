@@ -1,6 +1,6 @@
 ---
 name: work-package-design
-description: Mengubah objective proposal menjadi work package dengan dependencies, output, milestone, dan risiko.
+description: Mengubah objective proposal menjadi work package dengan dependencies, output, milestone, dan risiko. Gunakan saat tugas melibatkan work package design.
 ---
 
 ## Standar mutu lintas skill

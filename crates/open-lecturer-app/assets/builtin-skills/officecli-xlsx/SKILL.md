@@ -1,18 +1,18 @@
 ---
 name: officecli-xlsx
-description: "Use this skill any time a .xlsx file is involved -- as input, output, or both. This includes: creating spreadsheets, financial models, dashboards, or trackers; reading, parsing, or extracting data from any .xlsx file; editing, modifying, or updating existing workbooks; working with formulas, charts, pivot tables, or templates; importing CSV/TSV data into Excel format. Trigger whenever the user mentions 'spreadsheet', 'workbook', 'Excel', 'financial model', 'tracker', 'dashboard', or references a .xlsx/.csv filename."
+description: "Use this skill any time a .xlsx file is involved -- as input, output, or both. This includes: creating spreadsheets, financial models, dashboards, or trackers; reading, parsing, or extracting data from any .xlsx file; editing, modifying, or updating existing workbooks; working with formulas, charts, pivot tables, or templates; importing CSV/TSV data into Excel format. Trigger whenever the user mentions 'spreadsheet', 'workbook', 'Excel', 'financial model', 'tracker', 'dashboard', or references a .xlsx/.csv filename." Gunakan saat tugas melibatkan officecli xlsx.
 ---
 
-> **âš ï¸ Platform note â€” read before running any command.** The shell snippets in this skill are written for **macOS / Linux** (bash/zsh). Always check which OS you are on first. On **Windows** do **not** run them verbatim â€” the underlying tool/CLI commands are usually cross-platform, but the surrounding shell syntax is not. Translate it to PowerShell before running:
+> **⚠️ Platform note — read before running any command.** The shell snippets in this skill are written for **macOS / Linux** (bash/zsh). Always check which OS you are on first. On **Windows** do **not** run them verbatim — the underlying tool/CLI commands are usually cross-platform, but the surrounding shell syntax is not. Translate it to PowerShell before running:
 >
 > | bash (macOS / Linux)                | PowerShell (Windows)                                                                |
 > | ----------------------------------- | ----------------------------------------------------------------------------------- |
 > | `a && b`                            | run as two steps, or `a; if ($?) { b }`                                             |
-> | `cat <<'EOF' \| tool â€¦` (heredoc) | write the text to a temp file, then pipe/pass that file to the tool                 |
-> | `VAR=$(cmd)` â€¦ `$VAR`             | `$VAR = cmd` â€¦ `$VAR`                                                             |
+> | `cat <<'EOF' \| tool …` (heredoc) | write the text to a temp file, then pipe/pass that file to the tool                 |
+> | `VAR=$(cmd)` … `$VAR`             | `$VAR = cmd` … `$VAR`                                                             |
 > | `cmd > /dev/null`                   | `cmd > $null`                                                                       |
-> | `â€¦ \| grep PAT`                   | `â€¦ \| Select-String PAT`                                                          |
-> | `â€¦ \| jq â€¦`                     | `â€¦ \| ConvertFrom-Json`, then read the fields                                     |
+> | `… \| grep PAT`                   | `… \| Select-String PAT`                                                          |
+> | `… \| jq …`                     | `… \| ConvertFrom-Json`, then read the fields                                     |
 > | `python3 x.py`                      | `python x.py` (or `py x.py`)                                                        |
 > | `~/dir`, `/tmp`                     | `$env:USERPROFILE\dir`, `$env:TEMP`                                                 |
 > | `cp` / `mkdir -p` / `rm -rf`        | `Copy-Item` / `New-Item -ItemType Directory -Force` / `Remove-Item -Recurse -Force` |
@@ -30,7 +30,7 @@ If `officecli` is missing:
 
 Verify with `officecli --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/iOfficeAI/OfficeCLI/releases.
 
-## âš ï¸ Help-First Rule
+## ⚠️ Help-First Rule
 
 **This skill teaches what good xlsx looks like, not every command flag. When a property name, enum value, or alias is uncertain, consult help BEFORE guessing.**
 
@@ -50,9 +50,9 @@ Help reflects the installed CLI version. When this skill and help disagree, **he
 - ALWAYS quote element paths: `"/Sheet1/row[1]"`, not `/Sheet1/row[1]`.
 - Use **single quotes** for any prop value containing `$`: `numFmt='$#,##0'`.
 - For formulas with cross-sheet `!` references, use `batch` with a `<<'EOF'` heredoc (see Known Issues).
-- `\n` and `\t` in a prop value ARE interpreted by the CLI â€” `\n` is a real in-cell line break (pair with `--prop wrapText=true`), `\t` a tab â€” consistent across xlsx / docx / pptx. Double them (`\\n`) for a literal backslash-n (rarely wanted). (`$` is the shell layer above â€” single-quote it.)
+- `\n` and `\t` in a prop value ARE interpreted by the CLI — `\n` is a real in-cell line break (pair with `--prop wrapText=true`), `\t` a tab — consistent across xlsx / docx / pptx. Double them (`\\n`) for a literal backslash-n (rarely wanted). (`$` is the shell layer above — single-quote it.)
 
-**Incremental execution.** Run commands one at a time and read each exit code. `officecli` mutates the file on every call; a 50-command script that fails at command 3 will cascade silently. One command â†’ check output â†’ continue.
+**Incremental execution.** Run commands one at a time and read each exit code. `officecli` mutates the file on every call; a 50-command script that fails at command 3 will cascade silently. One command → check output → continue.
 
 ## Requirements for Outputs
 
@@ -60,13 +60,13 @@ Before reaching for a command, know what a good xlsx looks like. These are the d
 
 ### All Excel files
 
-**Zero formula errors.** Every delivered workbook MUST have ZERO `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, `#N/A`. No exceptions â€” guard denominators with `IFERROR` or `IF(x=0,...)`.
+**Zero formula errors.** Every delivered workbook MUST have ZERO `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, `#N/A`. No exceptions — guard denominators with `IFERROR` or `IF(x=0,...)`.
 
 **Formulas, not hardcoded values.** If a number can be computed from other cells, it is a formula. Hardcoding `5000` where `=SUM(B2:B9)` belongs breaks the contract that the workbook stays live when inputs change. This is the single most important rule in this skill.
 
 **Professional font.** Use one consistent, professional font across the workbook (Arial / Calibri / Times New Roman). Don't mix four fonts because one sheet came from CSV.
 
-**Explicit widths.** There is no auto-fit. Any column the user will read MUST have `width` set â€” default 8.43 chars clips everything. Sensible starts: labels 20-25, numbers 12-15, dates 12, short codes 8-10.
+**Explicit widths.** There is no auto-fit. Any column the user will read MUST have `width` set — default 8.43 chars clips everything. Sensible starts: labels 20-25, numbers 12-15, dates 12, short codes 8-10.
 
 **Preserve existing templates.** When editing a file that already has a look, match it. Existing conventions override these guidelines.
 
@@ -90,11 +90,11 @@ officecli set "$FILE" "/Summary" --prop orientation=landscape --prop fitToPage=t
 
 Trigger: sheet holds a chart, or > 8 columns, or the user's ask mentions print / board / investor.
 
-### Financial models only â€” skip this section if you are building a template, tracker, CSV import, or operational sheet
+### Financial models only — skip this section if you are building a template, tracker, CSV import, or operational sheet
 
 Scope: budgets, forecasts, 3-statement models, valuation, any `$`-heavy analytical workbook. A customer-support tracker or onboarding template does not need this section.
 
-**Color coding â€” industry standard.** Five core colors used as a language, not decoration. A reviewer should tell what a cell IS by color alone â€” before reading the formula.
+**Color coding — industry standard.** Five core colors used as a language, not decoration. A reviewer should tell what a cell IS by color alone — before reading the formula.
 
 | Color                | Role                                   | Example             |
 | -------------------- | -------------------------------------- | ------------------- |
@@ -104,11 +104,11 @@ Scope: budgets, forecasts, 3-statement models, valuation, any `$`-heavy analytic
 | Red text `FF0000`    | Links to external files / workbooks    | `font.color=FF0000` |
 | Yellow fill `FFFF00` | Key assumptions needing review         | `fill=FFFF00`       |
 
-A reviewer should tell what a cell IS just by its color â€” before reading the formula. This is a communication contract, not a cosmetic preference.
+A reviewer should tell what a cell IS just by its color — before reading the formula. This is a communication contract, not a cosmetic preference.
 
-**Number formatting â€” standards, not preferences.**
+**Number formatting — standards, not preferences.**
 
-- **Years** are text, not numbers. Format `2026` not `2,026` â€” use `numFmt="@"` or set `type=string`.
+- **Years** are text, not numbers. Format `2026` not `2,026` — use `numFmt="@"` or set `type=string`.
 - **Currency** carries its unit in the header (`Revenue ($mm)`), not in every cell.
 - **Zeros display as `-`**, not `0`. Use `$#,##0;($#,##0);"-"`.
 - **Percentages** default to one decimal: `0.0%`.
@@ -123,22 +123,22 @@ Source: Bloomberg, 2026-05-02, AAPL US Equity
 Source: Management guidance, Q2 2026 earnings call
 ```
 
-Any hardcoded number without a source is an undocumented assumption â€” a reviewer cannot audit it.
+Any hardcoded number without a source is an undocumented assumption — a reviewer cannot audit it.
 
 ## Common Workflow
 
 Six steps. Every non-trivial build follows this shape.
 
-1. **Choose the mode.** Always use `officecli open <file>` at the start and `officecli close <file>` at the end. Resident mode is the default, not an optimization â€” it avoids re-parsing the file on every command. For many cells, use `batch`: **â‰¤ 50 ops/block recommended; tested up to 80+ ops per block on pure value-set payloads with zero failures. Cross-sheet formula batches are the exception â€” run those non-resident, single heredoc (see Known Issues)**.
-2. **Create or load.** `officecli create "$FILE"` (new) or `officecli view "$FILE" outline` (existing â€” get the lay of the land first).
+1. **Choose the mode.** Always use `officecli open <file>` at the start and `officecli close <file>` at the end. Resident mode is the default, not an optimization — it avoids re-parsing the file on every command. For many cells, use `batch`: **≤ 50 ops/block recommended; tested up to 80+ ops per block on pure value-set payloads with zero failures. Cross-sheet formula batches are the exception — run those non-resident, single heredoc (see Known Issues)**.
+2. **Create or load.** `officecli create "$FILE"` (new) or `officecli view "$FILE" outline` (existing — get the lay of the land first).
 3. **Build incrementally.** One command, read the output, continue. After any structural op (new sheet, chart, named range, pivot), run `get` on it to confirm shape before stacking more on top.
-4. **Format.** Column widths, number formats, freeze panes, tab colors, header fills. Formatting is not optional polish â€” per "Requirements for Outputs" it is part of the deliverable.
-5. **Close, then reckon with the cache.** `officecli close <file>` writes to disk. Newly-added formulas ship without cached values; when a human opens the file in a spreadsheet app, the app recalculates and populates them. **But your downstream `INDEX/MATCH`, `SUMPRODUCT`, or any formula that references an upstream formula will cache whatever the upstream cached at write-time â€” often `0` or a stale value â€” and that cached lie survives into non-recalculating readers.** After any multi-formula build involving array formulas (`SUMPRODUCT`, `SUMIFS` with dynamic criteria) or cross-sheet chains, **re-touch every downstream cell** (run `set` again with the same formula) so the engine recomputes its cache from the freshly-cached upstream. âš ï¸ Re-touch on cross-sheet chains via resident is unreliable (see Batch / resident caveats) â€” prefer non-resident `set` for the re-touch pass. Then `officecli get` a few downstream cells and eyeball that their `cachedValue=` is plausible. Do NOT run `validate` while a resident is open â€” it reports spurious drawing errors.
-6. **QA â€” assume there are problems.** See the QA section. You are not done when your last command exited 0; you are done after one fix-and-verify cycle finds zero new issues.
+4. **Format.** Column widths, number formats, freeze panes, tab colors, header fills. Formatting is not optional polish — per "Requirements for Outputs" it is part of the deliverable.
+5. **Close, then reckon with the cache.** `officecli close <file>` writes to disk. Newly-added formulas ship without cached values; when a human opens the file in a spreadsheet app, the app recalculates and populates them. **But your downstream `INDEX/MATCH`, `SUMPRODUCT`, or any formula that references an upstream formula will cache whatever the upstream cached at write-time — often `0` or a stale value — and that cached lie survives into non-recalculating readers.** After any multi-formula build involving array formulas (`SUMPRODUCT`, `SUMIFS` with dynamic criteria) or cross-sheet chains, **re-touch every downstream cell** (run `set` again with the same formula) so the engine recomputes its cache from the freshly-cached upstream. ⚠️ Re-touch on cross-sheet chains via resident is unreliable (see Batch / resident caveats) — prefer non-resident `set` for the re-touch pass. Then `officecli get` a few downstream cells and eyeball that their `cachedValue=` is plausible. Do NOT run `validate` while a resident is open — it reports spurious drawing errors.
+6. **QA — assume there are problems.** See the QA section. You are not done when your last command exited 0; you are done after one fix-and-verify cycle finds zero new issues.
 
 ## Quick Start
 
-Minimal viable xlsx: 3 months of revenue + a total formula + column widths + a currency format. Adapt, don't copy-paste â€” your file, your data.
+Minimal viable xlsx: 3 months of revenue + a total formula + column widths + a currency format. Adapt, don't copy-paste — your file, your data.
 
 ```bash
 officecli create "$FILE"
@@ -159,7 +159,7 @@ officecli close "$FILE"
 officecli validate "$FILE"
 ```
 
-Verified: `validate` returns `no errors found`, `B5` resolves to `135000`. This is the shape of every build: open â†’ set cells/formulas â†’ format â†’ close â†’ validate.
+Verified: `validate` returns `no errors found`, `B5` resolves to `135000`. This is the shape of every build: open → set cells/formulas → format → close → validate.
 
 ## CSV / bulk import
 
@@ -171,10 +171,10 @@ officecli import "$FILE" /Sheet1 --file data.tsv --format tsv --header
 officecli import "$FILE" /Sheet1 --stdin --start-cell B2 < data.csv
 ```
 
-**Python + batch fallback** â€” use when you need custom type coercion, formula injection, or the CSV lives inside another data pipeline. Recipe for 600-6000+ cells:
+**Python + batch fallback** — use when you need custom type coercion, formula injection, or the CSV lives inside another data pipeline. Recipe for 600-6000+ cells:
 
 ```python
-# gen_batch.py â€” produces batch chunks of 80 value-set ops each
+# gen_batch.py — produces batch chunks of 80 value-set ops each
 import csv, json
 ops = []
 with open("data.csv") as f:
@@ -194,7 +194,7 @@ python gen_batch.py | while IFS= read -r chunk; do
 done
 ```
 
-Outcome: 648-row retail CSV (6490 cells) loads in ~30s, zero failures. Tune: start at 80 ops/chunk, drop to 40 if any chunk fails. Numeric type inference and formulas come later via targeted `set` â€” batch in this recipe is pure value injection.
+Outcome: 648-row retail CSV (6490 cells) loads in ~30s, zero failures. Tune: start at 80 ops/chunk, drop to 40 if any chunk fails. Numeric type inference and formulas come later via targeted `set` — batch in this recipe is pure value injection.
 
 ## Reading & Analysis
 
@@ -202,9 +202,9 @@ Start wide, then narrow. `outline` first tells you what sheets exist and where t
 
 **Open the rendered workbook to eyeball your own work.**
 
-- `officecli view $FILE html` â€” Read the returned HTML to audit the rendered output. Each sheet is addressable, charts render inline. Catches `###`, placeholder leakage, pivot layout, row-height clipping.
-- `officecli watch $FILE` keeps a live preview running for the human user â€” they open it at their own discretion. Use when the user wants to watch along; agent self-check uses `view html` above.
-  Use `view html` as your **first visual check after a batch of edits** â€” fix at source. For final visual verification, the user opens the `.xlsx` in their Excel / WPS / Numbers viewer.
+- `officecli view $FILE html` — Read the returned HTML to audit the rendered output. Each sheet is addressable, charts render inline. Catches `###`, placeholder leakage, pivot layout, row-height clipping.
+- `officecli watch $FILE` keeps a live preview running for the human user — they open it at their own discretion. Use when the user wants to watch along; agent self-check uses `view html` above.
+  Use `view html` as your **first visual check after a batch of edits** — fix at source. For final visual verification, the user opens the `.xlsx` in their Excel / WPS / Numbers viewer.
 
 **Orient.** Sheets, dimensions, formula counts.
 
@@ -220,7 +220,7 @@ officecli view "$FILE" text --start 1 --end 50 --cols A,B,C
 
 Other `view` modes worth knowing: `annotated` (cell values + types/formulas + warnings), `stats` (numeric summaries), `issues` (broken formulas, empty sheets, missing refs).
 
-**Inspect one element.** Use XPath-style paths. Always quote â€” shells glob `[N]`.
+**Inspect one element.** Use XPath-style paths. Always quote — shells glob `[N]`.
 
 ```bash
 officecli get "$FILE" "/Sheet1/A1"            # one cell
@@ -243,12 +243,12 @@ officecli query "$FILE" 'Sheet1!B[value!=0]'      # sheet-scoped
 
 Operators: `=`, `!=`, `~=` (contains), `>=`, `<=`, `[attr]` (exists).
 
-**Merge cells shortcut.** `officecli query $FILE merge` or `mergedrange` â€” both are aliases for `mergeCell`. Returns every merged range in the workbook without hand-walking `<mergeCell>` entries.
+**Merge cells shortcut.** `officecli query $FILE merge` or `mergedrange` — both are aliases for `mergeCell`. Returns every merged range in the workbook without hand-walking `<mergeCell>` entries.
 
 **When the data is big enough that a row-walk is useless**, reach for Excel's own analytical elements:
 
 - Build a **pivot table** with `officecli add` (`--type pivottable`) to group/aggregate without writing 20 SUMIFs. Attach a **slicer** (`--type slicer`) to give the reader a filter UI.
-- Drop a **sparkline** (`--type sparkline`) in a row to show per-row trends â€” cheaper than one line chart per row and they print inline. `type` is a strict enum: **`line | column | stacked`** (plus aliases `winloss` / `win-loss` â†’ `stacked`). Invalid `type=` values hard-fail â€” no silent fallback to `line` anymore.
+- Drop a **sparkline** (`--type sparkline`) in a row to show per-row trends — cheaper than one line chart per row and they print inline. `type` is a strict enum: **`line | column | stacked`** (plus aliases `winloss` / `win-loss` → `stacked`). Invalid `type=` values hard-fail — no silent fallback to `line` anymore.
 - Run `officecli help xlsx pivottable`, `officecli help xlsx slicer`, `officecli help xlsx sparkline` for the exact prop names.
 
 ## Creating & Editing
@@ -257,7 +257,7 @@ Ninety percent of a build is cells, formulas, formatting, and one or two charts.
 
 ### Cells and formulas
 
-Set a value and its format in one call. Never write `=` at the start of a formula â€” the CLI strips it.
+Set a value and its format in one call. Never write `=` at the start of a formula — the CLI strips it.
 
 ```bash
 officecli set "$FILE" /Sheet1/B5 --prop formula="SUM(B2:B4)" --prop numFmt='$#,##0'
@@ -286,47 +286,47 @@ EOF
 
 See `officecli help xlsx namedrange` for the full schema.
 
-**Batch JSON does NOT accept shell aliases.** Inside batch `props`, always use the full dotted name â€” `"font.color": "FF0000"`, `"font.size": 14`, never `"color": "FF0000"` (ambiguous: text vs fill). On a bare cell, even the shell form is rejected: `--prop color=1F4E79` errors with `ambiguous in cell context â€” use 'font.color' (text) or 'fill' (bg)`. Rule: in any batch JSON or cell prop, write `font.color` / `fill` explicitly. `parent` should be `"/"` for workbook-level elements and `"/SheetName"` for sheet-scoped; empty string is not equivalent.
+**Batch JSON does NOT accept shell aliases.** Inside batch `props`, always use the full dotted name — `"font.color": "FF0000"`, `"font.size": 14`, never `"color": "FF0000"` (ambiguous: text vs fill). On a bare cell, even the shell form is rejected: `--prop color=1F4E79` errors with `ambiguous in cell context — use 'font.color' (text) or 'fill' (bg)`. Rule: in any batch JSON or cell prop, write `font.color` / `fill` explicitly. `parent` should be `"/"` for workbook-level elements and `"/SheetName"` for sheet-scoped; empty string is not equivalent.
 
 ### Charts
 
-Chart types live under `officecli help xlsx chart` â€” the enum is long (20+). Pick the right one for the message: column for category comparison, line for time series, pie only when slices are self-evidently proportional, scatter for correlation. Avoid exotic types unless they answer a specific question.
+Chart types live under `officecli help xlsx chart` — the enum is long (20+). Pick the right one for the message: column for category comparison, line for time series, pie only when slices are self-evidently proportional, scatter for correlation. Avoid exotic types unless they answer a specific question.
 
-**Three ways to feed chart data. Pick one per chart â€” mixing them at add-time is a common trap.**
+**Three ways to feed chart data. Pick one per chart — mixing them at add-time is a common trap.**
 
 | Form                  | Shape                                                                                                     | When to use                                                                                                                                                                                   |
 | --------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | (a) inline `data`     | `--prop data="Sales:100,200,300" --prop categories="Jan,Feb,Mar"`                                         | Tiny demo charts, numbers you will not edit. Source of truth lives in the chart XML, not a cell.                                                                                              |
-| (b) 2D `dataRange`    | `--prop dataRange="Sheet1!A1:B4"` (first col = categories, first row = header / series name)              | Normal case. Must be **2-D** â€” single column fails with "Chart requires data".                                                                                                              |
+| (b) 2D `dataRange`    | `--prop dataRange="Sheet1!A1:B4"` (first col = categories, first row = header / series name)              | Normal case. Must be **2-D** — single column fails with "Chart requires data".                                                                                                              |
 | (c) dotted per-series | `--prop series1.name=Sales --prop series1.values="Sheet1!B2:B4" --prop series1.categories="Sheet1!A2:A4"` | Multi-series charts where each series points at non-contiguous ranges, or you want explicit series naming. `series1.values` alone (no `categories`) emits a chart with `1,2,3` as the x-axis. |
 
 **The single-column trap.** `dataRange="Sheet1!B2:B13"` looks like "value column" but the engine rejects it with `Chart requires data`. Either widen the range to include the category column (`A2:B13`), or switch to form (c) with explicit `series1.categories`.
 
-**Move / resize a chart after create:** `set chart[N] --prop anchor="F5:N25"` (also `--prop x= --prop y= --prop width= --prop height=`). **Series are still immutable** â€” to add/change a series, `officecli remove` the chart and `officecli add` with the full series list. Note `remove chart[1]` shifts `chart[2] â†’ chart[1]` and re-add **appends at the end** â€” to preserve chart order, remove all and rebuild in order.
+**Move / resize a chart after create:** `set chart[N] --prop anchor="F5:N25"` (also `--prop x= --prop y= --prop width= --prop height=`). **Series are still immutable** — to add/change a series, `officecli remove` the chart and `officecli add` with the full series list. Note `remove chart[1]` shifts `chart[2] → chart[1]` and re-add **appends at the end** — to preserve chart order, remove all and rebuild in order.
 
-**Anchor sizing.** No auto-fit. A column chart with 5-6 categories + 2 series needs roughly `A5:L22` (12 cols Ã— 18 rows) to show all labels uncut. Narrower and X-axis labels clip; wider and the chart can split across pages on print/export. If in doubt, start narrow, preview via `view html` (Read the returned HTML path), widen in increments. Page layout (below) is the other half of the fix.
+**Anchor sizing.** No auto-fit. A column chart with 5-6 categories + 2 series needs roughly `A5:L22` (12 cols × 18 rows) to show all labels uncut. Narrower and X-axis labels clip; wider and the chart can split across pages on print/export. If in doubt, start narrow, preview via `view html` (Read the returned HTML path), widen in increments. Page layout (below) is the other half of the fix.
 
-**Chart `dataRange` â€” always prefix with the sheet.** Even when the chart lives on the same sheet, write `dataRange="Summary!A17:C22"`, not `A17:C22`. The sheet-less form works inconsistently; the prefixed form is 100% reliable.
+**Chart `dataRange` — always prefix with the sheet.** Even when the chart lives on the same sheet, write `dataRange="Summary!A17:C22"`, not `A17:C22`. The sheet-less form works inconsistently; the prefixed form is 100% reliable.
 
 officecli adds extended chart types the classic Excel object model lacks: `boxWhisker`, `waterfall`, `funnel`, `histogram`, `treemap`, `sunburst`, `pareto`. Use them when the data calls for them.
 
-**NEVER put unreplaced template tokens in chart title / series name / legend / axis title.** `$fy$24`, `{var}`, `<TODO>`, `$VAR`, `{{placeholder}}` render **literally** in the legend â€” validate passes, but a CFO sees `$fy$24` where "FY2024" should be. Always bind to final text or a cell reference (`title="FY2024 Revenue"` or `series1.name="Sheet1!A1"`).
+**NEVER put unreplaced template tokens in chart title / series name / legend / axis title.** `$fy$24`, `{var}`, `<TODO>`, `$VAR`, `{{placeholder}}` render **literally** in the legend — validate passes, but a CFO sees `$fy$24` where "FY2024" should be. Always bind to final text or a cell reference (`title="FY2024 Revenue"` or `series1.name="Sheet1!A1"`).
 
 ### Conditional formatting
 
 Three common flavors, each with its own prop shape (consult `officecli help xlsx cf`):
 
-- **Color scales**: cells shaded on a gradient by value â€” `type=colorscale` with `minColor` / `midColor` / `maxColor`.
-- **Data bars**: in-cell bars showing magnitude â€” `type=databar`. Set explicit `min` / `max` for consistent scaling across a column; defaults are valid if you omit them.
-- **Formula rules** (the `formulacf` element): highlight row when a condition is true â€” `type=formula` with `formula="$C2>1000"` and a fill/font.
+- **Color scales**: cells shaded on a gradient by value — `type=colorscale` with `minColor` / `midColor` / `maxColor`.
+- **Data bars**: in-cell bars showing magnitude — `type=databar`. Set explicit `min` / `max` for consistent scaling across a column; defaults are valid if you omit them.
+- **Formula rules** (the `formulacf` element): highlight row when a condition is true — `type=formula` with `formula="$C2>1000"` and a fill/font.
 
 Rule: apply CF sparingly. A workbook where every cell is colored tells the reader nothing.
 
 ### Data validation
 
-Input cells in trackers and templates MUST carry data validation. It's cheap and it stops entire classes of downstream bugs. **Three list-source patterns** â€” pick based on where the allowed values live.
+Input cells in trackers and templates MUST carry data validation. It's cheap and it stops entire classes of downstream bugs. **Three list-source patterns** — pick based on where the allowed values live.
 
-**(a) Inline list** â€” allowed values are short and fixed in the rule itself.
+**(a) Inline list** — allowed values are short and fixed in the rule itself.
 
 ```bash
 officecli add "$FILE" /Sheet1 --type validation \
@@ -335,7 +335,7 @@ officecli add "$FILE" /Sheet1 --type validation \
   --prop showError=true --prop errorTitle="Invalid" --prop error="Select from list"
 ```
 
-**(b) Named range (preferred for cross-sheet lookups)** â€” allowed values live in another sheet and may grow. Define the named range first, then reference it. Use a batch heredoc because `ref` contains `!` and `$`:
+**(b) Named range (preferred for cross-sheet lookups)** — allowed values live in another sheet and may grow. Define the named range first, then reference it. Use a batch heredoc because `ref` contains `!` and `$`:
 
 ```bash
 cat <<'EOF' | officecli batch "$FILE"
@@ -346,7 +346,7 @@ cat <<'EOF' | officecli batch "$FILE"
 EOF
 ```
 
-**(c) Direct cross-sheet range** â€” no named range, raw `Lookups!$A$2:$A$4` inside `formula1`. Also needs a batch heredoc to keep `!` and `$` intact:
+**(c) Direct cross-sheet range** — no named range, raw `Lookups!$A$2:$A$4` inside `formula1`. Also needs a batch heredoc to keep `!` and `$` intact:
 
 ```bash
 cat <<'EOF' | officecli batch "$FILE"
@@ -356,19 +356,19 @@ cat <<'EOF' | officecli batch "$FILE"
 EOF
 ```
 
-If you write the cross-sheet variant as `--prop formula1=...` on the shell, the `!` gets shell-mangled into `\!` and the dropdown will silently fall back to no list. Verify with `officecli get "$FILE" /Sheet1/validation[N]` â€” `formula1=` must show a plain `!`, no backslash.
+If you write the cross-sheet variant as `--prop formula1=...` on the shell, the `!` gets shell-mangled into `\!` and the dropdown will silently fall back to no list. Verify with `officecli get "$FILE" /Sheet1/validation[N]` — `formula1=` must show a plain `!`, no backslash.
 
 Other common `type` values: `decimal`, `whole`, `date`, `textLength`, `custom`. See `officecli help xlsx validation` for operators and the full prop list.
 
 ### Other elements (one-liners)
 
-- **Tables** (ListObjects) â€” `add --type table` with a range; gives auto-filter + structured refs. `officecli help xlsx table`.
-- **Comments** â€” `add --type comment`; use for documenting hardcoded assumptions. `officecli help xlsx comment`.
-- **Sheet reordering** â€” `officecli move`, not `swap`. `swap` only works on row/cell paths.
+- **Tables** (ListObjects) — `add --type table` with a range; gives auto-filter + structured refs. `officecli help xlsx table`.
+- **Comments** — `add --type comment`; use for documenting hardcoded assumptions. `officecli help xlsx comment`.
+- **Sheet reordering** — `officecli move`, not `swap`. `swap` only works on row/cell paths.
 
 ## Chart Axis-by-Role
 
-Editing a chart axis in place is cheaper than rebuilding the chart. Address axes by **role** (`value` = Y, `category` = X), not by index â€” the XML order isn't stable.
+Editing a chart axis in place is cheaper than rebuilding the chart. Address axes by **role** (`value` = Y, `category` = X), not by index — the XML order isn't stable.
 
 ```bash
 officecli get "$FILE" "/Sheet1/chart[1]/axis[@role=value]"
@@ -386,8 +386,8 @@ Your first workbook is almost never correct. Treat QA as a bug hunt, not a confi
 
 ### Minimum cycle before "done"
 
-1. `officecli view "$FILE" issues` â€” empty sheets, broken formulas, missing refs.
-2. `officecli view "$FILE" annotated` (sample ranges) â€” values + types + warnings.
+1. `officecli view "$FILE" issues` — empty sheets, broken formulas, missing refs.
+2. `officecli view "$FILE" annotated` (sample ranges) — values + types + warnings.
 3. For every Excel error type, query it:
    ```bash
    officecli query "$FILE" 'cell:contains("#REF!")'
@@ -396,8 +396,8 @@ Your first workbook is almost never correct. Treat QA as a bug hunt, not a confi
    officecli query "$FILE" 'cell:contains("#NAME?")'
    officecli query "$FILE" 'cell:contains("#N/A")'
    ```
-4. `officecli validate "$FILE"` â€” close any resident first (see Known Issues).
-5. **Visual pass â€” walk every sheet via the HTML preview.** Run `officecli view "$FILE" html` and Read the returned HTML path. Each sheet renders with charts inline. Scan for `###`, truncated titles, placeholder tokens (`$fy$24`, `{var}`, `<TODO>`), sliced charts, white-slice pie charts, empty chart anchors â€” **STOP and fix before declaring done**. "validate pass" is not delivery; "the preview looks like a real workbook" is delivery. For human preview, run `officecli watch "$FILE"` (user opens the live preview at their own discretion) or have them open the `.xlsx` directly in Excel / WPS / Numbers.
+4. `officecli validate "$FILE"` — close any resident first (see Known Issues).
+5. **Visual pass — walk every sheet via the HTML preview.** Run `officecli view "$FILE" html` and Read the returned HTML path. Each sheet renders with charts inline. Scan for `###`, truncated titles, placeholder tokens (`$fy$24`, `{var}`, `<TODO>`), sliced charts, white-slice pie charts, empty chart anchors — **STOP and fix before declaring done**. "validate pass" is not delivery; "the preview looks like a real workbook" is delivery. For human preview, run `officecli watch "$FILE"` (user opens the live preview at their own discretion) or have them open the `.xlsx` directly in Excel / WPS / Numbers.
 6. **Print layout fix (wide tables / multi-chart sheets).** When a sheet holds a chart or a wide table and the user will print it, set per-sheet page layout so it fits on one page:
    ```bash
    officecli set "$FILE" "/Summary" --prop orientation=landscape --prop fitToPage=true
@@ -405,23 +405,23 @@ Your first workbook is almost never correct. Treat QA as a bug hunt, not a confi
    Outcome: each sheet's print layout is one page with no mid-chart splits. Apply to every sheet that holds a chart or a > 8-column table.
 7. If anything failed, fix, then **rerun the full cycle**. One fix commonly creates another problem.
 
-`officecli view issues` + `view html` are the structural QA pair: `issues` catches broken formulas and empty sheets; `view html` (Read the returned HTML path) catches `###`, truncation, and token leakage. Chart fill colors / theme tints can vary across viewers â€” spot-check in the user's target viewer when color fidelity matters.
+`officecli view issues` + `view html` are the structural QA pair: `issues` catches broken formulas and empty sheets; `view html` (Read the returned HTML path) catches `###`, truncation, and token leakage. Chart fill colors / theme tints can vary across viewers — spot-check in the user's target viewer when color fidelity matters.
 
 ### Formula verification checklist
 
-- [ ] Pick 2-3 formulas at random. Run `officecli get` on each. Confirm the formula string is what you intended **and** `cachedValue=` is what you expect â€” arithmetic in your head.
-- [ ] **Cached value sanity on every summary cell.** Any cell that aggregates (COUNTA / COUNTIF / SUMPRODUCT / INDEX&MATCH) must have a plausible `cachedValue`. If a progress tracker shows `199 / 199 / 100%` on a blank template, the cache is lying â€” re-touch the formula via `set` (forces recompute) or manually set a correct cached value. Do NOT ship "validate passes but the numbers are fiction".
-- [ ] **Spot-check one cell per numeric column.** `%` columns showing integer `0.0%` throughout means the denominator is wrong or the numerator is cached stale â€” investigate one cell, fix the pattern.
+- [ ] Pick 2-3 formulas at random. Run `officecli get` on each. Confirm the formula string is what you intended **and** `cachedValue=` is what you expect — arithmetic in your head.
+- [ ] **Cached value sanity on every summary cell.** Any cell that aggregates (COUNTA / COUNTIF / SUMPRODUCT / INDEX&MATCH) must have a plausible `cachedValue`. If a progress tracker shows `199 / 199 / 100%` on a blank template, the cache is lying — re-touch the formula via `set` (forces recompute) or manually set a correct cached value. Do NOT ship "validate passes but the numbers are fiction".
+- [ ] **Spot-check one cell per numeric column.** `%` columns showing integer `0.0%` throughout means the denominator is wrong or the numerator is cached stale — investigate one cell, fix the pattern.
 - [ ] Ranges include every row: off-by-one on `SUM(B2:B12)` when data goes to `B13` is the most common bug.
-- [ ] Cross-sheet formulas (`Sheet1!A1`) contain no `\!`. If `officecli get` shows `Sheet1\!A1`, the `!` was shell-corrupted â€” delete and re-enter via batch/heredoc.
+- [ ] Cross-sheet formulas (`Sheet1!A1`) contain no `\!`. If `officecli get` shows `Sheet1\!A1`, the `!` was shell-corrupted — delete and re-enter via batch/heredoc.
 - [ ] Named ranges (`officecli get "$FILE" "/namedrange[1]"`) point at what their names claim.
-- [ ] Every `/` denominator is guarded â€” `IFERROR(x/y, 0)` or `IF(y=0, 0, x/y)`.
+- [ ] Every `/` denominator is guarded — `IFERROR(x/y, 0)` or `IF(y=0, 0, x/y)`.
 - [ ] Chart data vs source cells: for every chart with inline data, spot-check data points against `officecli get` of the source cells.
 - [ ] Chart title / series name / legend contain **no** unreplaced tokens (`$...$`, `{var}`, `<TODO>`). Grep the chart via `officecli get /Sheet1/chart[N]`.
 
 ### Template QA
 
-When editing a template, check for leftover placeholders â€” they look like content and slip past `validate`:
+When editing a template, check for leftover placeholders — they look like content and slip past `validate`:
 
 ```bash
 officecli query "$FILE" 'cell:contains("{{")'
@@ -431,17 +431,17 @@ officecli query "$FILE" 'cell:contains("TBD")'
 
 ### Fresh eyes
 
-When you finish a workbook, open it fresh. Read `view text` / HTML preview top-to-bottom as if you are a new reviewer â€” look for formulas, numbers that look off, formatting inconsistency, missing data.
+When you finish a workbook, open it fresh. Read `view text` / HTML preview top-to-bottom as if you are a new reviewer — look for formulas, numbers that look off, formatting inconsistency, missing data.
 
 ### Honest limit
 
-`validate` catches schema errors, not design errors. A workbook can pass `validate` with every number wrong. The checklist above â€” especially spot-checking formulas against source cells â€” is how you catch what validation can't.
+`validate` catches schema errors, not design errors. A workbook can pass `validate` with every number wrong. The checklist above — especially spot-checking formulas against source cells — is how you catch what validation can't.
 
 ## Known Issues & Pitfalls
 
 ### The cross-sheet `!` trap (short)
 
-Shells (bash history expansion, zsh splitting) and CLI arg parsing mangle `!` in `Sheet1!A1` into `\!`. A formula containing `\!` is silently broken â€” it renders as literal text and references nothing.
+Shells (bash history expansion, zsh splitting) and CLI arg parsing mangle `!` in `Sheet1!A1` into `\!`. A formula containing `\!` is silently broken — it renders as literal text and references nothing.
 
 **Fix.** Use a batch heredoc with single-quoted delimiter (`<<'EOF'`), which disables all shell expansion:
 
@@ -455,40 +455,40 @@ EOF
 
 ### CLI bug backlog (short)
 
-CLI constraints and gaps to work around â€” not defects in the output file.
+CLI constraints and gaps to work around — not defects in the output file.
 
-- **Chart series are immutable after create** â€” to add/change a series: `remove` + `add` with the full series list. (Position is mutable: `set chart[N] --prop anchor=` / `x/y/width/height`.) `remove chart[N]` shifts subsequent indices down; re-add appends at end.
-- **`validate` while resident open** â€” reports spurious `tableParts` / `drawing` errors. Always `close` first.
-- **Batch + resident for formulas â€” avoid.** Observed deadlocks (CPU 99%, `main pipe busy`, kill -9 required) for cross-sheet formula batches even at 3-5 ops; the prior "â‰¤ 12 ops safe" guideline is **not reliable**. Rule: **cross-sheet formulas go through non-resident one-big-batch OR individual `set`** (100% reliable). Pure value-set batches (no formulas) stay reliable at 50-80+ ops even in resident. **Multiple officecli resident processes on the same machine also contend** â€” if another agent/session is running resident, expect non-deterministic hangs.
-- **Conditional formatting naming asymmetry** â€” the element name for `--type` is `conditionalformatting`; the path suffix is `/cf[N]`. Use `officecli help xlsx conditionalformatting` for schema, `/cf[N]` for paths.
-- **Sheet `position` prop on add** â€” help says Add processes `position`, but the prop is often ignored. Reorder with `officecli move --index` / `--after` / `--before` after creating the sheet.
-- **`remove /sheet[N]` cascade guard** â€” rejects sheet remove/rename when the sheet is referenced by validation / conditional format / sparkline / hyperlink / named range on another sheet. Remove those dependent elements first, then remove the sheet.
-- **Batch JSON rejects cell `color` alias** â€” inside batch `props`, `"color": "FF0000"` errors `ambiguous in cell context â€” use 'font.color' (text) or 'fill' (bg)`. The CLI at shell level accepts `--prop color=...` / `--prop size=14` as aliases on non-cell elements, but inside batch JSON on a cell always write the full dotted name: `"font.color"`, `"font.size"`, `"font.name"`.
+- **Chart series are immutable after create** — to add/change a series: `remove` + `add` with the full series list. (Position is mutable: `set chart[N] --prop anchor=` / `x/y/width/height`.) `remove chart[N]` shifts subsequent indices down; re-add appends at end.
+- **`validate` while resident open** — reports spurious `tableParts` / `drawing` errors. Always `close` first.
+- **Batch + resident for formulas — avoid.** Observed deadlocks (CPU 99%, `main pipe busy`, kill -9 required) for cross-sheet formula batches even at 3-5 ops; the prior "≤ 12 ops safe" guideline is **not reliable**. Rule: **cross-sheet formulas go through non-resident one-big-batch OR individual `set`** (100% reliable). Pure value-set batches (no formulas) stay reliable at 50-80+ ops even in resident. **Multiple officecli resident processes on the same machine also contend** — if another agent/session is running resident, expect non-deterministic hangs.
+- **Conditional formatting naming asymmetry** — the element name for `--type` is `conditionalformatting`; the path suffix is `/cf[N]`. Use `officecli help xlsx conditionalformatting` for schema, `/cf[N]` for paths.
+- **Sheet `position` prop on add** — help says Add processes `position`, but the prop is often ignored. Reorder with `officecli move --index` / `--after` / `--before` after creating the sheet.
+- **`remove /sheet[N]` cascade guard** — rejects sheet remove/rename when the sheet is referenced by validation / conditional format / sparkline / hyperlink / named range on another sheet. Remove those dependent elements first, then remove the sheet.
+- **Batch JSON rejects cell `color` alias** — inside batch `props`, `"color": "FF0000"` errors `ambiguous in cell context — use 'font.color' (text) or 'fill' (bg)`. The CLI at shell level accepts `--prop color=...` / `--prop size=14` as aliases on non-cell elements, but inside batch JSON on a cell always write the full dotted name: `"font.color"`, `"font.size"`, `"font.name"`.
 
 ### Renderer caveats (cross-viewer color fidelity)
 
-`officecli view html` is the right tool for structural QA (overflow, truncation, placeholder leakage, layout) â€” Read the returned HTML path. Some chart rendering details vary across the viewer the end user opens the file in. Observed divergences:
+`officecli view html` is the right tool for structural QA (overflow, truncation, placeholder leakage, layout) — Read the returned HTML path. Some chart rendering details vary across the viewer the end user opens the file in. Observed divergences:
 
 - **Pie / doughnut fill colors may collapse to a single theme tint** in some viewers (slices look "all white" or "all one color"). The file may be fine in the user's target viewer.
 - **Line chart / column chart series colors may drift** from the workbook theme in some viewers.
 - **Form-control checkboxes may render as double-boxed** in some viewers.
 
-Before calling a color or chart "broken", open the file in the user's actual target viewer. If it looks correct there, the problem is viewer rendering, not data â€” do not chase it. The CLI's structural checks (`###`, truncation, placeholder text, layout) remain authoritative.
+Before calling a color or chart "broken", open the file in the user's actual target viewer. If it looks correct there, the problem is viewer rendering, not data — do not chase it. The CLI's structural checks (`###`, truncation, placeholder text, layout) remain authoritative.
 
 ### Escape layers (shell quoting is above; these are the extras)
 
 `$` is the shell layer (single-quote it, above). `\n` / `\t` in a prop value ARE interpreted by the CLI into a real newline / tab. Two more layers:
 
-- **JSON level (batch).** Standard JSON escapes â€” `"\n"`, `"\t"`, `"\""`. A real backslash in the final string is `"\\\\"`.
-- **Excel level.** `\n` in a cell is a real line break â€” pair with `--prop wrapText=true` so Excel shows the wrap. Works in a shell-quoted prop directly (`--prop value='a\nb'`); `"\n"` inside batch JSON gives the same. When in doubt, `officecli get` the cell and compare character-for-character.
+- **JSON level (batch).** Standard JSON escapes — `"\n"`, `"\t"`, `"\""`. A real backslash in the final string is `"\\\\"`.
+- **Excel level.** `\n` in a cell is a real line break — pair with `--prop wrapText=true` so Excel shows the wrap. Works in a shell-quoted prop directly (`--prop value='a\nb'`); `"\n"` inside batch JSON gives the same. When in doubt, `officecli get` the cell and compare character-for-character.
 
 ### Other common pitfalls
 
 | Pitfall                           | Fix                                                                                                                                     |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `--name "foo"`                    | All attrs go through `--prop`: `--prop name="foo"`                                                                                      |
-| Guessing a prop name              | `officecli help xlsx <element>` â€” don't improvise                                                                                     |
-| `--prop color=...` on a cell      | Ambiguous â€” use `font.color` (text) or `fill` (bg). Also applies inside batch JSON: always use full dotted names, never shell aliases |
+| Guessing a prop name              | `officecli help xlsx <element>` — don't improvise                                                                                     |
+| `--prop color=...` on a cell      | Ambiguous — use `font.color` (text) or `fill` (bg). Also applies inside batch JSON: always use full dotted names, never shell aliases |
 | `#FF0000` hex colors              | Drop the `#`: `FF0000`                                                                                                                  |
 | `--index` vs `[N]`                | `--index` is 0-based (array); `[N]` paths are 1-based (XPath)                                                                           |
 | Unquoted `[N]` in zsh/bash        | Quote every path: `"/Sheet1/row[1]"`                                                                                                    |

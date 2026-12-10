@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\input{gaya-publikasi}
+\begin{document}
+\noindent\penanda{ARTIKEL PENELITIAN}\par\vspace{3mm}
+{\noindent\sffamily\bfseries\fontsize{22}{27}\selectfont\raggedright Estimasi Galat pada Model Prediksi Deret Waktu\par}
+\vspace{4mm}
+\noindent{\sffamily\bfseries Penulis Pertama\textsuperscript{1}, Penulis Kedua\textsuperscript{2}}\par
+\noindent{\small\color{redup}\textsuperscript{1,2}Program Studi, Universitas \quad Korespondensi: email@kampus.ac.id}
+
+\begin{kartuisi}
+\penanda{ABSTRAK}\par\smallskip\small
+Tuliskan latar belakang, tujuan, metode, hasil utama, dan simpulan dalam satu paragraf ringkas. Seluruh angka dalam contoh ini hanya ilustrasi.
+\par\smallskip\textbf{Kata kunci:} deret waktu, prediksi, galat
+\par\medskip\penanda{ABSTRACT}\par\smallskip\itshape
+State the background, aim, method, main result, and conclusion in one short paragraph. All numbers in this sample are illustrative.
+\par\smallskip\upshape\textbf{Keywords:} time series, forecasting, error
+\end{kartuisi}
+
+\section{Pendahuluan}
+Uraikan masalah, celah penelitian, dan kontribusi artikel. Sitasi ditulis seperti ini \cite{satu,dua}.
+
+\section{Metode}
+Galat diukur dengan \emph{root mean square error},
+\begin{equation}
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat{y}_i\right)^2},
+\end{equation}
+dengan $y_i$ nilai amatan, $\hat{y}_i$ nilai prediksi, dan $n$ banyaknya data uji.
+
+\section{Hasil dan Pembahasan}
+Tabel~\ref{tab:galat} membandingkan galat kedua model.
+\begin{table}[ht]
+\centering\caption{Perbandingan galat (angka contoh)}\label{tab:galat}
+\begin{tabular*}{.7\linewidth}{@{\extracolsep{\fill}}lcc}
+\toprule Model & RMSE & MAE\\ \midrule
+Acuan & 0,182 & 0,141\\
+Usulan & \textbf{0,097} & \textbf{0,076}\\ \bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Simpulan}
+Jawab tujuan penelitian, sebutkan keterbatasan, dan arah penelitian berikutnya.
+
+\begin{thebibliography}{9}
+\bibitem{satu} Nama Penulis. (Tahun). Judul artikel. \emph{Nama Jurnal}, volume(nomor), halaman.
+\bibitem{dua} Nama Penulis. (Tahun). \emph{Judul buku}. Penerbit.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 ---
 name: methodology-audit
-description: Mengulas kekuatan, ancaman validitas, bias, asumsi statistik, reproduksibilitas, dan kelayakan desain.
+description: Mengulas kekuatan, ancaman validitas, bias, asumsi statistik, reproduksibilitas, dan kelayakan desain. Gunakan saat tugas melibatkan methodology audit.
 ---
 
 ## Standar mutu lintas skill
@@ -25,7 +25,7 @@ Periksa internal/external/measurement validity, confounding, bias, sampling, asu
 
 ## Workflow
 
-1. Tautkan pertanyaan â†’ desain â†’ data â†’ analisis â†’ inferensi.
+1. Tautkan pertanyaan → desain → data → analisis → inferensi.
 2. Catat ancaman, kemungkinan dampak, dan mitigasi/alternatif.
 3. Pisahkan critical blocker, major concern, minor issue, dan suggestion.
 4. Nyatakan bagian yang tak dapat diaudit dari konteks tersedia.

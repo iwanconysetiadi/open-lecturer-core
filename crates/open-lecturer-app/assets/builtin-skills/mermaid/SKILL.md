@@ -1,6 +1,6 @@
 ---
 name: mermaid
-description: Merancang diagram ilmiah, teknis, sistem, dan pengajaran; memilih notasi serta format yang tepat dan memvalidasi keterlacakan struktur.
+description: Merancang diagram ilmiah, teknis, sistem, dan pengajaran; memilih notasi serta format yang tepat dan memvalidasi keterlacakan struktur. Gunakan saat tugas melibatkan mermaid.
 ---
 
 ## Mission

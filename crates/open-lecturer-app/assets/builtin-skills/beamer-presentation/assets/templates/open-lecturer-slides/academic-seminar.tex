@@ -1,0 +1,31 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\definecolor{aksen}{HTML}{0A4FD0}
+\definecolor{aksendua}{HTML}{7B3FE4}
+\input{gaya}\input{identitas}
+\begin{document}
+\halamanjudul{SEMINAR NASIONAL 2026}{Estimasi galat\\deret waktu.}{Perbandingan model usulan dan model acuan.}
+\begin{frame}[plain]\begin{kanvas}
+  \kepala{METODE}{Tiga tahap. Satu alur.}
+  \foreach \x/\n/\j/\d in {12/01/Siapkan/{Bersihkan data dan bagi menurut urutan waktu.},58.7/02/Latih/{Latih model acuan dan usulan pada data latih.},105.4/03/Uji/{Bandingkan RMSE dan MAE pada data uji.}}{
+    \kotak{\x}{14}{\x+42.6}{58}
+    \node[text=aksen] at (\x+5,52) {\huruf{28}{30}\bfseries \n};
+    \node at (\x+5,35) {\huruf{13}{15}\bfseries \j};
+    \node[text=redup,text width=33mm] at (\x+5,28) {\huruf{8.5}{11.5}\d};}
+  \kaki{Alur contoh.}
+\end{kanvas}\end{frame}
+\begin{frame}[plain]\begin{kanvas}
+  \kepala{HASIL}{Galat turun hampir setengah.}
+  \kotakwarna{12}{14}{72}{60}
+  \node[text=white] at (18,52) {\huruf{46}{48}\bfseries 47\%};
+  \node[text=white,text width=46mm] at (18,30) {\huruf{10}{13}RMSE lebih rendah daripada model acuan.};
+  \kotak{76}{14}{148}{60}
+  \node at (82,54) {\huruf{9}{11}\bfseries RMSE pada data uji};
+  \node[text=redup] at (82,45) {\huruf{8}{10}Acuan};
+  \fill[black!22,rounded corners=1.5mm] (82,33) rectangle (134,40);
+  \node[anchor=west] at (136,36.5) {\huruf{8}{10}0,182};
+  \node[text=redup] at (82,28) {\huruf{8}{10}Usulan};
+  \shade[rounded corners=1.5mm,left color=aksen,right color=aksendua] (82,16.5) rectangle (109.7,23.5);
+  \node[anchor=west] at (111.7,20) {\huruf{8}{10}\bfseries 0,097};
+  \kaki{Gambar 1. Angka contoh, bukan hasil penelitian.}
+\end{kanvas}\end{frame}
+\end{document}

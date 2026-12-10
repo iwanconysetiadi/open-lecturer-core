@@ -1,6 +1,6 @@
 ---
 name: worked-example
-description: Menyusun contoh terpandu yang menjelaskan alasan dan langkah, bukan hanya jawaban.
+description: Menyusun contoh terpandu yang menjelaskan alasan dan langkah, bukan hanya jawaban. Gunakan saat tugas melibatkan worked example.
 ---
 
 ## Standar mutu lintas skill

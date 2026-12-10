@@ -1,6 +1,6 @@
 ---
 name: timeline-design
-description: Menyusun timeline proposal berdasarkan dependencies, durasi, milestone, dan buffer.
+description: Menyusun timeline proposal berdasarkan dependencies, durasi, milestone, dan buffer. Gunakan saat tugas melibatkan timeline design.
 ---
 
 ## Standar mutu lintas skill

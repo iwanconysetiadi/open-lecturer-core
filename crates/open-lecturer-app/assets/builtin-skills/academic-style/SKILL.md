@@ -1,6 +1,6 @@
 ---
 name: academic-style
-description: Memperbaiki keterbacaan, terminologi, dan nada akademik tanpa mengubah makna atau kepastian.
+description: Memperbaiki keterbacaan, terminologi, dan nada akademik tanpa mengubah makna atau kepastian. Gunakan saat tugas melibatkan academic style.
 ---
 
 ## Standar mutu lintas skill

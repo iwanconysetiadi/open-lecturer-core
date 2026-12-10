@@ -1,6 +1,6 @@
 ---
 name: exercise-design
-description: Membuat set latihan secukupnya dengan variasi tujuan dan tingkat tantangan.
+description: Membuat set latihan secukupnya dengan variasi tujuan dan tingkat tantangan. Gunakan saat tugas melibatkan exercise design.
 ---
 
 ## Standar mutu lintas skill

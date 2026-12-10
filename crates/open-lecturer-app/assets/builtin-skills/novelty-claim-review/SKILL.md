@@ -1,6 +1,6 @@
 ---
 name: novelty-claim-review
-description: Menguji klaim kebaruan proposal agar tidak lebih kuat daripada cakupan bukti literatur.
+description: Menguji klaim kebaruan proposal agar tidak lebih kuat daripada cakupan bukti literatur. Gunakan saat tugas melibatkan novelty claim review.
 ---
 
 ## Standar mutu lintas skill
@@ -32,7 +32,7 @@ Tanyakan bukti apa yang mendukung; apakah kebaruan pada teori, metode, konteks, 
 
 ## Quality checks
 
-Tidak menyimpulkan â€œpertamaâ€ dari pencarian terbatas; bedakan novelty konteks dari novelty konsep/metode.
+Tidak menyimpulkan “pertama” dari pencarian terbatas; bedakan novelty konteks dari novelty konsep/metode.
 
 ## Failure / stop conditions
 

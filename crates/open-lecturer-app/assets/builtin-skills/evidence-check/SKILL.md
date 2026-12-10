@@ -1,6 +1,6 @@
 ---
 name: evidence-check
-description: Mengklasifikasikan klaim akademik dan menandai bukti yang belum tersedia.
+description: Mengklasifikasikan klaim akademik dan menandai bukti yang belum tersedia. Gunakan saat tugas melibatkan evidence check.
 ---
 
 ## Standar mutu lintas skill

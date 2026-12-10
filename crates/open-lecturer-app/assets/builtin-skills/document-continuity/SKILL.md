@@ -1,6 +1,6 @@
 ---
 name: document-continuity
-description: Mengaudit konsistensi terminology, notation, aims, methods, results, references, dan claims lintas dokumen panjang.
+description: Mengaudit konsistensi terminology, notation, aims, methods, results, references, dan claims lintas dokumen panjang. Gunakan saat tugas melibatkan document continuity.
 ---
 
 ## Standar mutu lintas skill

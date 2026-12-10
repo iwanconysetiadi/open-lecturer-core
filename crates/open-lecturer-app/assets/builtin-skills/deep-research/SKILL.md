@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Menjalankan riset literatur multi-sumber secara bertahap, menelaah paper yang dapat diakses, menyintesis bukti, dan menyusun laporan yang dapat ditelusuri.
+description: Menjalankan riset literatur multi-sumber secara bertahap, menelaah paper yang dapat diakses, menyintesis bukti, dan menyusun laporan yang dapat ditelusuri. Gunakan saat tugas melibatkan deep research.
 ---
 
 # Deep Research

@@ -1,6 +1,6 @@
 ---
 name: rubric-design
-description: Membuat draft rubrik sederhana dengan kriteria dan deskriptor yang dapat diamati.
+description: Membuat draft rubrik sederhana dengan kriteria dan deskriptor yang dapat diamati. Gunakan saat tugas melibatkan rubric design.
 ---
 
 ## Standar mutu lintas skill

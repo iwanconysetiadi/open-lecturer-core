@@ -1,6 +1,6 @@
 ---
 name: project-retrospective
-description: Mengubah pengalaman satu run menjadi pelajaran yang dapat diuji, lalu mempromosikan hanya pelajaran terverifikasi menjadi skill atau aturan.
+description: Mengubah pengalaman satu run menjadi pelajaran yang dapat diuji, lalu mempromosikan hanya pelajaran terverifikasi menjadi skill atau aturan. Gunakan saat tugas melibatkan project retrospective.
 ---
 
 ## Tujuan

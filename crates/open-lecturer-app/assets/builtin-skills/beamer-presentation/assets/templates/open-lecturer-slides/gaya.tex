@@ -1,0 +1,33 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet,microtype,amsmath,tikz}
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\definecolor{tinta}{HTML}{1D1D1F}
+\definecolor{redup}{HTML}{6E6E73}
+\definecolor{kartu}{HTML}{F5F5F7}
+\setbeamercolor{normal text}{fg=tinta}
+% satu slide = satu kanvas 160 x 90 mm
+\newenvironment{kanvas}{\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm,
+  every node/.style={inner sep=0pt,anchor=north west,align=left}]}{\end{tikzpicture}}
+\newcommand{\huruf}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\kepala}[2]{%
+  \node[text=aksen] at (12,82) {\huruf{9}{11}\bfseries #1};
+  \node at (12,76.5) {\huruf{22}{25}\bfseries #2};}
+\newcommand{\kotak}[4]{\fill[kartu,rounded corners=4mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\kotakwarna}[4]{\shade[rounded corners=4mm,left color=aksen,right color=aksendua,shading angle=60] (#1,#2) rectangle (#3,#4);}
+\newcommand{\kaki}[1]{\node[text=redup] at (12,6.5) {\huruf{6.5}{8}#1};
+  \node[text=redup,anchor=north east] at (148,6.5) {\huruf{6.5}{8}\insertframenumber};}
+\newcommand{\halamanjudul}[3]{%
+\begin{frame}[plain]\begin{kanvas}
+  \kotakwarna{104}{8}{152}{82}
+  \node[text=aksen] at (12,76) {\huruf{9}{11}\bfseries #1};
+  \node[text width=90mm] at (12,66) {\huruf{30}{34}\bfseries\spaceskip=.3em\relax #2\par};
+  \begin{scope}\clip[rounded corners=4mm] (104,8) rectangle (152,82);
+    \foreach \r in {12,22,...,72}{\draw[white,opacity=.28,line width=.5pt] (152,8) circle (\r);}
+  \end{scope}
+  \node[text=redup,text width=84mm] at (12,30) {\huruf{11}{15}#3};
+  \node[text width=90mm] at (12,16) {\huruf{9}{12}\bfseries\insertauthor\par\mdseries\color{redup}\insertinstitute\par};
+\end{kanvas}\end{frame}}

@@ -1,6 +1,6 @@
 ---
 name: research-framing
-description: Mengubah minat riset menjadi masalah dan konteks yang dapat diteliti tanpa mengklaim novelty.
+description: Mengubah minat riset menjadi masalah dan konteks yang dapat diteliti tanpa mengklaim novelty. Gunakan saat tugas melibatkan research framing.
 ---
 
 ## Standar mutu lintas skill

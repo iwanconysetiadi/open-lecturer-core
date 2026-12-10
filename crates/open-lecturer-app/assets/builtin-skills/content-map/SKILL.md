@@ -1,6 +1,6 @@
 ---
 name: content-map
-description: Membuat peta konsep yang menghubungkan prasyarat, konsep inti, dukungan, dan aplikasi.
+description: Membuat peta konsep yang menghubungkan prasyarat, konsep inti, dukungan, dan aplikasi. Gunakan saat tugas melibatkan content map.
 ---
 
 ## Standar mutu lintas skill
@@ -17,7 +17,7 @@ Gunakan setelah learning outcomes dan scope tersedia. Petakan setiap konsep ke s
 
 Tunjukkan dependency dengan urutan/panah dan jelaskan kaitannya secara singkat. Deteksi topik yang tidak mendukung tujuan, prasyarat yang hilang, dan cakupan yang terlalu besar. Jangan mengubah daftar topik menjadi peta linear tanpa alasan. Tandai hubungan yang perlu konfirmasi ahli.
 
-Labeli relasi panah secara eksplisit (mis. â€œmembutuhkanâ€, â€œmendukungâ€, â€œditerapkan padaâ€) agar dependency tidak disimpulkan hanya dari posisi. Pisahkan konsep wajib dari pilihan/enrichment dan tandai node yang namanya atau relasinya masih ambigu.
+Labeli relasi panah secara eksplisit (mis. “membutuhkan”, “mendukung”, “diterapkan pada”) agar dependency tidak disimpulkan hanya dari posisi. Pisahkan konsep wajib dari pilihan/enrichment dan tandai node yang namanya atau relasinya masih ambigu.
 
 ## Batas dan hasil
 

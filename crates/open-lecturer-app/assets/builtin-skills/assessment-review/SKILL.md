@@ -1,6 +1,6 @@
 ---
 name: assessment-review
-description: Mengaudit alignment, kejelasan, kesulitan, fairness, dan kelayakan asesmen.
+description: Mengaudit alignment, kejelasan, kesulitan, fairness, dan kelayakan asesmen. Gunakan saat tugas melibatkan assessment review.
 ---
 
 ## Standar mutu lintas skill

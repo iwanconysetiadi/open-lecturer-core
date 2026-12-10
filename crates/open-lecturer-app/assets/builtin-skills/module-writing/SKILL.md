@@ -1,6 +1,6 @@
 ---
 name: module-writing
-description: Mengembangkan modul mandiri dengan tujuan, penjelasan, aktivitas, latihan, dan refleksi.
+description: Mengembangkan modul mandiri dengan tujuan, penjelasan, aktivitas, latihan, dan refleksi. Gunakan saat tugas melibatkan module writing.
 ---
 
 ## Standar mutu lintas skill
@@ -17,4 +17,4 @@ Tulis satu unit yang dapat dipelajari dengan instruksi, materi, aktivitas, dan c
 
 ## Batas dan hasil
 
-Jika outline, sumber, atau outcome belum disetujui, berhenti pada bagian yang tidak bergantung pada keputusan tersebut dan tandai gap. Keluaran per tahap: satu unit/bagian, sumber yang dipakai, status review, dan langkah berikutnyaâ€”bukan seluruh modul sekaligus.
+Jika outline, sumber, atau outcome belum disetujui, berhenti pada bagian yang tidak bergantung pada keputusan tersebut dan tandai gap. Keluaran per tahap: satu unit/bagian, sumber yang dipakai, status review, dan langkah berikutnya—bukan seluruh modul sekaligus.

@@ -1,6 +1,6 @@
 ---
 name: curve-fitting
-description: Membandingkan dan meninjau model kurva berdasarkan rationale, parameter, residual, uncertainty, dan risiko extrapolation.
+description: Membandingkan dan meninjau model kurva berdasarkan rationale, parameter, residual, uncertainty, dan risiko extrapolation. Gunakan saat tugas melibatkan curve fitting.
 ---
 
 ## Standar mutu lintas skill
@@ -9,7 +9,7 @@ Gunakan panduan khusus skill ini sebagai prosedur inti dan [standar mutu akademi
 
 ## Purpose
 
-Melakukan fit yang dapat direproduksi tanpa memilih model hanya karena RÂ².
+Melakukan fit yang dapat direproduksi tanpa memilih model hanya karena R².
 
 ## When to use
 
@@ -21,7 +21,7 @@ Perlu data x/y dan units, objective, model/fisika yang diketahui, uncertainty/we
 
 ## Method selection logic
 
-Dukung linear, polynomial orde rendah, exponential, power law, logarithmic, dan fungsi yang diberikan pengguna. Bandingkan kandidat berdasarkan physics/rationale, identifiability, jumlah parameter, residual pattern, uncertainty, overfit, dan tujuan; RÂ² satu indikator deskriptif, bukan pemilih tunggal.
+Dukung linear, polynomial orde rendah, exponential, power law, logarithmic, dan fungsi yang diberikan pengguna. Bandingkan kandidat berdasarkan physics/rationale, identifiability, jumlah parameter, residual pattern, uncertainty, overfit, dan tujuan; R² satu indikator deskriptif, bukan pemilih tunggal.
 
 ## Workflow
 
@@ -37,11 +37,11 @@ Unit dan arti parameter konsisten; tidak extrapolate melewati dukungan data tanp
 
 ## Diagnostics
 
-Laporkan residual pattern, covariance/SE atau keterbatasannya, convergence, RÂ² (jika tepat), jumlah observasi, dan model perbandingan.
+Laporkan residual pattern, covariance/SE atau keterbatasannya, convergence, R² (jika tepat), jumlah observasi, dan model perbandingan.
 
 ## Failure conditions
 
-Jika model rationale, units, atau data tidak cukup, jangan fit sebagai jawaban ilmiah. RÂ² tinggi tidak mengatasi misspecification.
+Jika model rationale, units, atau data tidak cukup, jangan fit sebagai jawaban ilmiah. R² tinggi tidak mengatasi misspecification.
 
 ## Output contract
 

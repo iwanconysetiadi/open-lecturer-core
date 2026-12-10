@@ -1,6 +1,6 @@
 ---
 name: methodology-design
-description: Membandingkan dan menyusun desain penelitian yang koheren dengan pertanyaan, bukti, etika, dan kelayakan.
+description: Membandingkan dan menyusun desain penelitian yang koheren dengan pertanyaan, bukti, etika, dan kelayakan. Gunakan saat tugas melibatkan methodology design.
 ---
 
 ## Standar mutu lintas skill
@@ -61,3 +61,7 @@ Untuk rancangan yang diminta, buat `methodology-options.md` atau bagian setara y
 Peneliti memilih pertanyaan final, desain, populasi/sampling, instrumen, ukuran sampel, dan strategi analisis. Ahli bidang/statistik serta komite etik atau petugas keselamatan meninjau bagian yang berada dalam kewenangannya sebelum pengumpulan data.
 
 Gunakan keputusan pengguna yang sudah tercatat selama cakupan dan asumsinya masih berlaku; jangan meminta persetujuan yang sama pada setiap serah tugas. Dalam tim, sertakan lokasi keputusan itu, keluaran, skill yang dipakai, pemeriksaan aktual, dan keputusan tertunda dalam laporan kepada leader. Jika keputusan yang diperlukan belum ada atau berubah secara material, laporkan bagian yang terhalang kepada leader; penugasan internal bukan persetujuan peneliti atau izin etik. Kerjakan bagian independen yang sudah diizinkan, lalu akhiri giliran saat menunggu.
+
+## Urutan pemakaian skill metodologi
+
+`research-framing` → `research-question-design` → `hypothesis-design` → `methodology-design`/`experimental-design`. Tambahkan `survey-instrument-design` untuk kuesioner atau `qualitative-analysis` untuk data kualitatif. Jalankan `research-ethics-compliance` sebelum eksekusi. Audit dengan `methodology-audit` → `statistical-analysis`/`measurement-uncertainty` → `limitation-analysis`. Untuk proposal: `proposal-architecture` → `proposal-review`; untuk pendanaan: `grant-proposal-design`.

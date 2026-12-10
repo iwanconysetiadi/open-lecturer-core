@@ -1,6 +1,6 @@
 ---
 name: numerical-modeling
-description: Membantu komputasi numerik dasar dengan metode, error, convergence, stability, dan benchmark eksplisit.
+description: Membantu komputasi numerik dasar dengan metode, error, convergence, stability, dan benchmark eksplisit. Gunakan saat tugas melibatkan numerical modeling.
 ---
 
 ## Standar mutu lintas skill

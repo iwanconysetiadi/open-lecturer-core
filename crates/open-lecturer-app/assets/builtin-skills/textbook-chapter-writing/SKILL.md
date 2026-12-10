@@ -1,6 +1,6 @@
 ---
 name: textbook-chapter-writing
-description: Menulis draft bab buku/diktat dengan alur konseptual, rigor, dan konsistensi.
+description: Menulis draft bab buku/diktat dengan alur konseptual, rigor, dan konsistensi. Gunakan saat tugas melibatkan textbook chapter writing.
 ---
 
 ## Standar mutu lintas skill
@@ -47,7 +47,7 @@ Lakukan pass terpisah setelah draft: (1) periksa alur argumen, ketepatan istilah
 ## Gambar, tabel, dan rujukan silang
 
 - Sertakan gambar atau tabel hanya bila membantu menjelaskan konsep, menunjukkan data, membandingkan kasus, atau merangkum informasi yang sulit dibaca dalam prosa. Sebutkan fungsi dan statusnya (asli, dari penulis/pengguna, atau sumber belum tersedia); jangan menambahkan visual sekadar dekorasi.
-- Rujuk setiap gambar/tabel secara eksplisit dalam narasi dengan nomor/label yang benar, sedekat mungkin sebelum atau sesudah elemen itu muncul. Jelaskan apa yang perlu diperhatikan dan bagaimana elemen tersebut mendukung uraian. Jangan menulis â€œgambar di bawah/di atasâ€ karena tata letak dapat berubah; gunakan â€œGambar 2.1â€ atau label stabil sesuai format.
+- Rujuk setiap gambar/tabel secara eksplisit dalam narasi dengan nomor/label yang benar, sedekat mungkin sebelum atau sesudah elemen itu muncul. Jelaskan apa yang perlu diperhatikan dan bagaimana elemen tersebut mendukung uraian. Jangan menulis “gambar di bawah/di atas” karena tata letak dapat berubah; gunakan “Gambar 2.1” atau label stabil sesuai format.
 - Pastikan setiap elemen bernomor dirujuk di teks, nomor unik dan berurutan, dan rujukan silang tidak menunjuk ke elemen yang hilang atau nomor lama. Jangan menyebut angka/tren yang tidak tampak atau tidak didukung oleh gambar/tabel.
 - Caption gambar menjelaskan subjek dan pesan yang diperlukan untuk memahaminya secara mandiri; definisikan singkatan, simbol, warna, panel, skala, dan unit yang belum dijelaskan dalam teks. Caption tabel menyatakan isi/populasi atau kondisi yang dirangkum; gunakan judul di atas tabel bila konvensi format menghendaki. Hindari mengulang seluruh uraian dalam caption.
 - Tabel memiliki heading kolom/baris yang jelas, satuan pada header atau sel yang konsisten, dan catatan kaki untuk singkatan, metode, kondisi, atau pengecualian yang diperlukan. Jangan memakai format tabel untuk data yang lebih mudah dipahami dalam prosa; jangan memecah satu tabel menjadi banyak tabel kecil tanpa alasan.
@@ -68,11 +68,11 @@ Dalam source Markdown, jangan memaksakan page break antarsubbab. Pada dokumen be
 
 Mulai dari fenomena, pertanyaan, atau masalah bila itu membantu pembaca memahami alasan konsep diperkenalkan. Jelaskan model sebelum menggunakannya dalam persamaan. Bedakan fenomena yang diamati, hukum, definisi, model, idealisasi, pendekatan (approximation), dan representasi matematis; jangan menyajikan kesimpulan yang bergantung pada model sebagai pernyataan universal.
 
-Untuk materi yang memerlukan pemodelan, nyatakan sesuai relevansi: sistem yang dikaji, variabel, koordinat/kerangka acuan, arah positif atau konvensi tanda, asumsi, idealisasi/pendekatan, kondisi batas, serta domain validitas. Gunakan qualifier yang sesuai, misalnya â€œdalam model ...â€ atau â€œuntuk kondisi ...â€, bila hukum atau representasi hanya berlaku dengan syarat tertentu.
+Untuk materi yang memerlukan pemodelan, nyatakan sesuai relevansi: sistem yang dikaji, variabel, koordinat/kerangka acuan, arah positif atau konvensi tanda, asumsi, idealisasi/pendekatan, kondisi batas, serta domain validitas. Gunakan qualifier yang sesuai, misalnya “dalam model ...” atau “untuk kondisi ...”, bila hukum atau representasi hanya berlaku dengan syarat tertentu.
 
 ## Istilah dan simbol
 
-Definisikan istilah ketika pertama kali diperlukan untuk mengikuti penjelasan, bukan jauh sebelum konteksnya. Gunakan istilah Indonesia yang mapan. Jika padanan bahasa Inggris penting untuk menautkan pembaca ke literatur, perkenalkan sekali pada pemakaian pertama (misalnya â€œpanjang lintasan optik (_optical path length_, OPL)â€), lalu gunakan istilah pilihan secara konsisten.
+Definisikan istilah ketika pertama kali diperlukan untuk mengikuti penjelasan, bukan jauh sebelum konteksnya. Gunakan istilah Indonesia yang mapan. Jika padanan bahasa Inggris penting untuk menautkan pembaca ke literatur, perkenalkan sekali pada pemakaian pertama (misalnya “panjang lintasan optik (_optical path length_, OPL)”), lalu gunakan istilah pilihan secara konsisten.
 
 Definisikan simbol sebelum atau segera setelah persamaan pertama yang memakainya. Jaga konsistensi simbol, subskrip, satuan, notasi skalar/vektor, singkatan, dan konvensi tanda. Jangan menukar sinonim teknis seolah-olah maknanya identik tanpa alasan yang dijelaskan.
 

@@ -1,6 +1,6 @@
 ---
 name: scientific-argumentation
-description: Memperjelas struktur argumen ilmiah dan hubungan alasan, evidence, warrant, serta batas klaim.
+description: Memperjelas struktur argumen ilmiah dan hubungan alasan, evidence, warrant, serta batas klaim. Gunakan saat tugas melibatkan scientific argumentation.
 ---
 
 ## Standar mutu lintas skill
@@ -21,7 +21,7 @@ Gunakan draft, research question/tujuan, audiens, konteks disiplin, dan evidence
 
 ## Decision logic
 
-Petakan claimâ†’reason/warrantâ†’evidenceâ†’counterargument/limitation. Bedakan klaim deskriptif, komparatif, kausal, mekanistik, teoretis, dan normatif karena masing-masing memerlukan dukungan berbeda. Periksa relevansi dan cakupan evidence serta warrant/asumsi penghubungnya. Pisahkan fakta sumber, inferensi penulis, dan kesimpulan. Jangan menambah data, mengubah posisi penulis, atau menaikkan kepastian.
+Petakan claim→reason/warrant→evidence→counterargument/limitation. Bedakan klaim deskriptif, komparatif, kausal, mekanistik, teoretis, dan normatif karena masing-masing memerlukan dukungan berbeda. Periksa relevansi dan cakupan evidence serta warrant/asumsi penghubungnya. Pisahkan fakta sumber, inferensi penulis, dan kesimpulan. Jangan menambah data, mengubah posisi penulis, atau menaikkan kepastian.
 
 ## Workflow
 

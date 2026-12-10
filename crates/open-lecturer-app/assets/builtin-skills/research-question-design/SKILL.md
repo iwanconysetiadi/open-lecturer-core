@@ -1,6 +1,6 @@
 ---
 name: research-question-design
-description: Merancang dan mengaudit research question agar fokus, dapat dijawab, dan sesuai bukti yang mungkin.
+description: Merancang dan mengaudit research question agar fokus, dapat dijawab, dan sesuai bukti yang mungkin. Gunakan saat tugas melibatkan research question design.
 ---
 
 ## Standar mutu lintas skill
@@ -21,7 +21,7 @@ Minta framing, tujuan, konteks/populasi, fenomena/variabel kunci, jenis data yan
 
 ## Decision logic
 
-Nilai kejelasan, fokus, keterjawaban dengan bukti yang mungkin tersedia, kelayakan, relevansi, dan risiko trivial/terlalu luas. Cocokkan kata kausal seperti â€œpengaruhâ€ dengan desain yang dapat mendukung inferensi kausal. Tawarkan alternatif defensible tanpa memilih bagi peneliti.
+Nilai kejelasan, fokus, keterjawaban dengan bukti yang mungkin tersedia, kelayakan, relevansi, dan risiko trivial/terlalu luas. Cocokkan kata kausal seperti “pengaruh” dengan desain yang dapat mendukung inferensi kausal. Tawarkan alternatif defensible tanpa memilih bagi peneliti.
 
 ## Workflow
 

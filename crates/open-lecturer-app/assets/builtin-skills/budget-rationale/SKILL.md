@@ -1,6 +1,6 @@
 ---
 name: budget-rationale
-description: Memeriksa kategori dan alasan anggaran agar konsisten dengan metode tanpa menciptakan angka.
+description: Memeriksa kategori dan alasan anggaran agar konsisten dengan metode tanpa menciptakan angka. Gunakan saat tugas melibatkan budget rationale.
 ---
 
 ## Standar mutu lintas skill

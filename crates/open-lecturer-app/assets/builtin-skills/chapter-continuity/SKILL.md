@@ -1,6 +1,6 @@
 ---
 name: chapter-continuity
-description: Mengaudit kesinambungan istilah, prasyarat, dan alur antarbagian terpilih.
+description: Mengaudit kesinambungan istilah, prasyarat, dan alur antarbagian terpilih. Gunakan saat tugas melibatkan chapter continuity.
 ---
 
 ## Standar mutu lintas skill

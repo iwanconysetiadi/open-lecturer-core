@@ -1,6 +1,6 @@
 ---
 name: concise-scientific-writing
-description: Memadatkan tulisan ilmiah tanpa menghapus batas, ketidakpastian, langkah logika, atau atribusi.
+description: Memadatkan tulisan ilmiah tanpa menghapus batas, ketidakpastian, langkah logika, atau atribusi. Gunakan saat tugas melibatkan concise scientific writing.
 ---
 
 ## Standar mutu lintas skill
@@ -21,7 +21,7 @@ Perlu teks, target panjang bila ada, audience, dan bagian yang tidak boleh hilan
 
 ## Decision logic
 
-Pertahankan claim, qualifier, evidence, method detail yang diperlukan, citations, negasi, dan limitation. Pangkas repetisi, filler, atau frasa ambiguâ€”bukan caveat ilmiah.
+Pertahankan claim, qualifier, evidence, method detail yang diperlukan, citations, negasi, dan limitation. Pangkas repetisi, filler, atau frasa ambigu—bukan caveat ilmiah.
 
 ## Workflow
 

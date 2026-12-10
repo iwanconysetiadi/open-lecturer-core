@@ -1,6 +1,6 @@
 ---
 name: lesson-outline
-description: Mengubah tujuan belajar menjadi outline sesi dengan alokasi waktu yang masuk akal.
+description: Mengubah tujuan belajar menjadi outline sesi dengan alokasi waktu yang masuk akal. Gunakan saat tugas melibatkan lesson outline.
 ---
 
 ## Standar mutu lintas skill

@@ -1,6 +1,6 @@
 ---
 name: statistical-analysis
-description: Merancang, menjalankan, dan meninjau analisis statistik yang sesuai dengan pertanyaan, desain, dan struktur data.
+description: Merancang, menjalankan, dan meninjau analisis statistik yang sesuai dengan pertanyaan, desain, dan struktur data. Gunakan saat tugas melibatkan statistical analysis.
 ---
 
 ## Standar mutu lintas skill
@@ -62,3 +62,7 @@ Batasi pada inspeksi/deskripsi bila unit, desain, pairing, populasi, unit variab
 ## Checkpoint manusia
 
 Peneliti/pemilik data menyetujui estimand, transformasi/eksklusi/imputasi, metode inferensial dan batasnya, serta interpretasi dan kesimpulan akhir. Sita memberi bukti dan opsi; manusia membuat keputusan akademik.
+
+## Urutan analisis
+
+`analysis-plan` → `data-inspection`/`data-validation` → `statistical-analysis` → `analysis-diagnostics` → `result-interpretation`. Plot dengan `scientific-plotting` setelah analisis. Pool antarstudi dengan `meta-analysis`. Siapkan `reproducibility-data-management`. Jalankan `methodology-audit` hanya bila desain dipertanyakan.

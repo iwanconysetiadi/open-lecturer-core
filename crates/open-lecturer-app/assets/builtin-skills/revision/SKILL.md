@@ -1,6 +1,6 @@
 ---
 name: revision
-description: Mengubah komentar reviewer atau daftar isu menjadi rencana dan revisi yang dapat dilacak.
+description: Mengubah komentar reviewer atau daftar isu menjadi rencana dan revisi yang dapat dilacak. Gunakan saat tugas melibatkan revision.
 ---
 
 ## Standar mutu lintas skill
@@ -49,3 +49,7 @@ Jika maksud reviewer tidak jelas, tandai perlu klarifikasi; jangan mengarang res
 ## Human checkpoint
 
 Penulis menyetujui perubahan, dan author team mengonfirmasi respons final.
+
+## Urutan tanggapan reviewer
+
+`scientific-review` → `claim-evidence-alignment` → `evidence-check`. Isu metode: `methodology-audit`, `risk-of-bias-appraisal`, `statistical-analysis`; integritas: `academic-integrity-check`; venue: `q1-scopus-paper-review`. Susun perubahan dengan `revision`, lalu `results-to-findings` dan `document-continuity`. Kirim paket dengan `journal-submission-pack`.

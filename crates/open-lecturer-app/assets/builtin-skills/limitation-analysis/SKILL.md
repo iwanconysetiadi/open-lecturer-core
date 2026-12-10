@@ -1,6 +1,6 @@
 ---
 name: limitation-analysis
-description: Mengidentifikasi batas data, metode, sampel, pengukuran, dan generalisasi secara spesifik.
+description: Mengidentifikasi batas data, metode, sampel, pengukuran, dan generalisasi secara spesifik. Gunakan saat tugas melibatkan limitation analysis.
 ---
 
 ## Standar mutu lintas skill

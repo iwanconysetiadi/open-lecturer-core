@@ -1,6 +1,6 @@
 ---
 name: scientific-validation
-description: Mengaudit konsistensi ilmiah, persamaan, unit, boundary conditions, evidence, dan kesimpulan tanpa memberi sertifikasi mutlak.
+description: Mengaudit konsistensi ilmiah, persamaan, unit, boundary conditions, evidence, dan kesimpulan tanpa memberi sertifikasi mutlak. Gunakan saat tugas melibatkan scientific validation.
 ---
 
 ## Standar mutu lintas skill

@@ -1,6 +1,6 @@
 ---
 name: proposal-review
-description: Mengaudit proposal untuk koherensi, signifikansi, feasibility, metode, novelty, bukti, timeline, dan risiko.
+description: Mengaudit proposal untuk koherensi, signifikansi, feasibility, metode, novelty, bukti, timeline, dan risiko. Gunakan saat tugas melibatkan proposal review.
 ---
 
 ## Standar mutu lintas skill
@@ -21,7 +21,7 @@ Gunakan draft, kriteria call/template, sumber, metode, WP, timeline, resource/bu
 
 ## Decision logic
 
-Tinjau problemâ†’evidenceâ†’objectiveâ†’contributionâ†’methodâ†’work planâ†’outputs; nilai coherence, significance, feasibility, methodology, novelty, timeline, risk, evidence, clarity, dan compliance. Tandai temuan CRITICAL/MAJOR/MINOR/SUGGESTION secara hemat.
+Tinjau problem→evidence→objective→contribution→method→work plan→outputs; nilai coherence, significance, feasibility, methodology, novelty, timeline, risk, evidence, clarity, dan compliance. Tandai temuan CRITICAL/MAJOR/MINOR/SUGGESTION secara hemat.
 
 ## Workflow
 

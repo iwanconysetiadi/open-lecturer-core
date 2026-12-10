@@ -1,6 +1,6 @@
 ---
 name: material-architecture
-description: Merancang struktur bahan ajar menengah/panjang sebelum penulisan.
+description: Merancang struktur bahan ajar menengah/panjang sebelum penulisan. Gunakan saat tugas melibatkan material architecture.
 ---
 
 ## Standar mutu lintas skill

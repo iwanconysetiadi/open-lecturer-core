@@ -1,6 +1,6 @@
 ---
 name: scientific-python
-description: Membuat script komputasi saintifik yang dapat dijalankan ulang dan tidak mengubah data mentah.
+description: Membuat script komputasi saintifik yang dapat dijalankan ulang dan tidak mengubah data mentah. Gunakan saat tugas melibatkan scientific python.
 ---
 
 ## Standar mutu lintas skill

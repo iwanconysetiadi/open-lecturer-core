@@ -1,6 +1,6 @@
 ---
 name: literature-mapping
-description: Mengekstrak dan menyintesis literatur dari paper yang diberikan atau sumber yang benar-benar diakses, termasuk perbandingan lintas-paper dan pelacakan bukti.
+description: Mengekstrak dan menyintesis literatur dari paper yang diberikan atau sumber yang benar-benar diakses, termasuk perbandingan lintas-paper dan pelacakan bukti. Gunakan saat tugas melibatkan literature mapping.
 ---
 
 ## Tujuan
@@ -39,4 +39,4 @@ Simpan sebagai `literature-map.md` bila artifact diminta atau akan dipakai tahap
 
 ## Batas dan checkpoint
 
-Korpus yang diberikan pengguna adalah korpus terbatas, bukan otomatis representatif atau lengkap. â€œTidak ditemukan dalam paper iniâ€ tidak sama dengan â€œtidak ada dalam literaturâ€. Sebelum menggunakan peta untuk klaim novelty/gap atau publikasi, jelaskan pencarian tambahan yang dibutuhkan dan minta peneliti menilai kelengkapan/relevansi sumber. Tanpa sumber, berikan rencana pencarian atau kebutuhan bukti; jangan menulis sintesis seolah penelitian literatur telah dilakukan.
+Korpus yang diberikan pengguna adalah korpus terbatas, bukan otomatis representatif atau lengkap. “Tidak ditemukan dalam paper ini” tidak sama dengan “tidak ada dalam literatur”. Sebelum menggunakan peta untuk klaim novelty/gap atau publikasi, jelaskan pencarian tambahan yang dibutuhkan dan minta peneliti menilai kelengkapan/relevansi sumber. Tanpa sumber, berikan rencana pencarian atau kebutuhan bukti; jangan menulis sintesis seolah penelitian literatur telah dilakukan.

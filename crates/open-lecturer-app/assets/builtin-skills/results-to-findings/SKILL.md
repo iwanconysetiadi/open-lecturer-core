@@ -1,6 +1,6 @@
 ---
 name: results-to-findings
-description: Memisahkan raw results, findings, interpretation, dan recommendations dalam pelaporan.
+description: Memisahkan raw results, findings, interpretation, dan recommendations dalam pelaporan. Gunakan saat tugas melibatkan results to findings.
 ---
 
 ## Standar mutu lintas skill
