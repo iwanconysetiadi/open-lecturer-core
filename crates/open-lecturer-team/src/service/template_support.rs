@@ -55,7 +55,7 @@ fn render_template_context(json: &str) -> String {
             let category = template.get("category")?.as_str()?;
             let source = template.get("source")?.as_str()?;
             let location = template.get("location")?.as_str()?;
-            if !["book", "paper", "slides", "report"].contains(&category)
+            if !["book", "paper", "slides", "report", "others"].contains(&category)
                 || !["folder", "builtin"].contains(&source)
                 || name.len() > 200
                 || location.len() > 4096
@@ -92,6 +92,14 @@ mod tests {
         assert!(context.contains("D:/Templates/Book"));
         assert!(context.contains("\"isDefault\":true"));
         assert!(context.contains("current file permissions"));
+    }
+
+    #[test]
+    fn settings_accept_the_others_category() {
+        let context = render_template_context(
+            r#"{"version":1,"templates":[{"name":"Resume","category":"others","source":"folder","location":"D:/Templates/Resume","entrypoint":"resume.tex","isDefault":false}]}"#,
+        );
+        assert!(context.contains("\"category\":\"others\""));
     }
 
     #[test]
