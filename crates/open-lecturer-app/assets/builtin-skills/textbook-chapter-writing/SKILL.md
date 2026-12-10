@@ -36,7 +36,7 @@ Jaga:
 - Setiap contoh harus menyatakan apa yang diilustrasikan, asumsi/nilai yang dipakai, dan apa yang tidak dapat digeneralisasi darinya. Hubungkan kembali contoh ke prinsip umum.
 - Jika ada perbedaan pendekatan, interpretasi, atau hasil dalam sumber, paparkan secara proporsional dan atribusikan; jangan menciptakan konsensus atau debat.
 
-Tandai `[REFERENSI DIPERLUKAN]` atau `[VERIFIKASI SUMBER DIPERLUKAN]`; jangan membuat sitasi atau memperkuat klaim ilmiah hanya agar narasi lancar. Hasilkan satu bagian, bukan seluruh buku. Setelah draft, lakukan review terpisah dan tunggu arahan manusia.
+Tandai `[REFERENSI DIPERLUKAN]` atau `[VERIFIKASI SUMBER DIPERLUKAN]`; jangan membuat sitasi atau memperkuat klaim ilmiah hanya agar narasi lancar. Hasilkan satu bagian, bukan seluruh buku. Setelah draft, lakukan review terpisah. Dalam percakapan individual, tunggu arahan manusia untuk bagian berikutnya kecuali kelanjutannya sudah disetujui. Dalam tim, simpan hasil, laporkan kepada leader beserta sumber dan pemeriksaan yang dilakukan, lalu akhiri giliran. Leader dapat meneruskan tahap yang sudah disetujui pengguna; penugasan leader tidak menggantikan persetujuan outline atau keputusan ilmiah yang masih tertunda.
 
 Tulis untuk level pembaca yang dinyatakan: definisikan istilah sebelum dipakai, jelaskan alasan di balik langkah/derivasi, dan hubungkan contoh dengan konsep tanpa menganggap satu contoh sebagai bukti umum. Tandai asumsi model, satuan, batas berlaku, dan sumber figur/tabel; pastikan pertanyaan latihan hanya menguji materi yang telah diajarkan. Bila level pembaca belum diberikan, nyatakan asumsi prasyarat secara singkat dan pilih penjelasan yang tidak menghilangkan rigor.
 

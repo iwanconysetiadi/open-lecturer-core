@@ -47,6 +47,14 @@ Dira's existing `mermaid` skill now uses the 20-family template catalog imported
 
 Nora is enabled by default. Other presets can be enabled from the assistant settings; existing user choices are preserved.
 
+## Skills in teams
+
+For a new substantive task, Nora and the team leader first clarify the brief in short rounds of three to five relevant questions. They reuse supplied answers and templates, follow up on ambiguity, and record deliverables, formats, required sections, template provenance, sources, constraints, assumptions, and acceptance checks before production. Small tasks stay brief; a request to proceed with defaults is respected within required approval boundaries. Activity Map output filenames are suggestions, not format commitments. Quick Start prefills the leader's composer with this discovery brief; academic rooms use the same brief for prefill and submitted runs.
+
+Team members retain their assistant's conversation skill configuration. The shared team prompts require stage-specific skill loading and handoffs containing prerequisite artifacts, output ownership, acceptance checks, and recorded user approvals. Members report skills actually used, evidence, checks, and blockers to the leader. Skill references do not automatically activate dependencies or install tools; missing capabilities must be routed or resolved before the dependent stage proceeds.
+
+Meta also maps the ethics, survey instrument, qualitative analysis, and grant proposal skills referenced by the methodology workflow. These are selected when relevant, rather than run for every study. Existing user overrides remain authoritative. Recorded approvals can be reused within their scope; unresolved research decisions and ethics permissions still require the responsible human. Finishing an assigned chapter section returns control to the leader, who can continue already authorized stages without a duplicate approval request.
+
 ## Replacing avatars
 
 The supplied avatar pack maps one distinct 1024x1024 WebP image to each agent. Filenames follow stable preset ids; `avatars/avatar-mapping.json` records the name and role mapping. Replace the corresponding image using the same filename, then rebuild the core because these assets are embedded in the executable.

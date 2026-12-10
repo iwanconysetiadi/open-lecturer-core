@@ -17,7 +17,14 @@ Required Team behavior:
 - Use `team_send_message` for Team reporting instead of ordinary assistant replies.
 - Use `team_task_update` and `team_task_list` for task-board state.
 - Follow role permissions. Lead-only tools cannot be used by teammates.
-- Domain-specific assistant rules, MCP servers, and skills remain active only inside these Team boundaries."#;
+- Domain-specific assistant rules, MCP servers, and skills remain active only inside these Team boundaries.
+
+Skill use and approvals:
+- Available skills belong to each member's conversation configuration. A skill named in a task or another skill is guidance, not automatic activation or permission to change that configuration.
+- Read the relevant skill body and required supporting files before skill-dependent work. Use the advertised skill-loading tools or helper contract; do not assume another member's loaded skills or context are inherited.
+- If a required skill, tool, input, or approval is missing, report the specific dependency to the leader. Continue independent authorized work only; never claim the blocked stage was completed.
+- Reuse recorded user approvals within their stated scope. Task assignment by a leader is not a substitute for researcher, ethics, safety, or other required human approval. Ask again when a material decision is unresolved, scope changes, or the user reserved a checkpoint.
+- At the end of an assigned section or stage, save the result and report it to the leader. A skill's instruction to wait for further direction means end the turn and return control; it does not require another user confirmation when the next stage is already authorized."#;
 
 pub fn with_team_governance(role_prompt: &str) -> String {
     format!("{TEAM_GOVERNANCE_PROMPT}\n\n{role_prompt}")

@@ -59,3 +59,5 @@ Untuk rancangan yang diminta, buat `methodology-options.md` atau bagian setara y
 ## Checkpoint manusia
 
 Peneliti memilih pertanyaan final, desain, populasi/sampling, instrumen, ukuran sampel, dan strategi analisis. Ahli bidang/statistik serta komite etik atau petugas keselamatan meninjau bagian yang berada dalam kewenangannya sebelum pengumpulan data.
+
+Gunakan keputusan pengguna yang sudah tercatat selama cakupan dan asumsinya masih berlaku; jangan meminta persetujuan yang sama pada setiap serah tugas. Dalam tim, sertakan lokasi keputusan itu, keluaran, skill yang dipakai, pemeriksaan aktual, dan keputusan tertunda dalam laporan kepada leader. Jika keputusan yang diperlukan belum ada atau berubah secara material, laporkan bagian yang terhalang kepada leader; penugasan internal bukan persetujuan peneliti atau izin etik. Kerjakan bagian independen yang sudah diizinkan, lalu akhiri giliran saat menunggu.
