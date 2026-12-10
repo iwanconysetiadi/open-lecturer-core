@@ -2349,6 +2349,12 @@ fn setup_with_recording_turn_port() -> (
     (svc, team_repo, turn_port, conv_repo)
 }
 
+/// Workspace paths use the platform separator; assertions on path shape compare
+/// the POSIX form so they hold on Windows too.
+fn posix_path(path: &str) -> String {
+    path.replace('\\', "/")
+}
+
 fn setup() -> Arc<TeamSessionService> {
     setup_with_factory(success_factory()).0
 }
@@ -3185,7 +3191,7 @@ async fn create_team_without_workspace_uses_leader_auto_workspace_for_all_initia
     let got = svc.get_team("user1", &created.id).await.unwrap();
     assert!(!got.workspace.trim().is_empty(), "teams.workspace must be set");
     assert!(
-        got.workspace.contains("/conversations/acp-temp-"),
+        posix_path(&got.workspace).contains("/conversations/acp-temp-"),
         "unexpected auto workspace: {}",
         got.workspace
     );
@@ -5613,8 +5619,7 @@ async fn add_agent_uses_team_temp_workspace_when_team_and_leader_workspaces_are_
 
     let got = svc.get_team("user1", &created.id).await.unwrap();
     assert!(
-        got.workspace
-            .contains(&format!("/conversations/team-temp-{}", created.id)),
+        posix_path(&got.workspace).contains(&format!("/conversations/team-temp-{}", created.id)),
         "unexpected team temp workspace: {}",
         got.workspace
     );
@@ -5726,10 +5731,7 @@ async fn add_agent_continues_when_team_temp_leader_patch_fails() {
         .unwrap();
 
     let got = svc.get_team("user1", &created.id).await.unwrap();
-    assert!(
-        got.workspace
-            .contains(&format!("/conversations/team-temp-{}", created.id))
-    );
+    assert!(posix_path(&got.workspace).contains(&format!("/conversations/team-temp-{}", created.id)));
     let added_extra = conv_repo.get_extra(&added.conversation_id).unwrap();
     assert_eq!(
         added_extra.get("workspace").and_then(serde_json::Value::as_str),
@@ -8785,4 +8787,278 @@ async fn activity_rejects_other_user() {
         .await
         .unwrap_err();
     assert!(matches!(err, TeamError::TeamNotFound(_)));
+}
+
+// ---------------------------------------------------------------------------
+// Task dependency wake: `blocked_by` gating through a live TeamSessionService
+// ---------------------------------------------------------------------------
+
+/// Factory that records the team MCP stdio config handed to the first agent
+/// build, so a test can reach the session's real MCP server over TCP.
+fn mcp_capturing_factory(captured: Arc<Mutex<Option<open_lecturer_api_types::TeamMcpStdioConfig>>>) -> AgentFactory {
+    use futures_util::FutureExt;
+    Arc::new(move |opts: BuildTaskOptions| {
+        let captured = captured.clone();
+        async move {
+            let context = opts.context;
+            if let Some(mcp) = context.team.as_ref().and_then(|team| team.mcp.as_ref()) {
+                captured.lock().unwrap().get_or_insert_with(|| mcp.stdio.clone());
+            }
+            Ok(open_lecturer_ai_agent::AgentInstance::Mock(Arc::new(
+                mock_agent::MockAgent::new(context.conversation.conversation_id, context.workspace.path),
+            )))
+        }
+        .boxed()
+    })
+}
+
+async fn mcp_dep_connect(port: u16, token: &str, slot_id: &str) -> tokio::net::TcpStream {
+    use open_lecturer_team::mcp::protocol::{read_frame, write_frame};
+    let mut stream = tokio::net::TcpStream::connect(format!("127.0.0.1:{port}"))
+        .await
+        .expect("connect to team MCP server");
+    let init = serde_json::json!({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+            "auth_token": token,
+            "slot_id": slot_id,
+            "protocolVersion": "2024-11-05",
+            "capabilities": {},
+            "clientInfo": { "name": "dep-wake-test", "version": "0.1" }
+        }
+    });
+    write_frame(&mut stream, &serde_json::to_vec(&init).unwrap())
+        .await
+        .unwrap();
+    let resp: serde_json::Value = serde_json::from_slice(&read_frame(&mut stream).await.unwrap()).unwrap();
+    assert!(
+        resp["result"]["serverInfo"]["name"].is_string(),
+        "initialize failed: {resp}"
+    );
+    stream
+}
+
+/// Calls a team tool and returns its parsed JSON text payload.
+async fn mcp_dep_call(
+    stream: &mut tokio::net::TcpStream,
+    id: u64,
+    tool: &str,
+    args: serde_json::Value,
+) -> serde_json::Value {
+    use open_lecturer_team::mcp::protocol::{read_frame, write_frame};
+    let req = serde_json::json!({
+        "jsonrpc": "2.0",
+        "id": id,
+        "method": "tools/call",
+        "params": { "name": tool, "arguments": args }
+    });
+    write_frame(stream, &serde_json::to_vec(&req).unwrap()).await.unwrap();
+    let resp: serde_json::Value = serde_json::from_slice(&read_frame(stream).await.unwrap()).unwrap();
+    assert!(
+        !resp["result"]["isError"].as_bool().unwrap_or(false),
+        "{tool} returned an error: {resp}"
+    );
+    serde_json::from_str(resp["result"]["content"][0]["text"].as_str().unwrap_or("{}"))
+        .expect("tool text payload must be JSON")
+}
+
+/// Mailbox messages addressed to `slot_id`, regardless of read state.
+fn mailbox_for(team_repo: &FullMockTeamRepo, slot_id: &str) -> Vec<String> {
+    team_repo
+        .inner
+        .state
+        .lock()
+        .unwrap()
+        .messages
+        .iter()
+        .filter(|message| message.to_agent_id == slot_id)
+        .map(|message| message.content.clone())
+        .collect()
+}
+
+struct DependencyWakeEnv {
+    team_repo: Arc<FullMockTeamRepo>,
+    lead_stream: tokio::net::TcpStream,
+    lead_slot: String,
+    workers: Vec<String>,
+    next_id: u64,
+    port: u16,
+    token: String,
+    _svc: Arc<TeamSessionService>,
+}
+
+impl DependencyWakeEnv {
+    async fn start(worker_count: usize) -> Self {
+        let captured = Arc::new(Mutex::new(None));
+        let (svc, team_repo, _tm, _conv) = setup_with_factory_metadata_team_repo_and_conversation_repo(
+            mcp_capturing_factory(captured.clone()),
+            Arc::new(StubAgentMetadataRepo::empty()),
+        );
+        let mut agents = vec![team_agent_input("Lead", "lead", "lead-model")];
+        agents.extend((1..=worker_count).map(|n| team_agent_input(&format!("Worker {n}"), "teammate", "worker-model")));
+        // Same backend as `d9_ensure_session_persists_team_mcp_stdio_config`: the
+        // team MCP config is only injected for team-capable backends.
+        for agent in &mut agents {
+            agent.backend = Some("open-lecturer".into());
+        }
+        let created = svc
+            .create_team(
+                "user1",
+                CreateTeamRequest {
+                    name: "DepWake".into(),
+                    agents,
+                    workspace: None,
+                },
+            )
+            .await
+            .expect("create team");
+        svc.ensure_session("user1", &created.id).await.expect("ensure session");
+
+        let cfg = captured
+            .lock()
+            .unwrap()
+            .clone()
+            .expect("leader build must receive the team MCP config");
+        let lead_slot = created.leader_assistant_id.clone().expect("lead slot");
+        let workers = created
+            .assistants
+            .iter()
+            .filter(|agent| agent.role == "teammate")
+            .map(|agent| agent.slot_id.clone())
+            .collect::<Vec<_>>();
+        assert_eq!(workers.len(), worker_count);
+        let lead_stream = mcp_dep_connect(cfg.port, &cfg.token, &lead_slot).await;
+        Self {
+            team_repo,
+            lead_stream,
+            lead_slot,
+            workers,
+            next_id: 10,
+            port: cfg.port,
+            token: cfg.token,
+            _svc: svc,
+        }
+    }
+
+    async fn lead_call(&mut self, tool: &str, args: serde_json::Value) -> serde_json::Value {
+        self.next_id += 1;
+        mcp_dep_call(&mut self.lead_stream, self.next_id, tool, args).await
+    }
+
+    /// Creates a task and returns its id.
+    async fn create_task(&mut self, subject: &str, owner: &str, blocked_by: &[&str]) -> String {
+        let payload = self
+            .lead_call(
+                "team_task_create",
+                serde_json::json!({ "subject": subject, "owner": owner, "blocked_by": blocked_by }),
+            )
+            .await;
+        payload["task"]["task_id"].as_str().expect("task_id").to_owned()
+    }
+
+    /// Completes a task as the worker that owns it.
+    async fn complete_as(&mut self, worker_slot: &str, task_id: &str) {
+        let mut stream = mcp_dep_connect(self.port, &self.token, worker_slot).await;
+        mcp_dep_call(
+            &mut stream,
+            2,
+            "team_task_update",
+            serde_json::json!({ "task_id": task_id, "status": "completed" }),
+        )
+        .await;
+    }
+}
+
+#[tokio::test]
+async fn completing_upstream_task_wakes_blocked_downstream_owner() {
+    let mut env = DependencyWakeEnv::start(2).await;
+    let (w1, w2) = (env.workers[0].clone(), env.workers[1].clone());
+
+    let task_a = env.create_task("Stage A outline", &w1, &[]).await;
+    let _task_b = env.create_task("Stage B literature", &w2, &[&task_a]).await;
+
+    // A is actionable: its owner is notified. B is gated: its owner must not be.
+    let w1_inbox = mailbox_for(&env.team_repo, &w1);
+    assert_eq!(w1_inbox.len(), 1, "A's owner must be woken on create: {w1_inbox:?}");
+    assert!(w1_inbox[0].contains("Stage A outline"));
+    assert!(
+        mailbox_for(&env.team_repo, &w2).is_empty(),
+        "a task blocked by A must not wake its owner on create"
+    );
+
+    env.complete_as(&w1, &task_a).await;
+
+    let w2_inbox = mailbox_for(&env.team_repo, &w2);
+    assert_eq!(
+        w2_inbox.len(),
+        1,
+        "completing A must wake B's owner exactly once: {w2_inbox:?}"
+    );
+    assert!(w2_inbox[0].contains("Stage B literature"));
+}
+
+#[tokio::test]
+async fn downstream_owner_waits_for_every_blocker() {
+    let mut env = DependencyWakeEnv::start(3).await;
+    let (w1, w2, w3) = (env.workers[0].clone(), env.workers[1].clone(), env.workers[2].clone());
+
+    let task_a = env.create_task("Evidence map", &w1, &[]).await;
+    let task_b = env.create_task("Figures", &w2, &[]).await;
+    let _task_c = env.create_task("Draft", &w3, &[&task_a, &task_b]).await;
+
+    env.complete_as(&w1, &task_a).await;
+    assert!(
+        mailbox_for(&env.team_repo, &w3).is_empty(),
+        "C is still blocked by B and must not be woken"
+    );
+
+    env.complete_as(&w2, &task_b).await;
+    let w3_inbox = mailbox_for(&env.team_repo, &w3);
+    assert_eq!(
+        w3_inbox.len(),
+        1,
+        "C must wake once its last blocker completes: {w3_inbox:?}"
+    );
+    assert!(w3_inbox[0].contains("Draft"));
+}
+
+#[tokio::test]
+async fn chained_tasks_wake_one_stage_at_a_time() {
+    let mut env = DependencyWakeEnv::start(3).await;
+    let (w1, w2, w3) = (env.workers[0].clone(), env.workers[1].clone(), env.workers[2].clone());
+
+    let task_a = env.create_task("Stage 1", &w1, &[]).await;
+    let task_b = env.create_task("Stage 2", &w2, &[&task_a]).await;
+    let _task_c = env.create_task("Stage 3", &w3, &[&task_b]).await;
+
+    env.complete_as(&w1, &task_a).await;
+    assert_eq!(mailbox_for(&env.team_repo, &w2).len(), 1);
+    assert!(
+        mailbox_for(&env.team_repo, &w3).is_empty(),
+        "stage 3 must stay asleep until stage 2 completes"
+    );
+
+    env.complete_as(&w2, &task_b).await;
+    assert_eq!(mailbox_for(&env.team_repo, &w3).len(), 1);
+}
+
+#[tokio::test]
+async fn unblocked_task_owned_by_leader_is_not_woken() {
+    let mut env = DependencyWakeEnv::start(1).await;
+    let w1 = env.workers[0].clone();
+    let lead = env.lead_slot.clone();
+
+    let task_a = env.create_task("Worker output", &w1, &[]).await;
+    let _task_b = env.create_task("Leader review", &lead, &[&task_a]).await;
+    let lead_before = mailbox_for(&env.team_repo, &lead).len();
+
+    env.complete_as(&w1, &task_a).await;
+
+    let lead_after = mailbox_for(&env.team_repo, &lead);
+    assert!(
+        lead_after.iter().all(|content| !content.contains("Leader review")),
+        "the leader manages its own tasks and must not get an assignment wake: before={lead_before} after={lead_after:?}"
+    );
 }
