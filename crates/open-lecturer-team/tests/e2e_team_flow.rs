@@ -934,7 +934,7 @@ async fn s1a_mcp_server_starts_and_tools_available() {
     let resp = tcp_recv(&mut stream).await;
 
     let tools = resp["result"]["tools"].as_array().expect("tools array");
-    assert_eq!(tools.len(), 13, "expected exactly 13 MCP tools, got {}", tools.len());
+    assert_eq!(tools.len(), 16, "expected exactly 16 MCP tools, got {}", tools.len());
 
     let names: Vec<&str> = tools.iter().map(|t| t["name"].as_str().unwrap()).collect();
     assert!(names.contains(&"team_read_messages"), "missing team_read_messages");
@@ -942,6 +942,9 @@ async fn s1a_mcp_server_starts_and_tools_available() {
     assert!(names.contains(&"team_members"), "missing team_members");
     assert!(names.contains(&"team_task_create"), "missing team_task_create");
     assert!(names.contains(&"team_list_assistants"), "missing team_list_assistants");
+    for artifact_tool in ["team_artifact_ingest", "team_artifact_search", "team_artifact_read"] {
+        assert!(names.contains(&artifact_tool), "missing {artifact_tool}");
+    }
     assert!(
         !names.contains(&"team_list_models"),
         "team_list_models should not be exposed"

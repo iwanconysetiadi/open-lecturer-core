@@ -250,7 +250,7 @@ async fn mc1_correct_token_connects() {
     send_request(&mut stream, &req).await;
     let resp = read_response(&mut stream).await;
     let tools = resp["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 13);
+    assert_eq!(tools.len(), 16);
     let names: Vec<&str> = tools.iter().filter_map(|tool| tool["name"].as_str()).collect();
     assert!(!names.contains(&"team_list_models"));
 
@@ -312,12 +312,12 @@ async fn mc3_no_token_rejected() {
 // ---------------------------------------------------------------------------
 
 #[tokio::test]
-async fn tools_list_returns_all_13_tools() {
+async fn tools_list_returns_all_lead_tools() {
     let env = setup().await;
     let mut stream = connect_and_init(env.server.port(), "test-token-123", "lead-1").await;
 
     let names = list_tools(&mut stream, 10).await;
-    assert_eq!(names.len(), 13);
+    assert_eq!(names.len(), 16);
 
     assert!(names.contains(&"team_read_messages".to_owned()));
     assert!(names.contains(&"team_send_message".to_owned()));
@@ -331,6 +331,9 @@ async fn tools_list_returns_all_13_tools() {
     assert!(names.contains(&"team_shutdown_agent".to_owned()));
     assert!(names.contains(&"team_list_assistants".to_owned()));
     assert!(names.contains(&"team_describe_assistant".to_owned()));
+    for artifact_tool in ["team_artifact_ingest", "team_artifact_search", "team_artifact_read"] {
+        assert!(names.contains(&artifact_tool.to_owned()), "missing {artifact_tool}");
+    }
     assert!(!names.contains(&"team_list_models".to_owned()));
 
     env.server.stop();
