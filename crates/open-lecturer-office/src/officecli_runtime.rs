@@ -30,7 +30,11 @@ pub(crate) struct OfficecliInstallCommand {
 }
 
 pub(crate) fn resolve_officecli_path() -> Option<PathBuf> {
-    resolve_command_path("officecli").or_else(resolve_known_officecli_install_path)
+    std::env::var_os("OPEN_LECTURER_OFFICECLI_BIN")
+        .map(PathBuf::from)
+        .filter(|path| path.is_file())
+        .or_else(|| resolve_command_path("officecli"))
+        .or_else(resolve_known_officecli_install_path)
 }
 
 pub(crate) fn install_command() -> OfficecliInstallCommand {
