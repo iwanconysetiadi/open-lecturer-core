@@ -1,5 +1,17 @@
 # Team 提示词体系（Open Lecturer 参考实现）
 
+> **Historical reference — partly outdated.** This document describes the upstream reference implementation
+> the backend was ported from. The current sources of truth are
+> `crates/open-lecturer-team-prompts/src/role_prompt.rs` (leader and teammate prompts) and
+> `crates/open-lecturer-api-types/src/team_tools.rs` (tool specs). Known differences:
+>
+> - The lead MCP tool list now has 16 tools, including `team_artifact_ingest`, `team_artifact_search`,
+>   `team_artifact_read` and `team_list_assistants`; `team_list_models` is no longer exposed.
+> - `team_task_create` / `team_task_update` accept `blocked_by`, and the runtime wakes a task's owner when its last
+>   blocker completes. The leader prompt sequences dependent work with it.
+> - The leader prompt also carries the discovery interview, the Paper Orchestra workflow and the memory section.
+> - Section 5 (backend gaps) has not been re-verified against the current code.
+
 > 本文档完整记录 Open Lecturer main 分支中 team 模块的三层提示词设计。
 > 源码路径前缀：`/Volumes/Macintosh HD/Users/zhuqingyu/project/Open Lecturer/src/process/team/prompts/`
 
