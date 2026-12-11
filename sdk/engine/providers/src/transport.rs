@@ -40,6 +40,29 @@ pub(crate) struct OpenAiTransport {
     client: reqwest::Client,
     api_key: String,
     base_url: String,
+    /// Routing id for gateways that require `x-opencode-session` (OpenCode Go/Zen).
+    session_id: Option<String>,
+}
+
+/// Hosts that reject requests without an `x-opencode-session` header.
+fn needs_opencode_session(base_url: &str) -> bool {
+    let rest = base_url.split("://").nth(1).unwrap_or(base_url);
+    let host = rest.split(['/', ':']).next().unwrap_or("");
+    host == "opencode.ai" || host.ends_with(".opencode.ai")
+}
+
+fn new_session_id() -> String {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or_default();
+    format!(
+        "ses_{nanos:x}{:x}{:x}",
+        std::process::id(),
+        COUNTER.fetch_add(1, Ordering::Relaxed)
+    )
 }
 
 #[derive(Clone)]
@@ -75,6 +98,7 @@ impl OpenAiTransport {
             client: reqwest::Client::new(),
             api_key: api_key.to_string(),
             base_url: normalize_openai_base_url(base_url),
+            session_id: needs_opencode_session(base_url).then(new_session_id),
         }
     }
 
@@ -90,6 +114,9 @@ impl OpenAiTransport {
             .map_err(|error| ProviderError::Connection(format!("Invalid authorization header: {error}")))?;
         headers.insert(AUTHORIZATION, auth);
         headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
+        if let Some(id) = self.session_id.as_deref().and_then(|id| HeaderValue::from_str(id).ok()) {
+            headers.insert("x-opencode-session", id);
+        }
 
         Ok(ProjectedHttpRequest {
             url: join_base_url_and_api_path(&self.base_url, compat.openai_api_path()),
@@ -408,3 +435,28 @@ fn map_common_status(status: u16, body_text: String, tool_wire_shape: ResolvedTo
 #[cfg(test)]
 #[path = "transport_test.rs"]
 mod transport_test;
+
+#[cfg(test)]
+mod opencode_session_tests {
+    use super::*;
+
+    #[test]
+    fn detects_opencode_hosts_only() {
+        assert!(needs_opencode_session("https://opencode.ai/inference/go/v1"));
+        assert!(needs_opencode_session("https://api.opencode.ai/v1"));
+        assert!(!needs_opencode_session("https://notopencode.ai/v1"));
+        assert!(!needs_opencode_session("https://api.openai.com/v1"));
+    }
+
+    #[test]
+    fn session_header_is_sent_for_opencode_only() {
+        let compat = ProviderCompat::default();
+        let shape = ResolvedToolWireShape::OpenAiFunction;
+        let go = OpenAiTransport::new("k", "https://opencode.ai/inference/go/v1");
+        let req = go.build_projected_request(Value::Null, &compat, shape.clone()).unwrap();
+        assert!(req.headers.contains_key("x-opencode-session"));
+        let other = OpenAiTransport::new("k", "https://api.openai.com/v1");
+        let req = other.build_projected_request(Value::Null, &compat, shape).unwrap();
+        assert!(!req.headers.contains_key("x-opencode-session"));
+    }
+}
